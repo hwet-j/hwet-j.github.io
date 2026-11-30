@@ -1,0 +1,47 @@
+---
+title:  "[DE/용어] spark.speculation (추측 실행)"
+excerpt: "느린 태스크를 다른 실행기에서 다시 실행하는 기능. 외부 sink에서는 중복 쓰기 위험"
+
+categories:
+  - DataEngineering
+tags:
+  - [Glossary, Spark, Spark Configuration, Idempotency]
+
+toc: true
+toc_sticky: true
+published: true
+
+date: 2026-11-26
+last_modified_at: 2026-11-30
+---
+
+용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26)    
+[Spark: Configuration](https://spark.apache.org/docs/latest/configuration.html)
+{: .notice--warning}
+
+# 1. 한 줄 정의
+
+**`spark.speculation`** 은 한 스테이지에서 **느리게 도는 태스크를 다시 실행(재시도 복제)** 해서 먼저 끝나는 쪽을 쓰는 기능입니다. **기본값은 `false`** 입니다. (Spark configuration 페이지 원문 확인: "느리게 도는 태스크가 있으면 다시 실행(re-launched)한다")
+
+# 2. 왜 신경 써야 하나
+
+- 같은 태스크가 **두 개 동시에 실행**될 수 있습니다.
+- **외부 DB에 쓰는 태스크**가 둘 다 커밋하면 **중복 적재**가 생길 수 있습니다. (추정, Spark 문서에 JDBC 쓰기와 연결한 서술은 없음. Databricks 가이드는 이 이유로 끄기를 권장)
+- Delta 쓰기는 **커밋 로그 단계에서 정리**되므로 같은 위험이 덜합니다. (추정)
+
+# 3. 관련 설정
+
+| 설정 | 기본값 | 의미 |
+|---|---|---|
+| `spark.speculation` | `false` | 느린 태스크 재실행 |
+| `spark.task.maxFailures` | `4` | 작업을 포기하기 전까지 **한 태스크의 연속 실패 허용 횟수**. 서로 다른 태스크의 실패 합계는 세지 않고, **성공하면 카운트가 초기화**됨. 허용 재시도 = 값 − 1 (Spark 문서 원문) |
+
+# 4. 한 줄 정리
+- 외부 DB로 쓰는 작업에서는 **`spark.speculation=false`** 로 두고, 재시도 중복에 대비해 멱등 설계(`batch_id`, `MERGE`)를 한다.
+
+# 관련 용어
+spark.task.maxFailures, 멱등성
+
+## 🔗 참고
+- [Spark: Configuration](https://spark.apache.org/docs/latest/configuration.html)
