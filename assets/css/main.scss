@@ -15,3 +15,12 @@
     font-weight: normal;
     font-style: normal;
 }
+
+// 가운뎃점(·, U+00B7)이 위 웹폰트에서 긴 공백으로 보이는 문제: 이 글자만 시스템 글꼴로 대체
+@font-face {
+    font-family: 'Cafe24Oneprettynight';
+    src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Malgun Gothic'), local('Apple SD Gothic Neo'), local('DejaVu Sans');
+    unicode-range: U+00B7;
+    font-weight: normal;
+    font-style: normal;
+}
