@@ -89,9 +89,9 @@ social:
 #   provider: "google-gtag"
 #   google.tracking_id: "G-XXXXXXXXXX"
 analytics:
-  provider               : false # false (default), "google-gtag"(GA4), "google", "google-universal", "custom"
+  provider               : "google-gtag" # false (default), "google-gtag"(GA4), "google", "google-universal", "custom"
   google:
-    tracking_id          : "" # 본인 GA4 측정 ID (G-...)
+    tracking_id          : "G-TYGZWRZ2BV" # 본인 GA4 측정 ID (G-...)
     anonymize_ip         : false # true, false (default)
 
 # AdSense (본인 계정의 값만 넣는다. 비어 있으면 광고 코드가 출력되지 않는다.)
