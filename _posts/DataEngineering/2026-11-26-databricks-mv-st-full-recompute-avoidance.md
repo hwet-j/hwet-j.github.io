@@ -3,13 +3,14 @@ title:  "[DE/Databricks] Materialized View·Streaming Table이 풀적재로 돌�
 excerpt: "MV가 전체 재계산으로 폴백하는 원인(비결정적 함수, 조인), WHERE 절 활용, 시간 정보를 담은 정적 테이블 조인, REPLACE WHERE 플로우, Streaming Table의 full refresh 회피 전략을 공식 문서 기준으로 정리"
 
 categories:
-  - DataEngineering
+  - Streaming
 tags:
   - [Databricks, Materialized View, Streaming Table, Incremental Refresh, Lakeflow, Join]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-mv-st-full-recompute-avoidance/
 
 date: 2026-11-26
 last_modified_at: 2026-11-26

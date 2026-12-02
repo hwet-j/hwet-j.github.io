@@ -3,13 +3,14 @@ title:  "[DE/용어] Spark cache (CACHE TABLE, cache(), persist())"
 excerpt: "DataFrame이나 쿼리 결과를 메모리에 올려 재사용하는 Spark의 캐시와 Databricks에서의 권장 사항"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Databricks, Cache, Spark Cache, CACHE TABLE]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-spark-cache/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

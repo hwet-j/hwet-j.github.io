@@ -3,13 +3,14 @@ title:  "[DE/용어] Delta 트랜잭션과 원자성(ACID)"
 excerpt: "쓰기 한 번이 왜 전부 성공하거나 전부 실패하는지, 그 내부 동작까지"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, ACID, Transaction]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-delta-transaction-acid/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

@@ -3,13 +3,14 @@ title:  "[DE/Spark Streaming] 스트리밍 조인과 워터마크, 증분 처리
 excerpt: "워터마크, 정적 테이블·동적 테이블 조인, 스트림-스트림 조인, 비결정적 함수와 증분 갱신(SELECT vs WHERE), outer join에서 매칭을 못 찾아 타겟이 갱신되지 않는 경우를 공식 문서 기준으로 정리"
 
 categories:
-  - DataEngineering
+  - Streaming
 tags:
   - [Spark Streaming, Structured Streaming, Watermark, Stream Join, Materialized View, Databricks]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/spark-streaming-join-watermark-incremental/
 
 date: 2026-11-25
 last_modified_at: 2026-11-30

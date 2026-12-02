@@ -3,13 +3,14 @@ title:  "[DE/Databricks] Oracle → Delta 병렬 적재, 일부 청크가 실패
 excerpt: "Spark 쓰기 한 번 = Delta 트랜잭션 한 번. 그래서 하나만 실패해도 전체가 롤백되는 구조와, 청크 단위로 쪼개서 적재하는 방법"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Databricks, Delta Lake, Oracle, JDBC, replaceWhere, Lakeflow Jobs]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-oracle-jdbc-partial-load/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

@@ -3,13 +3,14 @@ title:  "[DE/용어] Auto Loader 파일 추적과 체크포인트"
 excerpt: "Auto Loader가 '이미 처리한 파일'을 기억하는 방법과 체크포인트를 다룰 때의 규칙"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, Checkpoint, RocksDB]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-auto-loader-file-tracking/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

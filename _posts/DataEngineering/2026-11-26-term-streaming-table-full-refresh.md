@@ -3,13 +3,14 @@ title:  "[DE/용어] Streaming Table full refresh"
 excerpt: "스트리밍 테이블을 비우고 체크포인트를 초기화해 소스를 처음부터 다시 처리하는 작업과 회피 전략"
 
 categories:
-  - DataEngineering
+  - Streaming
 tags:
   - [Glossary, Databricks, Lakeflow, Streaming Table, Full Refresh]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-streaming-table-full-refresh/
 
 date: 2026-11-26
 last_modified_at: 2026-11-26

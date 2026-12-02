@@ -3,13 +3,14 @@ title:  "[DE/용어] Row-level concurrency"
 excerpt: "같은 파일의 서로 다른 행을 건드리는 동시 쓰기를 충돌 없이 처리하는 기능"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, Concurrency, Deletion Vectors]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-row-level-concurrency/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

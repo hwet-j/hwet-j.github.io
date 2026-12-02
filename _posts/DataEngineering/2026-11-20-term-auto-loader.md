@@ -3,13 +3,14 @@ title:  "[DE/용어] Auto Loader"
 excerpt: "클라우드 스토리지에 도착하는 새 파일을 자동으로, 증분으로 수집하는 Databricks의 수집 방식"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, File Ingestion, Structured Streaming]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-auto-loader/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

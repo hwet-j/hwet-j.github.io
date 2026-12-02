@@ -3,13 +3,14 @@ title:  "[DE/용어] 스트림-스트림 조인 (Stream-stream join)"
 excerpt: "양쪽 스트림을 상태로 버퍼링해 매칭하는 조인. 워터마크와 이벤트 시간 제약으로 상태를 제한"
 
 categories:
-  - DataEngineering
+  - Streaming
 tags:
   - [Glossary, Spark Streaming, Structured Streaming, Stream Join, Watermark]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-stream-stream-join/
 
 date: 2026-11-25
 last_modified_at: 2026-11-25

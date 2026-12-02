@@ -3,13 +3,14 @@ title:  "[DE/용어] _rescued_data (Rescued data column)"
 excerpt: "스키마에 맞지 않아 파싱하지 못한 데이터를 버리지 않고 JSON으로 보존하는 컬럼"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, Rescued Data, Schema]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-rescued-data-column/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

@@ -3,13 +3,14 @@ title:  "[DE/용어] Staging 후 전환 패턴"
 excerpt: "임시(staging) 테이블에 먼저 적재·검증한 뒤 한 번의 트랜잭션으로 본 테이블에 반영하는 설계"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Data Modeling, Idempotency, Transaction, JDBC]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-staging-swap-pattern/
 
 date: 2026-11-26
 last_modified_at: 2026-11-30

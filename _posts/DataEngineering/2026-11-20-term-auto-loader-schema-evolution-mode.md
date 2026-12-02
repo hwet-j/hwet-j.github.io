@@ -3,13 +3,14 @@ title:  "[DE/용어] Auto Loader 스키마 진화 모드 (cloudFiles.schemaEvolu
 excerpt: "새 컬럼이 들어왔을 때 Auto Loader가 어떻게 반응할지 정하는 다섯 가지 모드"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, Schema Evolution, schemaEvolutionMode]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-auto-loader-schema-evolution-mode/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

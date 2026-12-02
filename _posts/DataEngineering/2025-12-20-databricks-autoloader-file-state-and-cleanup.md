@@ -3,13 +3,14 @@ title:  "[DE/Databricks] Auto Loader 파일 상태 확인과 원본 정리: clou
 excerpt: "처리된 파일을 확인하는 방법, 체크포인트 상태가 커지는 문제, 원본 파일 정리(MOVE/DELETE)를 공식 문서 기준으로 정리하고 흔한 오해를 바로잡기"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Databricks, Auto Loader, cloud_files_state, cleanSource, maxFileAge, Checkpoint]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-autoloader-file-state-and-cleanup/
 
 date: 2025-12-20
 last_modified_at: 2026-11-20

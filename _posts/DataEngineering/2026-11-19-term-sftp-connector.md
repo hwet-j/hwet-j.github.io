@@ -3,13 +3,14 @@ title:  "[DE/용어] Databricks SFTP 커넥터"
 excerpt: "SFTP 서버의 파일을 Unity Catalog 연결과 Auto Loader로 증분 수집하는 방법과 네트워크 사전 확인 사항"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Databricks, SFTP, Lakeflow Connect, Auto Loader]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-sftp-connector/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

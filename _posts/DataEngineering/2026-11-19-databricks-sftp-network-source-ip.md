@@ -3,13 +3,14 @@ title:  "[DE/Databricks] 사내망 파일 서버(SFTP) 연동: Databricks 접속
 excerpt: "'Databricks의 Source IP가 사설인가 공인인가?'라는 질문에는 컴퓨트 종류와 네트워크 구성에 따라 답이 다릅니다"
 
 categories:
-  - DataEngineering
+  - Network
 tags:
   - [Databricks, SFTP, Network, Classic Compute, Private Link]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-sftp-network-source-ip/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

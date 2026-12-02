@@ -3,13 +3,14 @@ title:  "[DE/용어] JDBC 읽기 파티션 (predicates / partitionColumn)"
 excerpt: "Spark가 Oracle 같은 DB를 병렬로 읽는 단위를 정하는 두 가지 방법과 함정"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Spark, JDBC, Oracle, Parallel Read]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-jdbc-read-partition/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

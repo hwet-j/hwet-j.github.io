@@ -3,13 +3,14 @@ title:  "[DE/용어] Disk cache (디스크 캐시)"
 excerpt: "원격 스토리지의 Parquet 파일 사본을 워커의 로컬 SSD에 자동 보관해 반복 읽기를 빠르게 하는 기능"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Databricks, Cache, Disk Cache, Performance]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-disk-cache/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

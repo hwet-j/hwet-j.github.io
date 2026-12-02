@@ -3,13 +3,14 @@ title:  "[DE/용어] SCD Type 1 / Type 2 (Slowly Changing Dimension)"
 excerpt: "값이 바뀔 때 기존 값을 덮어쓸지(Type 1), 이력을 남길지(Type 2)를 정하는 방식"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, SCD, Data Modeling, CDC, Databricks]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-scd-type-1-2/
 
 date: 2026-11-30
 last_modified_at: 2026-11-30

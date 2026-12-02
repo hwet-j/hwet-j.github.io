@@ -6,9 +6,9 @@ author_profile: true
 sidebar_main: true
 ---
 
-<!-- 공백이 포함되어 있는 카테고리 이름의 경우 site.categories['a b c'] 이런식으로! -->
+<!-- 주제별 하위 카테고리(Lakehouse, Performance, AutoLoader, Streaming, Ingestion, Governance, Network, Troubleshooting)의 글을 모두 모은 페이지 -->
 
 ***
 
-{% assign posts = site.categories.DataEngineering %}
+{% assign posts = site.posts | where_exp: "p", "p.url contains '/dataengineering/'" %}
 {% for post in posts %} {% include archive-single2.html type=page.entries_layout %} {% endfor %}
