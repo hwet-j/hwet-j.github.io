@@ -1,5 +1,11 @@
 <!-- start custom head snippets -->
 
+{% assign adsense_pub = site.adsense.publisher_id | default: '' | strip %}
+{% if jekyll.environment == 'production' and adsense_pub != '' %}
+<!-- AdSense 로더: _config.yml 의 adsense.publisher_id 가 있을 때만 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{{ adsense_pub }}" crossorigin="anonymous"></script>
+{% endif %}
+
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">

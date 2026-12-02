@@ -84,11 +84,24 @@ social:
   links: # An array of links to social media profiles
 
 # Analytics
+# 예전 값(UA-...)은 템플릿 원작자의 Universal Analytics였고 UA는 2023-07-01부터 데이터 처리가 중단되어 제거했다.
+# 본인 GA4 속성의 측정 ID(G-XXXXXXXXXX)를 발급받은 뒤 아래처럼 바꾼다.
+#   provider: "google-gtag"
+#   google.tracking_id: "G-XXXXXXXXXX"
 analytics:
-  provider               : "google" # false (default), "google", "google-universal", "custom"
+  provider               : false # false (default), "google-gtag"(GA4), "google", "google-universal", "custom"
   google:
-    tracking_id          : "UA-169251732-1"
+    tracking_id          : "" # 본인 GA4 측정 ID (G-...)
     anonymize_ip         : false # true, false (default)
+
+# AdSense (본인 계정의 값만 넣는다. 비어 있으면 광고 코드가 출력되지 않는다.)
+# 예전 값은 템플릿 원작자의 게시자 ID였으므로 제거했다.
+adsense:
+  publisher_id           : "" # AdSense 계정의 게시자 ID, 예: pub-0000000000000000
+  slots:                       # 광고 단위 ID (광고 > 광고 단위에서 생성)
+    post_bottom          : "" # 글 하단
+    category             : "" # 카테고리 목록
+    footer               : "" # 페이지 하단
 
 
 # Site Author

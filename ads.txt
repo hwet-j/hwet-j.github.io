@@ -1,1 +1,5 @@
-google.com, pub-6111782407607310, DIRECT, f08c47fec0942fa0
+---
+layout: null
+permalink: /ads.txt
+---
+{% assign adsense_pub = site.adsense.publisher_id | default: '' | strip %}{% if adsense_pub != '' %}google.com, {{ adsense_pub }}, DIRECT, f08c47fec0942fa0{% endif %}
