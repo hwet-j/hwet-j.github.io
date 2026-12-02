@@ -5,7 +5,7 @@ excerpt: "양쪽 스트림을 상태로 버퍼링해 매칭하는 조인. 워터
 categories:
   - Spark
 tags:
-  - [Glossary, Spark Streaming, Structured Streaming, Stream Join, Watermark]
+  - [Glossary, Structured Streaming, Stream Join, Watermark]
 
 toc: true
 toc_sticky: true

@@ -1,5 +1,5 @@
 ---
-title: "데이터 엔지니어링 - 보안·접근 제어"
+title: "데이터 엔지니어링 - 보안"
 layout: archive
 permalink: categories/security
 author_profile: true

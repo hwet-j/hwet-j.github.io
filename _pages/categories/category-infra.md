@@ -1,5 +1,5 @@
 ---
-title: "데이터 엔지니어링 - 인프라·아키텍처"
+title: "데이터 엔지니어링 - 인프라"
 layout: archive
 permalink: categories/infra
 author_profile: true

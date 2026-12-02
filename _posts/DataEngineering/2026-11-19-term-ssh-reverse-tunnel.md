@@ -5,7 +5,7 @@ excerpt: "방화벽의 인바운드를 열지 않고 사내 리소스를 Databri
 categories:
   - Network
 tags:
-  - [Glossary, Databricks, Network, SSH, On-premises]
+  - [Glossary, Databricks, Networking, SSH, On-premises]
 
 toc: true
 toc_sticky: true

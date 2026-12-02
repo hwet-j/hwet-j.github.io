@@ -5,7 +5,7 @@ excerpt: "'Databricks의 Source IP가 사설인가 공인인가?'라는 질문�
 categories:
   - Network
 tags:
-  - [Databricks, SFTP, Network, Classic Compute, Private Link]
+  - [Databricks, SFTP, Networking, Classic Compute, PrivateLink]
 
 toc: true
 toc_sticky: true

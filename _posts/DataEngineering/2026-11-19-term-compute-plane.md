@@ -5,7 +5,7 @@ excerpt: "Databricks의 코드가 실제로 '어디서' 실행되는지, 그리�
 categories:
   - Infra
 tags:
-  - [Glossary, Databricks, Network, Classic Compute, Serverless Compute]
+  - [Glossary, Databricks, Networking, Classic Compute, Serverless Compute]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "JOIN"
 categories: # 분류하고싶은 카테고리 입력
   - DataBase
 tags:     # 중요 키워드
-  - [OracleDB, JOIN]
+  - [OracleDB, Join]
 
 toc: true
 toc_sticky: true

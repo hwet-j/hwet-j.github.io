@@ -5,7 +5,7 @@ excerpt: "워터마크, 정적 테이블·동적 테이블 조인, 스트림-스
 categories:
   - Spark
 tags:
-  - [Spark Streaming, Structured Streaming, Watermark, Stream Join, Materialized View, Databricks]
+  - [Structured Streaming, Watermark, Stream Join, Materialized View, Databricks]
 
 toc: true
 toc_sticky: true
