@@ -94,6 +94,11 @@ analytics:
     tracking_id          : "G-TYGZWRZ2BV" # 본인 GA4 측정 ID (G-...)
     anonymize_ip         : false # true, false (default)
 
+# 방문자 카운터 (GoatCounter, https://www.goatcounter.com 에서 무료 가입 후 사이트 코드를 입력)
+# 비어 있으면 아무것도 출력되지 않는다. 사이트 코드가 abc 이면 https://abc.goatcounter.com 이다.
+goatcounter:
+  code                   : ""
+
 # AdSense (본인 계정의 값만 넣는다. 비어 있으면 광고 코드가 출력되지 않는다.)
 # 예전 값은 템플릿 원작자의 게시자 ID였으므로 제거했다.
 adsense:
