@@ -1,5 +1,5 @@
 ---
-title:  "[DE/Architecture] Databricks on AWS 구조 이해하기: Control plane·Compute plane부터 VPC·PrivateLink까지"
+title:  "[DE/Architecture] Databricks on AWS 구조 이해하기: Control plane과 Compute plane부터 VPC와 PrivateLink까지"
 excerpt: "Databricks와 AWS가 어떻게 나뉘어 있는지, 클러스터가 어느 네트워크에서 돌고 어디로 통신하는지를 VPC·서브넷·NAT·엔드포인트·STS·Kinesis·SCIM·SSO·Unity Catalog 순서로 초보자 눈높이에서 정리"
 
 categories:

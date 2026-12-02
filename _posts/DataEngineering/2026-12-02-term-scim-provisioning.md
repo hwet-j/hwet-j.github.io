@@ -1,5 +1,5 @@
 ---
-title:  "[DE/용어] SCIM (사용자·그룹 프로비저닝)"
+title:  "[DE/용어] SCIM (사용자와 그룹 프로비저닝)"
 excerpt: "IdP의 사용자·그룹을 Databricks에 자동으로 만들고 지우는 표준"
 
 categories:
