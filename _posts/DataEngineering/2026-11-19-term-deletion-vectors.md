@@ -3,7 +3,7 @@ title:  "[DE/용어] Deletion vectors"
 excerpt: "행을 지우거나 바꿀 때 파일 전체를 다시 쓰지 않고 '표시'만 해 두는 기능"
 
 categories:
-  - Performance
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Deletion Vectors, Performance]
 

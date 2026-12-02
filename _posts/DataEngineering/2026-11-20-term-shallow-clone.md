@@ -3,7 +3,7 @@ title:  "[DE/용어] Shallow clone"
 excerpt: "메타데이터만 복사하고 소스의 데이터 파일을 참조하는 가볍고 빠른 CLONE과 그 제약"
 
 categories:
-  - Lakehouse
+  - Databricks
 tags:
   - [Glossary, Databricks, Delta Lake, Clone, Shallow Clone]
 

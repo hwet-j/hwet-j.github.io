@@ -1,12 +1,12 @@
 ---
-title: "데이터 엔지니어링 - 데이터 적재·CDC·안정성"
+title: "데이터 엔지니어링 - Python"
 layout: archive
-permalink: categories/ingestion
+permalink: categories/python
 author_profile: true
 sidebar_main: true
 ---
 
 ***
 
-{% assign posts = site.categories.Ingestion %}
+{% assign posts = site.categories.Python %}
 {% for post in posts %} {% include archive-single2.html type=page.entries_layout %} {% endfor %}

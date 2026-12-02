@@ -3,7 +3,7 @@ title:  "[DE/용어] Type widening (컬럼 타입 넓히기)"
 excerpt: "데이터 파일을 다시 쓰지 않고 컬럼 타입을 INT→BIGINT처럼 넓히는 기능"
 
 categories:
-  - Lakehouse
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Schema, Type Widening]
 

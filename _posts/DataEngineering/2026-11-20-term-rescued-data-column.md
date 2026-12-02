@@ -3,7 +3,7 @@ title:  "[DE/용어] _rescued_data (Rescued data column)"
 excerpt: "스키마에 맞지 않아 파싱하지 못한 데이터를 버리지 않고 JSON으로 보존하는 컬럼"
 
 categories:
-  - AutoLoader
+  - Databricks
 tags:
   - [Glossary, Databricks, Auto Loader, Rescued Data, Schema]
 

@@ -3,7 +3,7 @@ title:  "[DE/용어] MySQL binlog (바이너리 로그)"
 excerpt: "MySQL의 데이터 변경을 순서대로 기록하는 로그. 로그 기반 CDC의 원천"
 
 categories:
-  - Ingestion
+  - DataEngineering
 tags:
   - [Glossary, MySQL, CDC, Binlog, Aurora]
 

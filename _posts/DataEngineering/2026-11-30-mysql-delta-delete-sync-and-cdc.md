@@ -3,7 +3,7 @@ title:  "[DE/CDC] MySQL → Delta 적재에서 삭제 데이터 반영하기: JD
 excerpt: "시간 컬럼 증분 적재가 물리 삭제를 반영하지 못하는 이유, PK 비교·논리 삭제·스냅샷 비교·Lakeflow query-based·로그 기반 CDC(binlog) 선택지와 사전 확인 사항을 공식 문서 기준으로 정리"
 
 categories:
-  - Ingestion
+  - DataEngineering
 tags:
   - [CDC, MySQL, Delta Lake, Lakeflow Connect, Binlog, AWS DMS, Databricks]
 

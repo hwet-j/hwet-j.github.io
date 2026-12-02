@@ -3,7 +3,7 @@ title:  "[DE/용어] Auto Loader 파일 추적과 체크포인트"
 excerpt: "Auto Loader가 '이미 처리한 파일'을 기억하는 방법과 체크포인트를 다룰 때의 규칙"
 
 categories:
-  - AutoLoader
+  - Databricks
 tags:
   - [Glossary, Databricks, Auto Loader, Checkpoint, RocksDB]
 

@@ -38,43 +38,43 @@
                                   <ul>
                                       <li><a href="/categories/data-engineering" class="">전체({{de_posts.size}})</a></li>
                                       {% for category in site.categories %}
-                                          {% if category[0] == "Lakehouse" %}
-                                              <li><a href="/categories/lakehouse" class="">Delta·레이크하우스({{category[1].size}})</a></li>
+                                          {% if category[0] == "DataEngineering" %}
+                                              <li><a href="/categories/de-general" class="">데이터 엔지니어링 일반({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
-                                          {% if category[0] == "Performance" %}
-                                              <li><a href="/categories/performance" class="">성능·캐시({{category[1].size}})</a></li>
+                                          {% if category[0] == "Databricks" %}
+                                              <li><a href="/categories/databricks" class="">Databricks({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
-                                          {% if category[0] == "AutoLoader" %}
-                                              <li><a href="/categories/autoloader" class="">Auto Loader({{category[1].size}})</a></li>
+                                          {% if category[0] == "Spark" %}
+                                              <li><a href="/categories/spark" class="">Spark({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
-                                          {% if category[0] == "Streaming" %}
-                                              <li><a href="/categories/streaming" class="">스트리밍·증분({{category[1].size}})</a></li>
-                                          {% endif %}
-                                      {% endfor %}
-                                      {% for category in site.categories %}
-                                          {% if category[0] == "Ingestion" %}
-                                              <li><a href="/categories/ingestion" class="">적재·CDC·안정성({{category[1].size}})</a></li>
-                                          {% endif %}
-                                      {% endfor %}
-                                      {% for category in site.categories %}
-                                          {% if category[0] == "Governance" %}
-                                              <li><a href="/categories/governance" class="">거버넌스·계정({{category[1].size}})</a></li>
+                                          {% if category[0] == "AWS" %}
+                                              <li><a href="/categories/aws" class="">AWS({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
                                           {% if category[0] == "Network" %}
-                                              <li><a href="/categories/network" class="">네트워크·아키텍처({{category[1].size}})</a></li>
+                                              <li><a href="/categories/network" class="">네트워크({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
-                                          {% if category[0] == "Troubleshooting" %}
-                                              <li><a href="/categories/troubleshooting" class="">오류 해결({{category[1].size}})</a></li>
+                                          {% if category[0] == "Security" %}
+                                              <li><a href="/categories/security" class="">보안({{category[1].size}})</a></li>
+                                          {% endif %}
+                                      {% endfor %}
+                                      {% for category in site.categories %}
+                                          {% if category[0] == "Infra" %}
+                                              <li><a href="/categories/infra" class="">인프라·아키텍처({{category[1].size}})</a></li>
+                                          {% endif %}
+                                      {% endfor %}
+                                      {% for category in site.categories %}
+                                          {% if category[0] == "Python" %}
+                                              <li><a href="/categories/python" class="">Python({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                   </ul>

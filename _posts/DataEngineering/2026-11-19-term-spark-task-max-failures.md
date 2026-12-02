@@ -3,7 +3,7 @@ title:  "[DE/용어] spark.task.maxFailures"
 excerpt: "task가 몇 번 연속 실패해야 Spark가 job을 포기하는지, 그리고 이 설정으로 해결되지 않는 것"
 
 categories:
-  - Ingestion
+  - Spark
 tags:
   - [Glossary, Spark, Retry, Configuration]
 

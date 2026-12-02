@@ -3,7 +3,7 @@ title:  "[DE/용어] 메달리온 아키텍처 (Bronze / Silver / Gold)"
 excerpt: "데이터를 원본 → 정제 → 집계 순서로 단계별로 품질을 높여 가는 설계 패턴"
 
 categories:
-  - Lakehouse
+  - DataEngineering
 tags:
   - [Glossary, Databricks, Medallion, Bronze, Silver, Gold]
 

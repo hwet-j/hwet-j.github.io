@@ -3,7 +3,7 @@ title:  "[DE/용어] 격리 수준: WriteSerializable과 Serializable"
 excerpt: "동시에 쓰는 작업들이 서로 어떻게 영향을 주는지 정하는 설정을 예제로 이해하기"
 
 categories:
-  - Lakehouse
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Isolation Level, Concurrency]
 

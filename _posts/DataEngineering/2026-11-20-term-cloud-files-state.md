@@ -3,7 +3,7 @@ title:  "[DE/용어] cloud_files_state (테이블 반환 함수)"
 excerpt: "Auto Loader가 체크포인트에 저장한 파일별 상태를 SQL로 조회하는 함수"
 
 categories:
-  - AutoLoader
+  - Databricks
 tags:
   - [Glossary, Databricks, Auto Loader, cloud_files_state, Monitoring]
 

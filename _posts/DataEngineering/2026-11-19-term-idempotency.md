@@ -3,7 +3,7 @@ title:  "[DE/용어] 멱등성(Idempotency)"
 excerpt: "'몇 번 돌려도 결과가 같다'는 성질이 왜 파이프라인에서 핵심인지"
 
 categories:
-  - Ingestion
+  - DataEngineering
 tags:
   - [Glossary, Idempotency, Data Pipeline, Design]
 

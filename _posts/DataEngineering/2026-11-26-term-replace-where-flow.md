@@ -3,7 +3,7 @@ title:  "[DE/용어] REPLACE WHERE 플로우 (Lakeflow 파이프라인)"
 excerpt: "파이프라인에서 조건에 맞는 구간만 지우고 소스 쿼리로 다시 채우는 플로우. 롤링 윈도우에서 이력을 보존"
 
 categories:
-  - Streaming
+  - Databricks
 tags:
   - [Glossary, Databricks, Lakeflow, Streaming Table, Incremental Refresh]
 

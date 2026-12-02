@@ -3,7 +3,7 @@ title:  "[DE/용어] SQL 쿼리 결과 캐시 (Local / Remote result cache)"
 excerpt: "SQL 웨어하우스가 쿼리의 최종 결과를 보관해 같은 쿼리를 다시 계산하지 않게 하는 캐시"
 
 categories:
-  - Performance
+  - Databricks
 tags:
   - [Glossary, Databricks, Cache, Result Cache, SQL Warehouse]
 

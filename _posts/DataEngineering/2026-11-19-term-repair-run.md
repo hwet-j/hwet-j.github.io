@@ -3,7 +3,7 @@ title:  "[DE/용어] Repair run (실패한 task만 재실행)"
 excerpt: "실패한 Job을 처음부터 다시 돌리지 않고 실패 지점부터 복구하는 방법과 주의점"
 
 categories:
-  - Ingestion
+  - Databricks
 tags:
   - [Glossary, Databricks, Lakeflow Jobs, Retry]
 
