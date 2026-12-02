@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] Python 예외 계층 (BaseException / Exception)"
+title:  "[DE/레퍼런스] Python 예외 계층 (BaseException / Exception)"
 excerpt: "raise가 던질 수 있는 대상과 예외 클래스를 만들 때 상속할 클래스"
 
 categories:
   - Python
 tags:
-  - [Glossary, Python, Exception, Troubleshooting]
+  - [Reference, Python, Exception, Troubleshooting]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-python-exception-hierarchy/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
 [Python: The raise statement](https://docs.python.org/3/reference/simple_stmts.html)    
 [Python: Built-in Exceptions](https://docs.python.org/3/library/exceptions.html)

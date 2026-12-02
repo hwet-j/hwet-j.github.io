@@ -1,0 +1,50 @@
+---
+title:  "[DE/레퍼런스] Databricks 네트워크의 세 연결 지점 (Inbound / Classic / Outbound)"
+excerpt: "사용자→Databricks, Control plane↔Classic compute, Serverless→내 리소스로 나눠 보안하는 방식"
+
+categories:
+  - Network
+tags:
+  - [Reference, Databricks, Networking, Inbound, Outbound]
+
+toc: true
+toc_sticky: true
+published: true
+permalink: /dataengineering/term-network-inbound-outbound/
+
+date: 2026-12-02
+last_modified_at: 2026-12-02
+---
+
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
+[Databricks: Networking](https://docs.databricks.com/aws/en/security/network/)    
+[Databricks: Network reference architecture overview](https://docs.databricks.com/aws/en/security/network/deployment-architecture/)
+{: .notice--warning}
+
+# 1. 한 줄 정의
+Databricks 네트워크는 **세 연결 지점**으로 나뉘며 **각각 독립적으로 보안**합니다. (공식 문서)
+
+| 번호 | 연결 | 문서 용어 | 주요 수단 |
+|---|---|---|---|
+| ① | 사용자·애플리케이션 → Databricks | **Inbound** | IP access list, context-based ingress control, 프런트엔드 PrivateLink |
+| ② | Control plane ↔ Classic compute plane | **Classic** | SCC, 고객 관리형 VPC, 백엔드 PrivateLink |
+| ③ | Serverless compute plane → 내 리소스 | **Outbound** | 서버리스 egress 제어, NCC, 서버리스 PrivateLink |
+
+# 2. 문서의 3단계 아키텍처
+**Managed security**(기본) → **Hardened connectivity**(ingress·egress 강화) → **Isolated environment**(모두 프라이빗).
+
+# 3. 주의
+- **방향 용어는 문서 용례를 기준**으로 읽습니다. ①은 "사용자에서 Databricks로 들어옴", ③은 "서버리스에서 내 쪽으로 나감"입니다.
+- 사용자 접근 보안 기능은 **Enterprise 플랜**이 필요합니다.
+- 기본적으로 사용자는 **어떤 IP에서든** 접속할 수 있습니다.
+
+# 4. 한 줄 정리
+- **① 사용자→Databricks(Inbound), ② Control↔Classic, ③ Serverless→내 리소스(Outbound)** 를 따로 보안한다.
+
+# 관련 용어
+컴퓨트 플레인(Classic vs Serverless), VPC 엔드포인트와 PrivateLink, NCC, 고객 관리형 VPC
+
+## 🔗 참고
+- [Databricks: Networking](https://docs.databricks.com/aws/en/security/network/)
+- [Databricks: Network reference architecture overview](https://docs.databricks.com/aws/en/security/network/deployment-architecture/)

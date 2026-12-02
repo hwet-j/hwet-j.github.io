@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] raise_error (Databricks SQL / PySpark)"
+title:  "[DE/레퍼런스] raise_error (Databricks SQL / PySpark)"
 excerpt: "쿼리 실행 중 지정한 메시지로 에러를 내는 Databricks SQL·PySpark 함수"
 
 categories:
   - Python
 tags:
-  - [Glossary, Databricks, PySpark, Spark SQL, Exception]
+  - [Reference, Databricks, PySpark, Spark SQL, Exception]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-raise-error/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
 [Databricks: raise_error (SQL)](https://docs.databricks.com/aws/en/sql/language-manual/functions/raise_error)    
 [Databricks: raise_error (PySpark)](https://docs.databricks.com/aws/en/pyspark/reference/functions/raise_error)

@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] cloudFiles.maxFileAge"
+title:  "[DE/레퍼런스] cloudFiles.maxFileAge"
 excerpt: "파일 이벤트 추적 기간을 제한해 체크포인트 상태 증가를 막는 옵션과 그 위험"
 
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, maxFileAge, State Management]
+  - [Reference, Databricks, Auto Loader, maxFileAge, State Management]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-cloud-files-max-file-age/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)    
 [Configure Auto Loader for production workloads](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production)

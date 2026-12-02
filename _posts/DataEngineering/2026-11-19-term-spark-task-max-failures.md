@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] spark.task.maxFailures"
+title:  "[DE/레퍼런스] spark.task.maxFailures"
 excerpt: "task가 몇 번 연속 실패해야 Spark가 job을 포기하는지, 그리고 이 설정으로 해결되지 않는 것"
 
 categories:
   - Spark
 tags:
-  - [Glossary, Spark, Retry, Configuration]
+  - [Reference, Spark, Retry, Configuration]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-spark-task-max-failures/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Spark configuration](https://spark.apache.org/docs/latest/configuration.html)    
 [What are ACID guarantees on Databricks?](https://docs.databricks.com/aws/en/lakehouse/acid)
