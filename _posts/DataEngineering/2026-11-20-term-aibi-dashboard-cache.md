@@ -3,7 +3,7 @@ title:  "[DE/용어] AI/BI 대시보드 캐시"
 excerpt: "AI/BI 대시보드가 24시간 동안 결과를 재사용하는 방식과, 데이터가 바뀌어도 자동 갱신되지 않는 이유"
 
 categories:
-  - Performance
+  - Databricks
 tags:
   - [Glossary, Databricks, Cache, AI/BI Dashboard, Dataset]
 

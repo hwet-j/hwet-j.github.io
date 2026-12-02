@@ -3,7 +3,7 @@ title:  "[DE/Databricks] INT DataFrame을 BIGINT 테이블에 쓸 때: SQL INSER
 excerpt: "DELTA_FAILED_TO_MERGE_FIELDS의 원인인 INT/BIGINT 타입 불일치, 쓰기 방법별 차이와 해결 방법"
 
 categories:
-  - Troubleshooting
+  - Databricks
 tags:
   - [Databricks, Delta Lake, Schema Enforcement, saveAsTable, cast]
 

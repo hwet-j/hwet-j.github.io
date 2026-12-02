@@ -3,7 +3,7 @@ title:  "[DE/용어] 청크(Chunk)"
 excerpt: "큰 적재 작업을 독립적으로 성공·실패·재실행할 수 있는 단위로 쪼개는 설계 방법"
 
 categories:
-  - Ingestion
+  - DataEngineering
 tags:
   - [Glossary, Data Loading, Parallelism, Design]
 

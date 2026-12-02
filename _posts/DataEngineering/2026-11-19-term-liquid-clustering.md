@@ -3,7 +3,7 @@ title:  "[DE/용어] Liquid Clustering"
 excerpt: "파티셔닝과 ZORDER를 대체하는 레이아웃 기능을 개념부터 전환·키 선택까지"
 
 categories:
-  - Performance
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Liquid Clustering, Data Layout]
 

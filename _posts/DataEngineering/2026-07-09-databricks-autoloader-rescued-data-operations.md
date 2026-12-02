@@ -3,7 +3,7 @@ title:  "[DE/Databricks] Auto Loader _rescued_data 운영 가이드: 발생 원�
 excerpt: "_rescued_data가 무엇이고 왜 생기는지, 로그 유형별로 어떤 schemaEvolutionMode를 쓸지, 발생했을 때 UPDATE·파일 재업로드·silver 가공 중 무엇을 고를지를 공식 문서와 대조해 정리"
 
 categories:
-  - AutoLoader
+  - Databricks
 tags:
   - [Databricks, Auto Loader, Rescued Data, Schema Evolution, Bronze, Silver]
 

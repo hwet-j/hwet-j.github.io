@@ -6,7 +6,7 @@ author_profile: true
 sidebar_main: true
 ---
 
-<!-- 주제별 하위 카테고리(Lakehouse, Performance, AutoLoader, Streaming, Ingestion, Governance, Network, Troubleshooting)의 글을 모두 모은 페이지 -->
+<!-- 주제별 하위 카테고리(DataEngineering, Databricks, Spark, AWS, Network, Security, Infra, Python)의 글을 모두 모은 페이지 -->
 
 ***
 

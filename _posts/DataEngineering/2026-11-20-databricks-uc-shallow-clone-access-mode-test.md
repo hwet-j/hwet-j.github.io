@@ -3,7 +3,7 @@ title:  "[DE/Databricks] Unity Catalog Shallow Clone: Standard vs Dedicated 접�
 excerpt: "Dedicated 모드에서는 타깃을 변경할 때 소스 테이블의 MODIFY 권한까지 필요하다는 문서 내용을 실제 환경에서 두 모드로 직접 테스트해 확인"
 
 categories:
-  - Governance
+  - Security
 tags:
   - [Databricks, Unity Catalog, Shallow Clone, Access Mode, Permission, Test]
 

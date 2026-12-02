@@ -3,7 +3,7 @@ title:  "[DE/용어] 컴퓨트 플레인: Classic vs Serverless"
 excerpt: "Databricks의 코드가 실제로 '어디서' 실행되는지, 그리고 그것이 접속 Source IP를 어떻게 바꾸는지"
 
 categories:
-  - Network
+  - Infra
 tags:
   - [Glossary, Databricks, Network, Classic Compute, Serverless Compute]
 

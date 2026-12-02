@@ -3,7 +3,7 @@ title:  "[DE/용어] Delta Idempotent writes (txnAppId / txnVersion)"
 excerpt: "같은 (txnAppId, txnVersion) 쓰기를 한 번만 반영해 재시도 시 중복을 막는 Delta 쓰기 옵션"
 
 categories:
-  - Ingestion
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Idempotency, Structured Streaming, Databricks]
 

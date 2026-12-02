@@ -3,7 +3,7 @@ title:  "[DE/용어] Row-level concurrency"
 excerpt: "같은 파일의 서로 다른 행을 건드리는 동시 쓰기를 충돌 없이 처리하는 기능"
 
 categories:
-  - Lakehouse
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Concurrency, Deletion Vectors]
 

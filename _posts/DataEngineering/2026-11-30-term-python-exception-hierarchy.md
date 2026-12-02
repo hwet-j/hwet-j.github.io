@@ -3,7 +3,7 @@ title:  "[DE/용어] Python 예외 계층 (BaseException / Exception)"
 excerpt: "raise가 던질 수 있는 대상과 예외 클래스를 만들 때 상속할 클래스"
 
 categories:
-  - Troubleshooting
+  - Python
 tags:
   - [Glossary, Python, Exception, Troubleshooting]
 

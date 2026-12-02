@@ -1,5 +1,5 @@
 ---
-title: "데이터 엔지니어링 - 네트워크·아키텍처"
+title: "데이터 엔지니어링 - 네트워크"
 layout: archive
 permalink: categories/network
 author_profile: true

@@ -3,7 +3,7 @@ title:  "[DE/용어] External Location"
 excerpt: "클라우드 스토리지 경로와 접근 자격을 묶어 Unity Catalog 권한으로 통제하는 객체"
 
 categories:
-  - Governance
+  - Security
 tags:
   - [Glossary, Databricks, Unity Catalog, External Location, Governance]
 

@@ -3,7 +3,7 @@ title:  "[DE/용어] JDBC 읽기 파티션 (predicates / partitionColumn)"
 excerpt: "Spark가 Oracle 같은 DB를 병렬로 읽는 단위를 정하는 두 가지 방법과 함정"
 
 categories:
-  - Ingestion
+  - Spark
 tags:
   - [Glossary, Spark, JDBC, Oracle, Parallel Read]
 

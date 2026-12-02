@@ -3,7 +3,7 @@ title:  "[DE/용어] 워터마크 (Watermark)"
 excerpt: "이벤트 시간 기준으로 데이터가 최대 얼마나 늦을 수 있는지 엔진에 알려 상태를 정리하게 하는 임계값"
 
 categories:
-  - Streaming
+  - Spark
 tags:
   - [Glossary, Spark Streaming, Structured Streaming, Watermark]
 

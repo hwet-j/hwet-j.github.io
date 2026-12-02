@@ -3,7 +3,7 @@ title:  "[DE/용어] replaceWhere (선택적 덮어쓰기)"
 excerpt: "조건에 맞는 행만 원자적으로 교체하는 방법과 REPLACE USING/ON과의 차이"
 
 categories:
-  - Lakehouse
+  - Databricks
 tags:
   - [Glossary, Delta Lake, replaceWhere, Overwrite]
 

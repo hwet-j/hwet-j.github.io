@@ -3,7 +3,7 @@ title:  "[DE/용어] MV 증분 갱신과 비결정적 함수"
 excerpt: "Materialized View가 변경분만 계산하는 증분 갱신의 조건과, 시간 함수 등 증분을 깨뜨리는 요소"
 
 categories:
-  - Streaming
+  - Databricks
 tags:
   - [Glossary, Databricks, Materialized View, Incremental Refresh, Non-deterministic]
 

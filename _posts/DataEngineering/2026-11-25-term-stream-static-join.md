@@ -3,7 +3,7 @@ title:  "[DE/용어] 스트림-정적 조인 (Stream-static join)"
 excerpt: "스트리밍 입력의 새 행을 정적(배치) 테이블의 최신 버전과 매칭하는 상태 없는 조인"
 
 categories:
-  - Streaming
+  - Spark
 tags:
   - [Glossary, Spark Streaming, Structured Streaming, Stream Join, Delta Lake]
 

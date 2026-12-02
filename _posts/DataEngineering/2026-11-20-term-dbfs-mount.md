@@ -3,7 +3,7 @@ title:  "[DE/용어] DBFS 마운트 (/mnt)"
 excerpt: "클라우드 스토리지를 /mnt 경로의 별칭으로 연결하던 방식과, 왜 External Location으로 옮기라고 하는지"
 
 categories:
-  - Governance
+  - Security
 tags:
   - [Glossary, Databricks, DBFS, Mount, Legacy]
 

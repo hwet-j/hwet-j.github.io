@@ -3,7 +3,7 @@ title:  "[DE/용어] Delta 테이블 파티셔닝(Partitioning)"
 excerpt: "테이블 파일을 컬럼 값별로 나눠 저장하는 방식, 그리고 지금은 왜 '가급적 하지 말라'고 하는지"
 
 categories:
-  - Performance
+  - Databricks
 tags:
   - [Glossary, Delta Lake, Partitioning, Data Layout]
 

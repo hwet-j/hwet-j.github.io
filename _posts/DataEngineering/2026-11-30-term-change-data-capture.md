@@ -3,7 +3,7 @@ title:  "[DE/용어] CDC (Change Data Capture)"
 excerpt: "원천 데이터의 변경(삽입·수정·삭제)을 감지해 타깃에 반영하는 방식. 로그 기반과 쿼리 기반의 차이"
 
 categories:
-  - Ingestion
+  - DataEngineering
 tags:
   - [Glossary, CDC, Delta Lake, Lakeflow Connect, Databricks]
 

@@ -3,7 +3,7 @@ title:  "[DE/Databricks] Unity Catalog External Location 등록하기: Azure와 
 excerpt: "Storage Credential과 External Location의 관계, Azure(Access Connector)와 AWS(IAM Role) 각각의 등록 절차, 권한 부여와 문제 해결을 공식 문서 기준으로 정리"
 
 categories:
-  - Governance
+  - Security
 tags:
   - [Databricks, Unity Catalog, External Location, Storage Credential, Azure, AWS]
 
