@@ -12,11 +12,11 @@ toc_sticky: true
 published: true
 
 date: 2026-01-07
-last_modified_at: 2026-11-20
+last_modified_at: 2026-11-30
 ---
 
 업무 중 정리한 설정 절차를 일반화해서 정리했습니다. 계정·버킷·리소스 이름은 모두 **예시**(`<...>` 자리표시자)입니다.    
-**AWS**는 공식 문서(Databricks on AWS)를 직접 읽고 정리했고, **Azure**는 Microsoft Learn 원문에 접근할 수 없어 **검색 결과 요약**으로 대조했습니다. (확인일: 2026-11-20)    
+**AWS**는 공식 문서(Databricks on AWS)를, **Azure**는 Microsoft Learn 원문(Azure Databricks)을 직접 읽고 정리했습니다. (확인일: AWS 2026-11-20, Azure 원문 재확인 2026-11-30)    
 [Connect to cloud object storage using Unity Catalog](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations) ·
 [S3 storage credential & external location (manual)](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual) ·
 [Automated setup](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/s3/s3-external-location-cfn) ·
@@ -93,35 +93,50 @@ last_modified_at: 2026-11-20
 
 전체 순서: **[Azure 인프라 설정] → [권한 부여] → [Databricks 연결]**
 
-> 이 장의 Azure 세부 내용(역할 이름, 파일 이벤트 권한 등)은 **Microsoft Learn 원문을 읽지 못하고 검색 결과 요약으로 대조**했습니다. 실제 적용 전 최신 원문으로 확인하세요.
+> 이 장은 **Microsoft Learn 원문**(ADLS Gen2 external location, managed identities, Manage external locations; 2026-11 갱신본)을 근거로 합니다. 처음 정리 때 검색 요약으로 썼던 내용 중 **원문과 달랐던 부분은 아래에서 정정**했습니다.
 {: .notice--info}
+
+**사전 요건 (원문)**
+
+| 구분 | 요건 |
+|---|---|
+| Databricks | UC 활성 워크스페이스. 메타스토어의 **`CREATE STORAGE CREDENTIAL`**(계정/메타스토어 관리자는 기본 보유), 메타스토어와 credential 양쪽의 **`CREATE EXTERNAL LOCATION`** |
+| Azure 계정 | **ADLS Gen2 스토리지 계정과 컨테이너**(이그레스 비용을 피하려면 **워크스페이스와 같은 리전**) |
+| 경로 | **ASCII 문자만**(영문, 숫자, `/`, `_`, `-` 등) |
+| 스토리지 계정 | **계층 구조 네임스페이스(HNS) 필수** |
+| 불가 | **불변성(WORM) 정책이 켜진 컨테이너는 사용 불가** (UC가 컨테이너의 DELETE 권한을 요구하는데 불변성 정책이 이를 막음) |
+| 방화벽 | 스토리지 계정의 **퍼블릭 네트워크 접근을 끈 경우 "Allow Azure trusted services"(신뢰할 수 있는 Azure 서비스 허용)** 를 켜야 함 (`az storage account update --bypass AzureServices`) |
+| 작업자 권한 | Access Connector 생성: **리소스 그룹의 Contributor 또는 Owner**. 스토리지 접근 부여: **스토리지 계정의 Owner 또는 User Access Administrator** |
 
 ## 4-1. Storage Account와 Container 만들기
 
-1. Azure Portal에서 **Storage Account** 생성 — **Data Lake Gen2(계층 구조 네임스페이스, HNS)** 활성화 권장
+1. Azure Portal에서 **Storage Account** 생성 — **Data Lake Gen2 + 계층 구조 네임스페이스(HNS) 활성화는 필수**입니다. (처음 글의 "권장"을 원문 기준으로 정정)
 2. **Container** 생성
 3. 경로 형식 확인: `abfss://<컨테이너>@<스토리지계정>.dfs.core.windows.net/<경로>`
 
 ## 4-2. Access Connector 만들기
 
-1. 리소스 그룹에서 **Access Connector for Azure Databricks** 생성 (Databricks 워크스페이스와 **같은 리전** 권장 — 리전 요건의 정확한 표현은 원문 확인 필요)
-2. Access Connector는 **Managed Identity를 Databricks 계정에 연결**해 주는 Azure 1st-party 리소스입니다.
-3. 나중에 쓸 **Access Connector의 리소스 ID**를 메모합니다.
+1. 리소스 그룹에서 **Access Connector for Azure Databricks** 생성 (Portal에서 **+ Create** → "Access Connector for Azure Databricks" 검색). **Region은 연결할 스토리지 계정과 같은 리전**이어야 한다고 원문이 안내합니다. 성능을 위해 **Access Connector, 워크스페이스, 메타스토어, 스토리지를 모두 같은 리전**에 두라는 권장도 있습니다. ("워크스페이스와 같은 리전"이라는 처음 정리를 **스토리지 계정 기준**으로 정정)
+2. Access Connector는 **Managed Identity를 Databricks 계정에 연결**해 주는 **Azure 1st-party 리소스**이며, **시스템 할당 MI, 사용자 할당 MI(여러 개), 또는 둘 다**를 가질 수 있습니다. **Managed Identity 탭에서 시스템 할당은 Status를 On**으로 합니다.
+3. 나중에 쓸 **Access Connector의 리소스 ID**를 메모합니다. 형식: `/subscriptions/<구독ID>/resourceGroups/<리소스그룹>/providers/Microsoft.Databricks/accessConnectors/<커넥터이름>`
+4. 보안 참고(원문): 스토리지 계정의 **"신뢰할 수 있는 서비스 허용"이 켜져 있으면 같은 테넌트의 어떤 Access Connector든 그 스토리지 계정에 접근**할 수 있습니다.
 
 ## 4-3. 권한 부여 (Azure IAM)
 
 Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤버를 **Managed identity → Access Connector**로 선택해 역할을 부여합니다.
 
-| 역할 | 대상 | 용도 |
+| 역할 | 대상 범위 | 용도 (원문) |
 |---|---|---|
-| **Storage Blob Data Contributor** | Storage Account | **기본 접근(읽기/쓰기)** — 필수 |
-| Storage Queue Data Contributor | Storage Account | **파일 이벤트**(변경 알림 구독) 사용 시 |
-| Storage Account Contributor | Storage Account | 파일 이벤트용 **큐와 이벤트 라우팅 자동 생성** (없으면 큐·이벤트 구독을 **수동 구성**) |
-| EventGrid EventSubscription Contributor | **Resource Group** 권장 | 파일 이벤트 **자동 설정** |
+| **Storage Blob Data Contributor** | 스토리지 계정 | **데이터 읽기/쓰기** — 기본 필수 |
+| Storage Queue Data Contributor | 스토리지 계정 | Databricks가 **스토리지 큐의 파일 변경 알림을 구독**하는 데 필요 |
+| Storage Account Contributor | 스토리지 계정 | Databricks가 **스토리지 큐를 자동 생성하고 이벤트 라우팅을 구성**. 없으면 **큐와 이벤트 구독을 직접 만들어야 함** |
+| EventGrid EventSubscription Contributor | **스토리지 계정이 있는 리소스 그룹** | Databricks가 **Event Grid 구독을 자동 구성**. 없으면 **이벤트 구독을 직접 구성** |
 
-- **기본 사용만 한다면 `Storage Blob Data Contributor`만 있으면 됩니다.** 나머지 세 역할은 **파일 이벤트**(예: Auto Loader 파일 알림 모드)를 쓸 때 필요한 것입니다.
-- 위 권한을 부여하려면 **Owner 또는 User Access Administrator** 역할이 필요합니다.
-- 파일 이벤트 유형을 **Provided**(큐를 직접 만들어 사용)로 하면 **Storage Queue Data Contributor**만 있으면 됩니다.
+- **기본 사용만 한다면 `Storage Blob Data Contributor`만 있으면 됩니다.** 나머지 세 역할은 **파일 이벤트**(예: Auto Loader 파일 알림)를 쓸 때의 것입니다. 파일 이벤트용 두 역할(Account Contributor, EventGrid)은 **앞 단계 역할을 대체하지 않고 추가**로 부여합니다.
+- **더 좁은 권한 옵션(원문)**: 스토리지 계정 전체에 `Storage Blob Data Contributor`를 주는 대신, **계정에 `Storage Blob Delegator` + 특정 컨테이너에만 `Storage Blob Data Contributor`** 를 줄 수 있습니다.
+- 파일 이벤트용 권한을 **자동 설정 용도로 주지 않으면** 위치마다 **수동 구성**해야 하고, **여러 Databricks 기능 사용이 제한**된다고 원문이 안내합니다. 수동 구성은 **Databricks가 지원하지 않는 셀프서비스**입니다.
+- 위 권한을 부여하려면 **Owner 또는 User Access Administrator** 역할이 필요합니다. (Account Contributor와 EventGrid 역할 부여에는 **관리 ID와 리소스 그룹**에 대한 해당 권한이 필요하다고 원문에 있음)
+- 파일 이벤트 유형을 **Provided**(조직이 큐를 직접 만들어 제공)로 하면 **Storage Queue Data Contributor를 스토리지 계정에서** 확인합니다. 이때 **큐는 외부 위치에 해당하는 컨테이너의 Event Grid 알림을 구독**해야 하며(이벤트 유형 `Microsoft.Storage.BlobCreated` 등) **Databricks는 이 구성을 지원하지 않습니다.**
 
 > 정리해 둔 절차의 "설정 입력(Credential name, Authentication type, Access Connector ID)"은 **IAM 역할 부여 단계가 아니라 Databricks에서 credential을 만드는 단계(4-4)** 에 해당합니다. IAM에서는 **멤버로 Access Connector의 Managed Identity를 선택**합니다.
 {: .notice--info}
@@ -136,7 +151,8 @@ Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤�
    - **Access connector ID**: 만든 Access Connector의 **리소스 ID**
    - (선택) **user-assigned managed identity**를 쓰면 그 ID 입력
    - **Comment**: 어디에 쓰는 credential인지 알 수 있게 입력
-4. **계정 관리자가 아닌 사용자**는 `AzureManagedIdentity` credential을 만들려면 **Access Connector에 대한 Contributor 역할**이 필요합니다.
+4. credential을 만드는 사용자는 **메타스토어의 `CREATE STORAGE CREDENTIAL` 권한**이 필요합니다. (**계정 관리자·메타스토어 관리자는 기본 보유**, UC가 자동 활성화된 워크스페이스는 워크스페이스 관리자도 보유) "비관리자는 Access Connector에 대한 Contributor 역할이 필요"라는 처음 정리는 **이번에 읽은 원문에서 확인되지 않아 삭제**했습니다.
+5. (선택) **Limit to read-only use**로 읽기 전용 지정, **워크스페이스 바인딩**으로 사용 워크스페이스를 제한할 수 있습니다.
 
 ## 4-5. External Location 만들기
 
@@ -145,7 +161,14 @@ Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤�
    - **External location name**
    - **URL**: 만든 컨테이너 경로 (`abfss://<컨테이너>@<계정>.dfs.core.windows.net/<경로>`)
    - **Storage credential**: 4-4에서 만든 credential
-3. **Test connection**으로 검증하고, 사용자에게 권한을 부여합니다. (6장)
+   - **Storage type**은 "Azure Data Lake Storage" 선택. **파일 이벤트는 기본으로 켜져** 있고(자격이 부족하면 검증 실패 가능, 사용하지 않으면 강제 생성 선택), **File event type**은 **Automatic(권장, 큐와 이벤트 구독을 자동 생성·수명주기 관리)** 또는 **Provided(조직이 큐 제공)**
+3. 만든 뒤 **파일을 실제로 읽어 검증**합니다. 원문의 검증 방법:
+   ```python
+   display(dbutils.fs.ls('abfss://<container>@<account>.dfs.core.windows.net/'))
+   spark.read.format("csv").option("header", "true").load('abfss://<container>@<account>.dfs.core.windows.net/example.csv').display()
+   ```
+   (UI의 **Test connection** 버튼은 이번에 읽은 원문에 서술이 없어 "검증 = 파일 읽기"로 바꿨습니다.)
+4. 사용자에게 권한을 부여합니다. (6장)
 
 # 5. AWS 설정 (S3)
 
@@ -287,6 +310,7 @@ COMMENT '<comment-string>';
 | `WRITE FILES` | 경로의 파일 쓰기. **반드시 `READ FILES`도 함께** 부여해야 함 (쓰기 전 메타데이터·경로 검증에 읽기 권한 필요. `WRITE FILES`만 있으면 `PERMISSION_DENIED`) |
 | `CREATE EXTERNAL TABLE` | 이 경로를 참조하는 외부 테이블 생성 |
 | `CREATE EXTERNAL VOLUME` 등 | 외부 볼륨 생성 |
+| `CREATE MANAGED LOCATION` | 메타스토어·카탈로그·스키마의 **관리형 스토리지 위치**로 지정 (Azure 원문) |
 | `MANAGE` | External Location 권한 관리 (또는 credential·메타스토어의 `CREATE EXTERNAL LOCATION`) |
 
 ```sql
@@ -306,20 +330,20 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 
 - External Location에 **file events**를 켜면 클라우드가 보내는 **변경 알림**을 수집(예: Auto Loader 파일 알림 모드)합니다. 파일 이벤트가 **Databricks에 더 많은 데이터 접근 권한을 주는 것은 아닙니다.**
 - 유형은 **Automatic(권장)**: Databricks가 알림 인프라를 만들고 검증. AWS에서는 **S3 버킷이 `csms-*` 접두사의 관리형 SNS 토픽으로 알림을 게시**하고 **SQS 큐**가 구독하며, 큐에서 **파일 경로 메타데이터만** 읽습니다(파일 내용은 지나가지 않음). 직접 관리하는 유형도 있습니다.
-- Azure에서는 **큐와 Event Grid 구독**이 필요하고 4-3의 역할이 쓰입니다.
+- Azure에서는 **스토리지 큐와 Event Grid 구독**이 필요하고 4-3의 역할이 쓰입니다. **Automatic이면 큐와 구독이 자동 생성·관리**되고, **Provided면 조직이 큐를 만들어** Event Grid 알림(`Microsoft.Storage.BlobCreated` 등)을 구독시켜야 합니다.
 
 # 7. Azure와 AWS 대응표
 
 | 항목 | Azure | AWS |
 |---|---|---|
-| 스토리지 | Storage Account + Container (ADLS Gen2, **HNS 활성화**) | S3 버킷 (**점 금지, ACL 없음, ASCII 경로**) |
+| 스토리지 | Storage Account + Container (ADLS Gen2, **HNS 필수**, **WORM 불변성 컨테이너 불가**, ASCII 경로) | S3 버킷 (**점 금지, ACL 없음, ASCII 경로**) |
 | 경로 형식 | `abfss://<container>@<account>.dfs.core.windows.net/<path>` | `s3://<bucket>/<path>` |
 | 인증 수단 | **Access Connector for Azure Databricks**의 **Managed Identity** | **IAM Role** (cross-account 신뢰 + **external ID**, **self-assuming**) |
 | 스토리지 권한 | **Storage Blob Data Contributor** (IAM 역할 할당) | **IAM 정책**(S3 액션 + 필요 시 KMS) |
 | Credential 유형 | `Azure Managed Identity` + Access connector ID | `AWS IAM Role` + Role ARN → **External ID 복사 → 신뢰 정책 수정** |
-| 파일 이벤트 | Storage Queue + Event Grid (역할: Queue Data Contributor, Account Contributor, EventGrid EventSubscription Contributor) | **SNS 토픽(`csms-*`) + SQS 큐** |
-| 자동 설정 | (이번에 확인하지 못함) | **CloudFormation 기반 자동 설정(권장)** |
-| 검증 | Test connection | **Validate Configuration** + **Self Assume Role** 검사 |
+| 파일 이벤트 | Storage Queue + Event Grid (역할: Queue Data Contributor, Account Contributor, **EventGrid EventSubscription Contributor는 리소스 그룹 범위**) | **SNS 토픽(`csms-*`) + SQS 큐** |
+| 자동 설정 | 파일 이벤트 자동 설정은 **Automatic**(위 두 역할이 있을 때). Access Connector와 역할 부여는 Portal에서 **수동** | **CloudFormation 기반 자동 설정(권장)** |
+| 검증 | **`dbutils.fs.ls`/`spark.read`로 파일 읽기** (원문의 검증 방법) | **Validate Configuration** + **Self Assume Role** 검사 |
 
 # 8. 자주 만나는 문제
 
@@ -332,13 +356,14 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 버킷 이름에 점이 있음 | Databricks가 **점 표기 버킷을 지원하지 않음** → 다른 버킷 사용 |
 | 경로에 한글 등 비ASCII 문자 | External Location 경로는 **ASCII만** 허용 |
 | `CREATE EXTERNAL LOCATION` 권한 오류 | 메타스토어와 **credential 양쪽**의 `CREATE EXTERNAL LOCATION` 필요 |
-| Azure에서 비관리자가 credential 생성 실패 | **Access Connector에 대한 Contributor 역할** 필요 |
+| Azure에서 credential 생성 실패 | 메타스토어의 **`CREATE STORAGE CREDENTIAL`** 권한 확인. 스토리지가 **퍼블릭 접근 차단**이면 **"신뢰할 수 있는 Azure 서비스 허용"** 확인, **HNS 여부·WORM 불변성·ASCII 경로**도 확인 |
 | 권한 변경이 바로 반영되지 않음 | 읽기 전용 변경은 **최대 60분** 걸릴 수 있음 |
 
 # 9. 체크리스트
 
 - [ ] **Storage Credential → External Location → 권한 부여** 순서로 만들었는가?
-- [ ] (Azure) IAM 역할 할당의 멤버가 **Access Connector의 Managed Identity**인가? 기본은 **Storage Blob Data Contributor**뿐이고, 파일 이벤트를 쓸 때만 나머지 역할이 필요한가?
+- [ ] (Azure) IAM 역할 할당의 멤버가 **Access Connector의 Managed Identity**인가? 기본은 **Storage Blob Data Contributor**뿐이고, 파일 이벤트를 쓸 때만 나머지 역할(EventGrid는 **리소스 그룹 범위**)이 필요한가?
+- [ ] (Azure) 스토리지 계정이 **HNS 사용**, **WORM 불변성 없음**, **ASCII 경로**, 퍼블릭 접근 차단 시 **신뢰 서비스 허용**을 만족하는가? Access Connector가 **스토리지와 같은 리전**인가?
 - [ ] (AWS) 신뢰 정책에 **external ID와 자기 자신의 ARN**이 있는가? **Validate Configuration**을 통과했는가?
 - [ ] (AWS) 버킷에 **점·ACL이 없고**, 경로가 **ASCII**이며, 다른 메타스토어와 **경로가 겹치지 않는가**?
 - [ ] 사용자에게 **`READ FILES`와 `WRITE FILES`를 함께** 주었는가? **읽기 전용이 필요하면 read-only로 지정**했는가?
@@ -353,8 +378,9 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 2 | 마운트는 deprecated이며 UC·serverless와 호환되지 않음 | **공식 문서(AWS)** | DBFS mounts 문서 |
 | 3 | AWS 수동·자동 설정 절차와 제약(점 금지, ASCII, ACL, self-assuming) | **공식 문서(AWS)** | S3 external location 문서 |
 | 4 | `WRITE FILES`는 `READ FILES`가 필요 | **공식 문서(AWS)** | Manage external locations |
-| 5 | Azure의 Access Connector, 역할(Blob/Queue/Account/EventGrid)과 파일 이벤트 요건 | **검색 요약(공식 원문 미확인)** | Microsoft Learn 검색 결과 요약. **원문 미확인** |
-| 6 | Access Connector를 워크스페이스와 같은 리전에 둔다 | **사용자 정리 내용** | 원문 미확인 |
+| 5 | Azure의 Access Connector, 역할(Blob/Queue/Account/EventGrid)과 범위, 파일 이벤트(Automatic/Provided), 사전 요건(HNS 필수, WORM 불가, ASCII, 신뢰 서비스 허용) | **공식 문서(Azure, 원문 확인 2026-11-30)** | Microsoft Learn: ADLS Gen2 external location, managed identities, Manage external locations (2026-11 갱신본) |
+| 6 | Access Connector의 리전 | **공식 문서(Azure, 원문 확인)** | **스토리지 계정과 같은 리전**이 요건, 모든 구성요소를 같은 리전에 두는 것은 성능 권장. 처음 정리("워크스페이스와 같은 리전")를 정정 |
+| 6-1 | "비관리자는 Access Connector Contributor 필요" | **원문에서 확인되지 않아 삭제** | credential 생성 요건은 `CREATE STORAGE CREDENTIAL` 권한 |
 | 7 | 마운트는 "보안이 취약하다" | **문서에 없는 표현** | 문서의 표현은 deprecated, UC 비호환 |
 | 8 | 코드·설정 예시 | **예시** | 직접 실행해 검증하지 않음 (**직접 테스트 결과 없음**) |
 

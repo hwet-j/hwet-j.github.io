@@ -12,7 +12,7 @@ toc_sticky: true
 published: true
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-11-30
 ---
 
 용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
@@ -51,7 +51,8 @@ last_modified_at: 2026-11-20
 1. **Access Connector for Azure Databricks** 생성
 2. Storage Account에서 Access Connector의 Managed Identity에 **`Storage Blob Data Contributor`** 역할 부여
 3. Databricks에서 **Azure Managed Identity** 유형으로 credential 생성 (**Access connector ID** 입력)
-4. 계정 관리자가 아니면 Access Connector에 대한 **Contributor 역할**이 필요
+4. credential을 만드는 사용자는 메타스토어의 **`CREATE STORAGE CREDENTIAL`** 권한이 필요합니다. (Azure 원문 확인. 이전 버전의 "비관리자는 Access Connector Contributor 필요"는 원문에서 확인되지 않아 삭제)
+5. Access Connector의 **Region은 연결할 스토리지 계정과 같은 리전**, 스토리지 계정은 **HNS 필수**입니다. (Azure 원문)
 
 # 3. 필요한 권한
 
