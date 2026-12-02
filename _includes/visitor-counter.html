@@ -1,0 +1,21 @@
+{%- assign gc_code = site.goatcounter.code | default: '' | strip -%}
+{%- if jekyll.environment == 'production' and gc_code != '' -%}
+<li id="visitor-counter" style="display:none; font-size:0.85em;">
+  👀 <span style="font-family:'Cafe24Oneprettynight';">오늘</span> <b id="vc-today">-</b>
+  <span style="font-family:'Cafe24Oneprettynight';">/ 전체</span> <b id="vc-total">-</b>
+</li>
+<script>
+(function () {
+  var base = 'https://{{ gc_code }}.goatcounter.com/counter/TOTAL.json';
+  var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var today = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  function load(url, id) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { document.getElementById(id).textContent = j.count; return true; });
+  }
+  Promise.all([load(base, 'vc-total'), load(base + '?start=' + today + '&end=' + today, 'vc-today')])
+    .then(function () { document.getElementById('visitor-counter').style.display = ''; })
+    .catch(function () { /* 카운터가 꺼져 있거나 오류면 표시하지 않는다 */ });
+})();
+</script>
+{%- endif -%}
