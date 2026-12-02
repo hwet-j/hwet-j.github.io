@@ -5,7 +5,7 @@ excerpt: "서버리스 컴퓨트가 외부 서버에 접속할 때 쓰는 공인
 categories:
   - Network
 tags:
-  - [Glossary, Databricks, Network, Serverless Compute, Firewall]
+  - [Glossary, Databricks, Networking, Serverless Compute, Firewall]
 
 toc: true
 toc_sticky: true

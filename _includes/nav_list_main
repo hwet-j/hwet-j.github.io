@@ -39,7 +39,7 @@
                                       <li><a href="/categories/data-engineering" class="">전체({{de_posts.size}})</a></li>
                                       {% for category in site.categories %}
                                           {% if category[0] == "DataEngineering" %}
-                                              <li><a href="/categories/de-general" class="">데이터 엔지니어링 일반({{category[1].size}})</a></li>
+                                              <li><a href="/categories/de-general" class="">일반({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}
@@ -69,7 +69,7 @@
                                       {% endfor %}
                                       {% for category in site.categories %}
                                           {% if category[0] == "Infra" %}
-                                              <li><a href="/categories/infra" class="">인프라·아키텍처({{category[1].size}})</a></li>
+                                              <li><a href="/categories/infra" class="">인프라({{category[1].size}})</a></li>
                                           {% endif %}
                                       {% endfor %}
                                       {% for category in site.categories %}

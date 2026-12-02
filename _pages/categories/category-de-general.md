@@ -1,5 +1,5 @@
 ---
-title: "데이터 엔지니어링 - 데이터 엔지니어링 일반(개념·설계·패턴)"
+title: "데이터 엔지니어링 - 일반"
 layout: archive
 permalink: categories/de-general
 author_profile: true

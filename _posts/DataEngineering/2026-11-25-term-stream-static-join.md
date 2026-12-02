@@ -5,7 +5,7 @@ excerpt: "스트리밍 입력의 새 행을 정적(배치) 테이블의 최신 �
 categories:
   - Spark
 tags:
-  - [Glossary, Spark Streaming, Structured Streaming, Stream Join, Delta Lake]
+  - [Glossary, Structured Streaming, Stream Join, Delta Lake]
 
 toc: true
 toc_sticky: true

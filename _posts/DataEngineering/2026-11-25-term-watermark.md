@@ -5,7 +5,7 @@ excerpt: "이벤트 시간 기준으로 데이터가 최대 얼마나 늦을 수
 categories:
   - Spark
 tags:
-  - [Glossary, Spark Streaming, Structured Streaming, Watermark]
+  - [Glossary, Structured Streaming, Watermark]
 
 toc: true
 toc_sticky: true
