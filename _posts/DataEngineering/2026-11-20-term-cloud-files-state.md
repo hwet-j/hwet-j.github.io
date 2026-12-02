@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] cloud_files_state (테이블 반환 함수)"
+title:  "[DE/레퍼런스] cloud_files_state (테이블 반환 함수)"
 excerpt: "Auto Loader가 체크포인트에 저장한 파일별 상태를 SQL로 조회하는 함수"
 
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, cloud_files_state, Monitoring]
+  - [Reference, Databricks, Auto Loader, cloud_files_state, Monitoring]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-cloud-files-state/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [cloud_files_state table-valued function](https://docs.databricks.com/aws/en/sql/language-manual/functions/cloud_files_state)    
 [Configure Auto Loader for production workloads](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production)

@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] spark.speculation (추측 실행)"
+title:  "[DE/레퍼런스] spark.speculation (추측 실행)"
 excerpt: "느린 태스크를 다른 실행기에서 다시 실행하는 기능. 외부 sink에서는 중복 쓰기 위험"
 
 categories:
   - Spark
 tags:
-  - [Glossary, Spark, Spark Configuration, Idempotency]
+  - [Reference, Spark, Spark Configuration, Idempotency]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-spark-speculation/
 
 date: 2026-11-26
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26)    
 [Spark: Configuration](https://spark.apache.org/docs/latest/configuration.html)
 {: .notice--warning}

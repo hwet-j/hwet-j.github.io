@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] MERGE의 WHEN NOT MATCHED BY SOURCE"
+title:  "[DE/레퍼런스] MERGE의 WHEN NOT MATCHED BY SOURCE"
 excerpt: "소스에 대응 행이 없는 타깃 행을 삭제하거나 갱신하는 MERGE 절. 삭제 반영에 사용"
 
 categories:
   - Databricks
 tags:
-  - [Glossary, Delta Lake, MERGE, Databricks, CDC]
+  - [Reference, Delta Lake, MERGE, Databricks, CDC]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-merge-not-matched-by-source/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
 [Databricks: MERGE INTO](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into)
 {: .notice--warning}

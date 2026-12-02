@@ -1,11 +1,11 @@
 ---
-title:  "[DE/용어] Auto Loader 스키마 진화 모드 (cloudFiles.schemaEvolutionMode)"
+title:  "[DE/레퍼런스] Auto Loader 스키마 진화 모드 (cloudFiles.schemaEvolutionMode)"
 excerpt: "새 컬럼이 들어왔을 때 Auto Loader가 어떻게 반응할지 정하는 다섯 가지 모드"
 
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, Schema Evolution, schemaEvolutionMode]
+  - [Reference, Databricks, Auto Loader, Schema Evolution, schemaEvolutionMode]
 
 toc: true
 toc_sticky: true
@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/term-auto-loader-schema-evolution-mode/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Schema inference and evolution](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema)    
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)
