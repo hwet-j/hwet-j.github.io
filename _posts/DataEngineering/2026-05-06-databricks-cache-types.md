@@ -3,13 +3,14 @@ title:  "[DE/Databricks] Databricks 캐시 총정리: Disk Cache, Result Cache, 
 excerpt: "어떤 캐시가 무엇을 어디에 저장하고 언제 사라지는지, 흔한 설명과 공식 문서의 차이까지 한 번에 정리"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Databricks, Cache, Disk Cache, Result Cache, Spark Cache, Dashboard]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-cache-types/
 
 date: 2026-05-06
 last_modified_at: 2026-11-20

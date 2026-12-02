@@ -3,13 +3,14 @@ title:  "[DE/용어] SSH reverse tunnel (역방향 SSH 터널)"
 excerpt: "방화벽의 인바운드를 열지 않고 사내 리소스를 Databricks에서 쓰게 하는 연결 방식"
 
 categories:
-  - DataEngineering
+  - Network
 tags:
   - [Glossary, Databricks, Network, SSH, On-premises]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-ssh-reverse-tunnel/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

@@ -3,13 +3,14 @@ title:  "[DE/용어] Repair run (실패한 task만 재실행)"
 excerpt: "실패한 Job을 처음부터 다시 돌리지 않고 실패 지점부터 복구하는 방법과 주의점"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Databricks, Lakeflow Jobs, Retry]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-repair-run/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

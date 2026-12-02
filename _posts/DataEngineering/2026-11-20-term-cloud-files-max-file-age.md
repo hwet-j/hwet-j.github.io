@@ -3,13 +3,14 @@ title:  "[DE/용어] cloudFiles.maxFileAge"
 excerpt: "파일 이벤트 추적 기간을 제한해 체크포인트 상태 증가를 막는 옵션과 그 위험"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, maxFileAge, State Management]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-cloud-files-max-file-age/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

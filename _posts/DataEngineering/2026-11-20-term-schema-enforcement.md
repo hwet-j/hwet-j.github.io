@@ -3,13 +3,14 @@ title:  "[DE/용어] 스키마 강제(Schema enforcement)"
 excerpt: "Delta 테이블이 '맞지 않는 데이터'를 쓰기 시점에 막는 규칙과, INSERT·MERGE·DataFrame append의 차이"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, Schema, Schema Enforcement]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-schema-enforcement/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

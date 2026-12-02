@@ -3,13 +3,14 @@ title:  "[DE/용어] Storage Credential"
 excerpt: "클라우드 스토리지에 접근하는 인증·인가 수단(AWS IAM 역할, Azure Managed Identity)을 담은 Unity Catalog 객체"
 
 categories:
-  - DataEngineering
+  - Governance
 tags:
   - [Glossary, Databricks, Unity Catalog, Storage Credential, IAM, Managed Identity]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-storage-credential/
 
 date: 2026-11-20
 last_modified_at: 2026-11-30

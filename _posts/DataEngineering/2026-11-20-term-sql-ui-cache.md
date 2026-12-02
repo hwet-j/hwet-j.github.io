@@ -3,13 +3,14 @@ title:  "[DE/용어] Databricks SQL UI cache"
 excerpt: "SQL 편집기와 레거시 SQL 대시보드에서 최근 결과를 바로 보여주는 사용자별 캐시"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Databricks, Cache, SQL UI Cache, SQL Editor]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-sql-ui-cache/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

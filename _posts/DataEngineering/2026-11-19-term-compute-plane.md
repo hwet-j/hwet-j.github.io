@@ -3,13 +3,14 @@ title:  "[DE/용어] 컴퓨트 플레인: Classic vs Serverless"
 excerpt: "Databricks의 코드가 실제로 '어디서' 실행되는지, 그리고 그것이 접속 Source IP를 어떻게 바꾸는지"
 
 categories:
-  - DataEngineering
+  - Network
 tags:
   - [Glossary, Databricks, Network, Classic Compute, Serverless Compute]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-compute-plane/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

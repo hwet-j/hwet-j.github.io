@@ -3,13 +3,14 @@ title:  "[DE/용어] MERGE의 WHEN NOT MATCHED BY SOURCE"
 excerpt: "소스에 대응 행이 없는 타깃 행을 삭제하거나 갱신하는 MERGE 절. 삭제 반영에 사용"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Delta Lake, MERGE, Databricks, CDC]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-merge-not-matched-by-source/
 
 date: 2026-11-30
 last_modified_at: 2026-11-30

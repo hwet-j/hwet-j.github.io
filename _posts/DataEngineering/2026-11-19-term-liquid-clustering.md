@@ -3,13 +3,14 @@ title:  "[DE/용어] Liquid Clustering"
 excerpt: "파티셔닝과 ZORDER를 대체하는 레이아웃 기능을 개념부터 전환·키 선택까지"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Delta Lake, Liquid Clustering, Data Layout]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-liquid-clustering/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

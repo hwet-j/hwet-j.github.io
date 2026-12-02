@@ -3,13 +3,14 @@ title:  "[DE/용어] Deep clone"
 excerpt: "소스 테이블의 데이터와 메타데이터를 모두 복사해 소스와 독립된 복사본을 만드는 CLONE"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Databricks, Delta Lake, Clone, Deep Clone]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-deep-clone/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

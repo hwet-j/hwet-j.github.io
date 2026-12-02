@@ -3,13 +3,14 @@ title:  "[DE/용어] SQL 쿼리 결과 캐시 (Local / Remote result cache)"
 excerpt: "SQL 웨어하우스가 쿼리의 최종 결과를 보관해 같은 쿼리를 다시 계산하지 않게 하는 캐시"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Databricks, Cache, Result Cache, SQL Warehouse]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-sql-result-cache/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

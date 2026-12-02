@@ -3,13 +3,14 @@ title:  "[DE/용어] Python 예외 계층 (BaseException / Exception)"
 excerpt: "raise가 던질 수 있는 대상과 예외 클래스를 만들 때 상속할 클래스"
 
 categories:
-  - DataEngineering
+  - Troubleshooting
 tags:
   - [Glossary, Python, Exception, Troubleshooting]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-python-exception-hierarchy/
 
 date: 2026-11-30
 last_modified_at: 2026-11-30

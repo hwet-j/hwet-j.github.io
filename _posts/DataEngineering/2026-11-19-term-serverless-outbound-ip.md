@@ -3,13 +3,14 @@ title:  "[DE/용어] 서버리스 아웃바운드 IP (방화벽 허용 목록)"
 excerpt: "서버리스 컴퓨트가 외부 서버에 접속할 때 쓰는 공인 IP를 알아내고 방화벽에 등록하는 방법"
 
 categories:
-  - DataEngineering
+  - Network
 tags:
   - [Glossary, Databricks, Network, Serverless Compute, Firewall]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-serverless-outbound-ip/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

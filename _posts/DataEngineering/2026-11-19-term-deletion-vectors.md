@@ -3,13 +3,14 @@ title:  "[DE/용어] Deletion vectors"
 excerpt: "행을 지우거나 바꿀 때 파일 전체를 다시 쓰지 않고 '표시'만 해 두는 기능"
 
 categories:
-  - DataEngineering
+  - Performance
 tags:
   - [Glossary, Delta Lake, Deletion Vectors, Performance]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-deletion-vectors/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

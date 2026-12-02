@@ -3,13 +3,14 @@ title:  "[DE/용어] spark.task.maxFailures"
 excerpt: "task가 몇 번 연속 실패해야 Spark가 job을 포기하는지, 그리고 이 설정으로 해결되지 않는 것"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Spark, Retry, Configuration]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-spark-task-max-failures/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

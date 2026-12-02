@@ -3,13 +3,14 @@ title:  "[DE/용어] Unity Catalog 테이블 권한 (USE CATALOG, USE SCHEMA, SE
 excerpt: "테이블에 접근하려면 왜 카탈로그·스키마 권한까지 필요한지, 그리고 SELECT와 MODIFY의 의미"
 
 categories:
-  - DataEngineering
+  - Governance
 tags:
   - [Glossary, Databricks, Unity Catalog, Privileges, Permission]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-uc-table-privileges/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

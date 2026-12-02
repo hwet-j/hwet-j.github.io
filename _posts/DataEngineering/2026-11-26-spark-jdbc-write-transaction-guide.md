@@ -3,13 +3,14 @@ title:  "[DE/Spark] JDBC 쓰기의 트랜잭션 범위와 '전부 성공/전부 
 excerpt: "Delta의 ACID가 Oracle 같은 외부 JDBC 대상에는 적용되지 않는 이유, 실패 시 되돌리는 방법, staging 후 전환·replaceWhere·idempotent write 설계를 공식 문서와 대조해 정리"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Spark, JDBC, Oracle, Delta Lake, Transaction, Idempotency, Databricks]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
 last_modified_at: 2026-11-30

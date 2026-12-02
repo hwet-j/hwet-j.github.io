@@ -3,13 +3,14 @@ title:  "[DE/용어] spark.speculation (추측 실행)"
 excerpt: "느린 태스크를 다른 실행기에서 다시 실행하는 기능. 외부 sink에서는 중복 쓰기 위험"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Spark, Spark Configuration, Idempotency]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-spark-speculation/
 
 date: 2026-11-26
 last_modified_at: 2026-11-30

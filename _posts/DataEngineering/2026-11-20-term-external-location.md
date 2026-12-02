@@ -3,13 +3,14 @@ title:  "[DE/용어] External Location"
 excerpt: "클라우드 스토리지 경로와 접근 자격을 묶어 Unity Catalog 권한으로 통제하는 객체"
 
 categories:
-  - DataEngineering
+  - Governance
 tags:
   - [Glossary, Databricks, Unity Catalog, External Location, Governance]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-external-location/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

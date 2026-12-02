@@ -3,13 +3,14 @@ title:  "[DE/용어] raise_error (Databricks SQL / PySpark)"
 excerpt: "쿼리 실행 중 지정한 메시지로 에러를 내는 Databricks SQL·PySpark 함수"
 
 categories:
-  - DataEngineering
+  - Troubleshooting
 tags:
   - [Glossary, Databricks, PySpark, Spark SQL, Exception]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-raise-error/
 
 date: 2026-11-30
 last_modified_at: 2026-11-30

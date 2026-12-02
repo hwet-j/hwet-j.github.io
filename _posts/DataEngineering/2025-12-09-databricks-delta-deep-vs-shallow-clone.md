@@ -3,13 +3,14 @@ title:  "[DE/Databricks] Delta Deep Clone vs Shallow Clone: 개념 비교와 소
 excerpt: "두 클론의 차이를 공식 문서로 정리하고, 16개 테이블(50~450MB)을 직접 측정한 결과로 '크기보다 파일 개수가 시간에 영향을 준다'는 결론을 검증"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Databricks, Delta Lake, Clone, Deep Clone, Shallow Clone, Benchmark]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/databricks-delta-deep-vs-shallow-clone/
 
 date: 2025-12-09
 last_modified_at: 2026-11-20

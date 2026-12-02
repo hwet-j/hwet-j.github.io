@@ -3,13 +3,14 @@ title:  "[DE/용어] 컴퓨트 접근 모드: Standard vs Dedicated"
 excerpt: "컴퓨트를 누가 쓰고 어떤 데이터에 접근하는지를 정하는 보안 설정과 두 모드의 차이"
 
 categories:
-  - DataEngineering
+  - Governance
 tags:
   - [Glossary, Databricks, Unity Catalog, Access Mode, Compute]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-uc-access-mode/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

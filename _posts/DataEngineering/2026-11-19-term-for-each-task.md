@@ -3,13 +3,14 @@ title:  "[DE/용어] Lakeflow Jobs의 For each task"
 excerpt: "입력 목록의 항목마다 task를 반복 실행하는 기능: 구성, 입력 전달, 동시성"
 
 categories:
-  - DataEngineering
+  - Ingestion
 tags:
   - [Glossary, Databricks, Lakeflow Jobs, Workflow]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-for-each-task/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

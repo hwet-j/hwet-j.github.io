@@ -3,13 +3,14 @@ title:  "[DE/용어] 격리 수준: WriteSerializable과 Serializable"
 excerpt: "동시에 쓰는 작업들이 서로 어떻게 영향을 주는지 정하는 설정을 예제로 이해하기"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, Isolation Level, Concurrency]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-isolation-levels/
 
 date: 2026-11-19
 last_modified_at: 2026-11-19

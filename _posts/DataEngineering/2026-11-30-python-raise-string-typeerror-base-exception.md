@@ -3,13 +3,14 @@ title:  "[DE/Python] TypeError: exceptions must derive from BaseException (Datab
 excerpt: "else 분기에서 raise에 문자열을 그대로 던져 생기는 TypeError의 원인, ValueError로 고치는 방법, else로 빠진 값을 진단하는 방법, raise·assert·raise_error 구분을 공식 문서 기준으로 정리"
 
 categories:
-  - DataEngineering
+  - Troubleshooting
 tags:
   - [Python, PySpark, Databricks, Troubleshooting, Exception]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/python-raise-string-typeerror-base-exception/
 
 date: 2026-11-30
 last_modified_at: 2026-11-30

@@ -3,13 +3,14 @@ title:  "[DE/용어] 스키마 진화(Schema evolution, mergeSchema)"
 excerpt: "들어오는 데이터에 맞춰 테이블 스키마를 자동으로 바꾸는 기능: 무엇을 해 주고 무엇은 해 주지 않는가"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, Schema, Schema Evolution]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-schema-evolution/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

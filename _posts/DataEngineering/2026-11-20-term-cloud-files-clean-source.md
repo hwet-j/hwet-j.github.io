@@ -3,13 +3,14 @@ title:  "[DE/용어] cloudFiles.cleanSource"
 excerpt: "처리가 끝난 원본 파일을 자동으로 이동(MOVE)하거나 삭제(DELETE)하는 옵션과 타이밍·제약"
 
 categories:
-  - DataEngineering
+  - AutoLoader
 tags:
   - [Glossary, Databricks, Auto Loader, cleanSource, Source Cleanup]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-cloud-files-clean-source/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20

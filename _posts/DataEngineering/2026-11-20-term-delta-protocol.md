@@ -3,13 +3,14 @@ title:  "[DE/용어] Delta 프로토콜과 Table feature"
 excerpt: "기능을 켤 때 '테이블 프로토콜이 올라간다'는 말의 의미와, 읽기/쓰기 호환성에 미치는 영향"
 
 categories:
-  - DataEngineering
+  - Lakehouse
 tags:
   - [Glossary, Delta Lake, Protocol, Table Feature]
 
 toc: true
 toc_sticky: true
 published: true
+permalink: /dataengineering/term-delta-protocol/
 
 date: 2026-11-20
 last_modified_at: 2026-11-20
