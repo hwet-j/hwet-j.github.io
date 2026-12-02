@@ -1,0 +1,17 @@
+{%- comment -%}
+  AdSense 광고 단위. _config.yml 의 adsense.publisher_id 와 해당 슬롯 ID 가 모두 있을 때만 출력한다.
+  사용: {% include adsense-unit.html slot=site.adsense.slots.post_bottom %}
+{%- endcomment -%}
+{%- assign adsense_pub = site.adsense.publisher_id | default: '' | strip -%}
+{%- assign adsense_slot = include.slot | default: '' | strip -%}
+{%- if jekyll.environment == 'production' and adsense_pub != '' and adsense_slot != '' -%}
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-{{ adsense_pub }}"
+     data-ad-slot="{{ adsense_slot }}"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+{%- endif -%}
