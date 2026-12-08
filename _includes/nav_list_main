@@ -80,6 +80,12 @@
                                       {% endfor %}
                                   </ul>
 
+        <span class="nav__sub-title">New Tech</span>
+                                  {% assign nt_posts = site.posts | where_exp: "p", "p.url contains '/newtech/'" %}
+                                  <ul>
+                                      <li><a href="/categories/new-tech" class="">신규 기술({{nt_posts.size}})</a></li>
+                                  </ul>
+
         <span class="nav__sub-title">MarkUp</span>
                           <ul>
                               {% for category in site.categories %}
