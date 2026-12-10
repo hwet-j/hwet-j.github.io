@@ -5,7 +5,7 @@ excerpt: "AI/BI 대시보드가 24시간 동안 결과를 재사용하는 방식
 categories:
   - Databricks
 tags:
-  - [Glossary, Cache, AI/BI Dashboard, Dataset]
+  - [Glossary, Cache, AI/BI Dashboard]
 
 toc: true
 toc_sticky: true

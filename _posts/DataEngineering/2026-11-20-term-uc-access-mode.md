@@ -5,7 +5,7 @@ excerpt: "컴퓨트를 누가 쓰고 어떤 데이터에 접근하는지를 정�
 categories:
   - Security
 tags:
-  - [Glossary, Databricks, Unity Catalog, Access Mode, Compute]
+  - [Glossary, Databricks, Unity Catalog, Access Mode]
 
 toc: true
 toc_sticky: true
