@@ -14,7 +14,7 @@ tech_vendor: Databricks
 tech_status: 상태 미표기
 permalink: /newtech/databricks-artifact-registry/
 
-date: 2026-12-10
+date: 2026-09-30
 last_modified_at: 2026-12-10
 ---
 

@@ -14,7 +14,7 @@ tech_vendor: Databricks
 tech_status: DBR 19+
 permalink: /newtech/databricks-variant-array-append/
 
-date: 2026-12-10
+date: 2026-12-03
 last_modified_at: 2026-12-10
 ---
 
