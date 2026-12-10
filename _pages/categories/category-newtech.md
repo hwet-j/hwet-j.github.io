@@ -1,5 +1,5 @@
 ---
-title: "신규 기술"
+title: "기술 동향"
 layout: archive
 permalink: categories/new-tech
 author_profile: true
