@@ -14,7 +14,7 @@ tech_vendor: Databricks
 tech_status: Beta
 permalink: /newtech/databricks-genie-one-slides/
 
-date: 2026-12-10
+date: 2026-11-25
 last_modified_at: 2026-12-10
 ---
 

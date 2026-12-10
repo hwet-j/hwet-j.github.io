@@ -14,7 +14,7 @@ tech_vendor: Databricks
 tech_status: Beta
 permalink: /newtech/databricks-serverless-compute-rate-limits/
 
-date: 2026-12-10
+date: 2026-11-30
 last_modified_at: 2026-12-10
 ---
 

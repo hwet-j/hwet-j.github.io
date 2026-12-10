@@ -14,7 +14,7 @@ tech_vendor: Databricks
 tech_status: Beta
 permalink: /newtech/databricks-timestamp-nanosecond/
 
-date: 2026-12-10
+date: 2026-10-12
 last_modified_at: 2026-12-10
 ---
 
