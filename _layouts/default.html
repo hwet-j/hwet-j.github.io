@@ -22,7 +22,7 @@ classes: wide
     <!--폰트 : "Cafe24Oneprettynight"-->
 
     <!--main.scss 조금이라도 빨리 로드 되길.. preload-->
-    <link rel="preload" as="style" href="{{ '/assets/css/main.css' | relative_url }}">
+    <link rel="preload" as="style" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({ startOnLoad: true })</script>
