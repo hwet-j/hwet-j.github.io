@@ -1,11 +1,11 @@
 ---
-title:  "[신기술/Databricks] Lakebase LTAP: CDC 없이 운영 데이터를 분석하는 구조와 Lakehouse//RT"
+title:  "[기술동향/Databricks] Lakebase LTAP: CDC 없이 운영 데이터를 분석하는 구조와 Lakehouse//RT"
 excerpt: "OLTP와 OLAP를 한 벌의 데이터로 서비스하는 LTAP 아키텍처와 Lakehouse//RT(Beta)의 동작, 제약, 도입 판단"
 
 categories:
   - NewTech
 tags:
-  - [New Tech, Databricks, Lakebase, LTAP, Lakehouse RT, PostgreSQL, CDC]
+  - [Tech Trends, Databricks, Lakebase, LTAP, Lakehouse RT, PostgreSQL, CDC]
 
 toc: true
 toc_sticky: true
