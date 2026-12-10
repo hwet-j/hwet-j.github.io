@@ -15,20 +15,4 @@ sidebar_main: true
 {% if posts.size == 0 %}
 아직 글이 없습니다.
 {% endif %}
-<div class="trend-list">
-{% for post in posts %}
-  {% assign checked = post.last_modified_at | default: post.date %}
-  {% assign now_s = 'now' | date: '%s' | plus: 0 %}
-  {% assign chk_s = checked | date: '%s' | plus: 0 %}
-  {% assign age_days = now_s | minus: chk_s | divided_by: 86400 %}
-  <a class="trend-card" href="{{ post.url }}">
-    <div class="trend-card__badges">
-      {% if post.tech_vendor %}<span class="trend-badge trend-badge--vendor">{{ post.tech_vendor }}</span>{% endif %}
-      {% if post.tech_status %}<span class="trend-badge trend-badge--status">{{ post.tech_status }}</span>{% endif %}
-    </div>
-    <div class="trend-card__title">{{ post.title }}</div>
-    <div class="trend-card__excerpt">{{ post.excerpt | strip_html | strip }}</div>
-    <div class="trend-card__meta">확인일 {{ checked | date: "%Y.%m.%d" }}{% if age_days > 180 %} · <span class="trend-stale">6개월 이상 지남, 최신 상태 재확인 필요</span>{% endif %}</div>
-  </a>
-{% endfor %}
-</div>
+{% for post in posts %} {% include archive-single2.html %} {% endfor %}

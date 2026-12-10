@@ -1,27 +1,26 @@
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
-
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
-
-<div class="{{ include.type | default: "list" }}__item">
-    <article class="archive-item">
-        <div>
-            <span>
-              <a href="{{ post.url }}">{{post.title}}</a>
-            </span>
-            <small> 
-              <i class="fas fa-fw fa-calendar-alt" aria-hidden="true"> </i>{{ post.date | date: " %Y.%m.%d" }}
-              {% if site.category_archive.type and post.categories[0] and site.tag_archive.type and post.tags[0] %}
-                {%- include post__taxonomy.html -%}
-              {% endif %}
-            </small>
-        </div>
-      </article>
+<div class="post-card-wrap" markdown="0">
+{% assign checked = post.last_modified_at | default: post.date %}
+{% assign is_de = false %}
+{% if post.url contains '/dataengineering/' or post.url contains '/newtech/' %}{% assign is_de = true %}{% endif %}
+<a class="post-card" href="{{ post.url }}">
+  <div class="post-card__badges">
+    {% if post.tech_vendor %}<span class="post-badge post-badge--vendor">{{ post.tech_vendor }}</span>{% endif %}
+    {% if post.tech_status %}<span class="post-badge post-badge--status">{{ post.tech_status }}</span>{% endif %}
+    {% if is_de %}
+      {% if post.tags contains 'Glossary' %}<span class="post-badge post-badge--glossary">용어</span>
+      {% elsif post.tags contains 'Reference' %}<span class="post-badge post-badge--reference">레퍼런스</span>{% endif %}
+    {% elsif post.categories[0] %}
+      <span class="post-badge post-badge--vendor">{{ post.categories[0] }}</span>
+    {% endif %}
+  </div>
+  <div class="post-card__title">{{ post.title }}</div>
+  {% if is_de and post.excerpt %}<div class="post-card__excerpt">{{ post.excerpt | strip_html | strip }}</div>{% endif %}
+  <div class="post-card__meta">
+    {% if post.tech_status %}확인일 {{ checked | date: "%Y.%m.%d" }}
+      {% assign now_s = 'now' | date: '%s' | plus: 0 %}{% assign chk_s = checked | date: '%s' | plus: 0 %}
+      {% assign age_days = now_s | minus: chk_s | divided_by: 86400 %}
+      {% if age_days > 180 %} · <span class="post-card__stale">6개월 이상 지남, 최신 상태 재확인 필요</span>{% endif %}
+    {% else %}{{ post.date | date: "%Y.%m.%d" }}{% endif %}
+  </div>
+</a>
 </div>
