@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)    
 [AWS: Subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)    
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-02
 {: .notice--warning}
 
 # 1. 한 줄 정의
+
 | 용어 | 정의 (AWS 문서) |
 |---|---|
 | **VPC** | AWS 리소스를 띄우는 **논리적으로 격리된 가상 네트워크**. 데이터센터의 전통적 네트워크와 비슷 |

@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [cloud_files_state table-valued function](https://docs.databricks.com/aws/en/sql/language-manual/functions/cloud_files_state)    
 [Configure Auto Loader for production workloads](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production)
@@ -24,7 +24,7 @@ last_modified_at: 2026-12-02
 
 # 0. 이 글을 읽기 전에
 
-**Auto Loader 파일 추적과 체크포인트** 글에서 "파일별 상태가 체크포인트에 저장된다"고 했습니다. 이 글은 그 상태를 **눈으로 확인하는 방법**입니다.
+**[Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/)** 글에서 "파일별 상태가 체크포인트에 저장된다"고 했습니다. 이 글은 그 상태를 **눈으로 확인하는 방법**입니다.
 
 # 1. 한 줄 정의
 

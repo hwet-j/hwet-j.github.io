@@ -25,7 +25,6 @@ last_modified_at: 2026-11-26
 [Transform data with pipelines](https://docs.databricks.com/aws/en/ldp/transform)
 {: .notice--warning}
 
-> 이 글의 테이블·컬럼 이름(`SALES.ORDERS`, `order_dt` 등)은 모두 **예시 이름**입니다.    
 > 이 글은 **공식 문서를 대조해 정리한 것**이며 **직접 실행·측정한 테스트 결과가 아닙니다.** 문서에 없는 설계 아이디어는 **"추정(설계 제안)"** 으로 표시했고, **적용 전에 이벤트 로그로 검증**해야 합니다. (11장 근거 표)    
 > 앞 글 [스트리밍 조인·워터마크·MV 증분 갱신 정리](/dataengineering/spark-streaming-join-watermark-incremental/)의 7~9장을 **해결 전략 중심**으로 확장한 글입니다.
 

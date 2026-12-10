@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)    
 [Databricks: Customer-managed VPC](https://docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc)

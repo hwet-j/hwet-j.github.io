@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)    
 [USE_CACHED_RESULT](https://docs.databricks.com/aws/en/sql/language-manual/parameters/use_cached_result)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-**Disk cache**가 "원본 파일 읽기"를 줄인다면, **Result cache**는 "계산 자체를 건너뛰는" 캐시입니다. 이 글의 내용은 **Databricks SQL의 SQL 웨어하우스** 기준입니다.
+**[Disk cache](/dataengineering/term-disk-cache/)**가 "원본 파일 읽기"를 줄인다면, **Result cache**는 "계산 자체를 건너뛰는" 캐시입니다. 이 글의 내용은 **Databricks SQL의 SQL 웨어하우스** 기준입니다.
 
 # 1. 한 줄 정의
 

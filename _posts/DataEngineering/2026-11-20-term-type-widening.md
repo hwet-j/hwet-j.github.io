@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Type widening](https://docs.databricks.com/aws/en/tables/features/type-widening)    
 [Delta Lake feature compatibility and protocols](https://docs.databricks.com/aws/en/delta/feature-compatibility)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-"기존 테이블의 컬럼 타입을 INT에서 BIGINT로 바꾸고 싶은데 데이터를 전부 다시 써야 하나?"에 대한 답입니다. **스키마 강제**, **스키마 진화** 글을 보시면 좋습니다.
+"기존 테이블의 컬럼 타입을 INT에서 BIGINT로 바꾸고 싶은데 데이터를 전부 다시 써야 하나?"에 대한 답입니다. **[스키마 강제](/dataengineering/term-schema-enforcement/)**, **[스키마 진화](/dataengineering/term-schema-evolution/)** 글을 보시면 좋습니다.
 
 # 1. 한 줄 정의
 

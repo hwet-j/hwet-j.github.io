@@ -25,7 +25,6 @@ last_modified_at: 2026-11-30
 [Databricks: Incremental refresh for materialized views](https://docs.databricks.com/aws/en/optimizations/incremental-refresh)
 {: .notice--warning}
 
-> 이 글의 테이블·컬럼 이름(`SALES.ORDERS`, `order_dt` 등)은 모두 **예시 이름**입니다.    
 > 이 글은 **공식 문서를 대조해 정리한 것**이며, **직접 실행·측정한 테스트 결과가 아닙니다.** 설계 해석이 들어간 부분은 "추정"으로 표시했습니다. (10장 근거 표 참고)
 
 # 1. 상황
@@ -324,7 +323,7 @@ FROM SALES.ORDERS;
 | SELECT 목록 | **불가** | 출력 값이 시간에 따라 바뀌어 **쿼리가 비결정적**이 됨 |
 | 조인 조건 | **불가** | 위와 같음 |
 | 집계 | **불가** | 위와 같음 |
-| `rand()`, `uuid()` 등 | **불가** (문서는 "그 밖의 비결정적 함수는 미지원"이라고만 서술, **개별 함수명·WHERE 내 동작은 문서에 없음** → 미지원으로 간주) |
+| `rand()`, `uuid()` 등 | **불가** | 문서는 "그 밖의 비결정적 함수는 미지원"이라고만 서술. **개별 함수명·WHERE 내 동작은 문서에 없음** → 미지원으로 간주 |
 
 - 문서가 제시하는 **롤링 윈도우 대안**: `REPLACE WHERE` 플로우 (`FLOW REPLACE WHERE order_dt >= date_add(current_date(), -7)`). (링크 페이지는 이번에 열람하지 않음)
 - 해결 방향 (추정): SELECT에서 쓰던 `current_date()`는 **조회하는 쪽(뷰 위의 쿼리)** 으로 옮기고, MV에는 **날짜 컬럼 원본**을 담는다.

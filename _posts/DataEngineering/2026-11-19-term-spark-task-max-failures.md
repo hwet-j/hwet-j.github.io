@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Spark configuration](https://spark.apache.org/docs/latest/configuration.html)    
 [What are ACID guarantees on Databricks?](https://docs.databricks.com/aws/en/lakehouse/acid)
@@ -34,7 +34,7 @@ Job (쓰기/액션 1회)
      └─ Task (파티션 1개를 처리하는 최소 실행 단위)  ← 이 글의 주인공
 ```
 
-- DataFrame의 **파티션 하나 = task 하나**입니다. (예: JDBC 읽기 파티션 12개 → 읽기 stage의 task 12개)
+- DataFrame의 **파티션 하나 = task 하나**입니다. (예: [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/) 12개 → 읽기 stage의 task 12개)
 - task들은 워커(executor)에서 병렬로 실행됩니다.
 - **task 하나가 실패하면 Spark는 그 task를 다시 시도**합니다. 이 재시도 한도를 정하는 것이 `spark.task.maxFailures`입니다.
 

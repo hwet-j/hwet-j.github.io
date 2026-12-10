@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Schema inference and evolution](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema)    
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)
@@ -24,7 +24,7 @@ last_modified_at: 2026-12-02
 
 # 0. 이 글을 읽기 전에
 
-일반적인 Delta 스키마 진화(`mergeSchema`)와 달리, **Auto Loader는 읽기 쪽 스키마**(`schemaLocation`에 저장된 추론 결과)를 **스트림이 어떻게 진화시킬지** 별도의 옵션으로 정합니다. 그 옵션이 `cloudFiles.schemaEvolutionMode`입니다.
+일반적인 Delta [스키마 진화](/dataengineering/term-schema-evolution/)(`mergeSchema`)와 달리, **Auto Loader는 읽기 쪽 스키마**(`schemaLocation`에 저장된 추론 결과)를 **스트림이 어떻게 진화시킬지** 별도의 옵션으로 정합니다. 그 옵션이 `cloudFiles.schemaEvolutionMode`입니다.
 
 # 1. 한 줄 정의
 

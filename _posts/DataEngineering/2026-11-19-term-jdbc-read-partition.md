@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Spark JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)    
 [PySpark DataFrameReader.jdbc](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.jdbc.html)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-"월별로 나눠서 병렬로 조회한다"고 할 때, Spark 안에서는 정확히 무슨 일이 일어나는지 설명합니다. 이 글의 "파티션"은 **읽는 단위**이고, Delta 테이블의 **저장 파티셔닝**(→ Delta 테이블 파티셔닝 글)과는 다른 개념입니다.
+"월별로 나눠서 병렬로 조회한다"고 할 때, Spark 안에서는 정확히 무슨 일이 일어나는지 설명합니다. 이 글의 "파티션"은 **읽는 단위**이고, Delta 테이블의 **저장 파티셔닝**(→ [Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/) 글)과는 다른 개념입니다.
 
 # 1. 한 줄 정의
 

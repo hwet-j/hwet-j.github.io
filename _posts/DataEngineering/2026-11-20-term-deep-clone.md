@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone)    
 [CREATE TABLE CLONE](https://docs.databricks.com/aws/en/sql/language-manual/delta-clone)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-"운영 테이블을 통째로 백업해 두고 싶다"는 요구에 쓰는 기능입니다. 얕은 복제(**Shallow clone**)와 비교하면 이해가 쉽습니다.
+"운영 테이블을 통째로 백업해 두고 싶다"는 요구에 쓰는 기능입니다. 얕은 복제(**[Shallow clone](/dataengineering/term-shallow-clone/)**)와 비교하면 이해가 쉽습니다.
 
 # 1. 한 줄 정의
 

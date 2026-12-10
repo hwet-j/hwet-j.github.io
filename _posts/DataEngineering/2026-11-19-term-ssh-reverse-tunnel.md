@@ -16,14 +16,14 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Connect to on-premises resources using an SSH reverse tunnel](https://docs.databricks.com/aws/en/security/network/serverless-network-security/ssh-reverse-tunnel)
 {: .notice--warning}
 
 # 0. 이 글을 읽기 전에
 
-"사내 서버의 **인바운드는 막혀 있는데** Databricks가 그 서버에 접속해야 한다"는 상황에서 공식 문서가 소개하는 방식입니다. **컴퓨트 플레인**, **NCC** 글을 먼저 보시면 좋습니다. (AWS 문서 기준)
+"사내 서버의 **인바운드는 막혀 있는데** Databricks가 그 서버에 접속해야 한다"는 상황에서 공식 문서가 소개하는 방식입니다. **[컴퓨트 플레인](/dataengineering/term-compute-plane/)**, **[NCC](/dataengineering/term-ncc/)** 글을 먼저 보시면 좋습니다. (AWS 문서 기준)
 
 > 이 방식은 문서에서 **self-managed(자체 구성·운영) 솔루션**이라고 명시합니다. 프록시 VM과 온프레미스 터널 호스트를 직접 구성·유지해야 합니다.
 {: .notice--warning}

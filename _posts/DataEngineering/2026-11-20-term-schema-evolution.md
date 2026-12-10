@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Update table schemas with schema evolution](https://docs.databricks.com/aws/en/delta/update-schema)    
 [Schema enforcement](https://docs.databricks.com/aws/en/tables/schema-enforcement)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-**스키마 강제(Schema enforcement)** 글에서 "Delta는 스키마가 안 맞으면 쓰기를 거부한다"를 설명했습니다. 이 글은 그 반대편, **"스키마를 필요에 따라 바꿔 가며 쓰고 싶을 때"** 를 다룹니다.
+**[스키마 강제](/dataengineering/term-schema-enforcement/)(Schema enforcement)** 글에서 "Delta는 스키마가 안 맞으면 쓰기를 거부한다"를 설명했습니다. 이 글은 그 반대편, **"스키마를 필요에 따라 바꿔 가며 쓰고 싶을 때"** 를 다룹니다.
 
 # 1. 한 줄 정의
 

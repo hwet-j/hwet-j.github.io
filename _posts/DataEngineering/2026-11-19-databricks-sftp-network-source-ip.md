@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-업무에서 겪은 상황을 일반화해서 정리했습니다. 이름·대역은 모두 **예시/가칭**이며 실제 값이 아닙니다.    
+업무에서 겪은 상황을 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-19) 이후 **Classic 컴퓨트 + AWS**로 확정되어 7장에 구체 점검을 추가했습니다. Azure/GCP는 구성 방식이 다르며 확인하지 못했습니다.    
 [SFTP 수집](https://docs.databricks.com/aws/en/ingestion/sftp) ·
 [Classic 네트워킹](https://docs.databricks.com/aws/en/security/network/classic/) ·

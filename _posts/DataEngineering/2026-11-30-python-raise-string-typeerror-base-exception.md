@@ -24,7 +24,6 @@ last_modified_at: 2026-11-30
 [Databricks: raise_error (PySpark)](https://docs.databricks.com/aws/en/pyspark/reference/functions/raise_error)
 {: .notice--warning}
 
-> 코드의 변수명·메시지(`host_type`, `"None hosted.."` 등)는 모두 **예시 이름**입니다.    
 > 에러 발생 자체는 **사용자가 실제로 겪은 것**을 출발점으로 했고, 원인 설명은 **공식 문서와 대조**했습니다. 이 글에서 **직접 재현 실행한 결과는 없습니다.** (Databricks Runtime/Python 버전: **기록 없음, 기록 권장**) (9장 근거 표)
 
 # 1. 상황

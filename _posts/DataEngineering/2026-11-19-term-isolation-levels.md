@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Isolation levels (WriteSerializable and Serializable)](https://docs.databricks.com/aws/en/optimizations/isolation/isolation-levels)    
 [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-"같은 테이블에 두 개의 Job이 동시에 쓰면 어떻게 되지?"에 대한 답입니다. 먼저 **Delta 트랜잭션과 원자성(ACID)** 글을 읽으면 이해가 쉽습니다. 이 글에서는 용어가 어렵기로 유명한 **직렬화 가능(serializable)** 개념부터 풀어서 설명합니다.
+"같은 테이블에 두 개의 Job이 동시에 쓰면 어떻게 되지?"에 대한 답입니다. 먼저 **[Delta 트랜잭션과 원자성(ACID)](/dataengineering/term-delta-transaction-acid/)** 글을 읽으면 이해가 쉽습니다. 이 글에서는 용어가 어렵기로 유명한 **직렬화 가능(serializable)** 개념부터 풀어서 설명합니다.
 
 # 1. 한 줄 정의
 

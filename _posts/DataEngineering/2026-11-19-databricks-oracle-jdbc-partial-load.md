@@ -18,7 +18,7 @@ last_modified_at: 2026-11-19
 
 {% raw %}
 
-업무에서 겪은 상황을 일반화해서 정리했습니다. 테이블명·컬럼명은 모두 **예시**이며 실제 이름이 아닙니다.    
+업무에서 겪은 상황을 일반화해서 정리했습니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Isolation levels](https://docs.databricks.com/aws/en/optimizations/isolation/isolation-levels) ·
 [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency) ·

@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Optimize performance with caching on Databricks](https://docs.databricks.com/aws/en/optimizations/disk-cache)    
 [CACHE TABLE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-cache-cache-table)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-Spark를 써 본 분이라면 `df.cache()`나 `CACHE TABLE`을 알 것입니다. 이 글은 그 **Spark의 캐시**가 Databricks에서 어떻게 취급되는지, **Disk cache와 무엇이 다른지** 설명합니다.
+Spark를 써 본 분이라면 `df.cache()`나 `CACHE TABLE`을 알 것입니다. 이 글은 그 **Spark의 캐시**가 Databricks에서 어떻게 취급되는지, **[Disk cache](/dataengineering/term-disk-cache/)와 무엇이 다른지** 설명합니다.
 
 # 1. 한 줄 정의
 

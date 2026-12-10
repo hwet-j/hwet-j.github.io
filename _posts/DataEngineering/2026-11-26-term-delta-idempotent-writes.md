@@ -16,7 +16,7 @@ date: 2026-11-26
 last_modified_at: 2026-11-30
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26)    
 [Databricks: Use foreachBatch to write to arbitrary data sinks](https://docs.databricks.com/aws/en/structured-streaming/foreach)
 {: .notice--warning}

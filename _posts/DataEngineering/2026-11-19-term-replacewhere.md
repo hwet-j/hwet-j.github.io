@@ -16,14 +16,14 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Selectively overwrite data with Delta Lake](https://docs.databricks.com/aws/en/delta/selective-overwrite)
 {: .notice--warning}
 
 # 0. 이 글을 읽기 전에
 
-"기존 데이터를 지우고 다시 적재한다"를 **안전하게** 하는 방법을 다룹니다. **Delta 트랜잭션(ACID)** 글의 "SQL 문 하나 = 트랜잭션 하나"를 먼저 보시면 이 글의 필요성이 바로 이해됩니다.
+"기존 데이터를 지우고 다시 적재한다"를 **안전하게** 하는 방법을 다룹니다. **[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)** 글의 "SQL 문 하나 = 트랜잭션 하나"를 먼저 보시면 이 글의 필요성이 바로 이해됩니다.
 
 # 1. 한 줄 정의
 
@@ -56,7 +56,6 @@ replaceWhere:  [1월 삭제 + 새 1월 삽입] = 커밋 1번
 
 # 3. 눈으로 보는 동작 예시
 
-(공식 문서의 예시 구조를 참고해 만든 설명용 예시입니다.)
 
 **교체 전 `orders`**
 

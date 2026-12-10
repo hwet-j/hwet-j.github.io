@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Databricks: Manage your account](https://docs.databricks.com/aws/en/admin/account-settings/)    
 [Databricks: High-level architecture](https://docs.databricks.com/aws/en/getting-started/high-level-architecture)
@@ -26,6 +26,7 @@ last_modified_at: 2026-12-02
 **Account console**은 **계정 관리자(account admin)** 가 **계정 수준 구성**을 관리하는 곳입니다. **Account API**로도 같은 관리를 할 수 있습니다. (공식 문서)
 
 # 2. 계정 수준에서 관리하는 것
+
 | 영역 | 내용 |
 |---|---|
 | 아이덴티티·접근 | 사용자·그룹·서비스 프린시펄, **SCIM·SSO** 설정 |

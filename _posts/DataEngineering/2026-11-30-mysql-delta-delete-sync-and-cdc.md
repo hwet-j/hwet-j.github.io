@@ -26,7 +26,6 @@ last_modified_at: 2026-11-30
 [MERGE INTO](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into)
 {: .notice--warning}
 
-> 이 글의 테이블·컬럼 이름(`sales.orders`, `order_id`, `created_at`, `updated_at` 등)은 모두 **예시 이름**입니다.    
 > 출발점은 **사용자가 정리한 질의응답 노트(2026-11-30)** 입니다. 이 글은 그 노트를 **공식 문서와 대조해 틀리거나 부족한 부분을 보완**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** 현재 적재 방식에 대한 서술은 **사용자 설명**이며 이 글이 확인한 것이 아닙니다. (11장 근거 표)    
 > 노트와 달라진 점은 **9장**에 모았습니다.
 

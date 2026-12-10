@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)    
 [Databricks: Customer-managed VPC](https://docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc)
@@ -32,6 +32,7 @@ last_modified_at: 2026-12-02
 - 방화벽·프록시로 egress를 제한하는 경우 **Kinesis 리전 URL을 허용**해야 합니다.
 
 # 3. 자주 헷갈리는 점
+
 | 오해 | 실제 |
 |---|---|
 | "내가 Kinesis를 쓰지 않으니 필요 없다" | Databricks **내부 로그 수집용으로 필요** |

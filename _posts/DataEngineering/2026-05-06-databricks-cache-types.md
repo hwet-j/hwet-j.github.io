@@ -16,7 +16,7 @@ date: 2026-05-06
 last_modified_at: 2026-11-20
 ---
 
-업무 중 정리한 내용을 일반화해서 정리했습니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+업무 중 정리한 내용을 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Optimize performance with caching](https://docs.databricks.com/aws/en/optimizations/disk-cache) ·
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching) ·

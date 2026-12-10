@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-직접 테스트한 결과를 일반화해서 정리했습니다. 카탈로그·스키마·테이블·컬럼명과 값은 모두 **예시**입니다.    
+직접 테스트한 결과를 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Shallow clone for Unity Catalog tables](https://docs.databricks.com/aws/en/delta/clone-unity-catalog) ·
 [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone) ·
@@ -80,7 +80,7 @@ last_modified_at: 2026-11-20
 
 두 모드의 **조건은 소스 권한을 똑같이** 맞췄습니다. 달라진 것은 컴퓨트의 접근 모드뿐입니다.
 
-## 4-2. 실행한 코드 (예시 이름)
+## 4-2. 실행한 코드
 
 ```python
 # ① 타깃 테이블 삭제 (Unity Catalog는 기존 shallow clone을 CREATE OR REPLACE로 덮어쓸 수 없어 먼저 DROP)
@@ -125,7 +125,6 @@ spark.sql(f"SELECT * FROM {TARGET_CATALOG}.{TARGET_SCHEMA}.{TARGET_TABLE} WHERE 
 
 # 5. 권한 부여 예시 (Standard 기준)
 
-(일반적인 Unity Catalog 권한 구문의 예시이며 이름은 가상입니다.)
 
 ```sql
 -- 소스: 복제를 위한 읽기 권한만

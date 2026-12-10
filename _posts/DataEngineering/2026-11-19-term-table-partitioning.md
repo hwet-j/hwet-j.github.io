@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [When to partition tables on Databricks](https://docs.databricks.com/aws/en/tables/partitions)    
 [Use liquid clustering for tables](https://docs.databricks.com/aws/en/delta/clustering)    
@@ -30,7 +30,7 @@ last_modified_at: 2026-11-19
 | 용어 | 의미 | 이 시리즈의 글 |
 |---|---|---|
 | **Delta 테이블 파티셔닝** (이 글) | 테이블의 **파일을 저장하는 방식**. `PARTITIONED BY` | 이 글 |
-| **JDBC 읽기 파티션** | Spark가 Oracle 같은 DB를 **병렬로 읽는 단위** | JDBC 읽기 파티션 글 |
+| **[JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/)** | Spark가 Oracle 같은 DB를 **병렬로 읽는 단위** | JDBC 읽기 파티션 글 |
 | **Spark(DataFrame) 파티션** | Spark가 메모리에서 데이터를 **나눠 처리하는 단위** | (별도) |
 
 월별로 조회하는 것은 두 번째 의미이고, 이 글은 첫 번째 의미를 다룹니다.

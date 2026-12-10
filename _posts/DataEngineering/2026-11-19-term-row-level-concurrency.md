@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency)    
 [Liquid clustering](https://docs.databricks.com/aws/en/delta/clustering)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-"월별로 나눠서 동시에 쓰는데 왜 충돌이 나지?", "서로 다른 행을 고치는데 왜 실패하지?"에 대한 답입니다. **Delta 트랜잭션(ACID)**, **격리 수준** 글을 먼저 보시면 좋습니다.
+"월별로 나눠서 동시에 쓰는데 왜 충돌이 나지?", "서로 다른 행을 고치는데 왜 실패하지?"에 대한 답입니다. **[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)**, **[격리 수준](/dataengineering/term-isolation-levels/)** 글을 먼저 보시면 좋습니다.
 
 # 1. 한 줄 정의
 

@@ -24,3 +24,6 @@
     font-weight: normal;
     font-style: normal;
 }
+
+/* 제목 옆 Permalink 앵커 아이콘 숨김 (되돌리려면 이 블록 삭제) */
+.header-link { display: none !important; }

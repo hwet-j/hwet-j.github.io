@@ -16,14 +16,14 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Delta Lake feature compatibility and protocols](https://docs.databricks.com/aws/en/delta/feature-compatibility)
 {: .notice--warning}
 
 # 0. 이 글을 읽기 전에
 
-Liquid Clustering, Deletion vectors, Type widening 글마다 **"프로토콜이 업그레이드되어 일부 클라이언트가 읽지 못할 수 있다"** 는 경고가 나옵니다. 이 글은 그 말이 정확히 무슨 뜻인지 설명합니다.
+[Liquid Clustering](/dataengineering/term-liquid-clustering/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [Type widening](/dataengineering/term-type-widening/) 글마다 **"프로토콜이 업그레이드되어 일부 클라이언트가 읽지 못할 수 있다"** 는 경고가 나옵니다. 이 글은 그 말이 정확히 무슨 뜻인지 설명합니다.
 
 # 1. 한 줄 정의
 

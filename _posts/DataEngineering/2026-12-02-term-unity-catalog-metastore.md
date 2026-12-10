@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Databricks: Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/)    
 [Databricks: High-level architecture](https://docs.databricks.com/aws/en/getting-started/high-level-architecture)
@@ -26,6 +26,7 @@ last_modified_at: 2026-12-02
 **Unity Catalog(UC)** 는 데이터·AI를 위한 **통합 거버넌스 계층**으로, 테이블을 조회하거나 모델을 호출할 때 **접근 제어, 리니지 추적, 감사 로깅**을 자동으로 수행합니다. **메타스토어**는 UC 자산을 담는 **최상위 컨테이너**입니다. (공식 문서)
 
 # 2. 핵심
+
 | 항목 | 내용 |
 |---|---|
 | 이름 체계 | `catalog.schema.object` **3단계** |
@@ -35,6 +36,7 @@ last_modified_at: 2026-12-02
 | 활성화 | **2023-11-08 이후 생성한 워크스페이스는 자동 활성화** |
 
 # 3. "메타스토어"가 두 가지입니다
+
 | | UC 메타스토어 | 레거시 Hive metastore |
 |---|---|---|
 | 수준 | **계정 수준** | 워크스페이스 기본 |

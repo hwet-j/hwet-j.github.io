@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Compute configuration (Access modes)](https://docs.databricks.com/aws/en/compute/configure)    
 [Shallow clone for Unity Catalog tables](https://docs.databricks.com/aws/en/delta/clone-unity-catalog)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-Databricks에서 클러스터(컴퓨트)를 만들 때 **Access mode**(접근 모드)를 고르는 항목이 있습니다. 단순한 옵션처럼 보이지만 **권한 동작이 달라질 수 있어서** 장애 원인이 되기도 합니다. (예: Shallow clone에서 소스 `MODIFY` 권한 요구)
+Databricks에서 클러스터(컴퓨트)를 만들 때 **Access mode**(접근 모드)를 고르는 항목이 있습니다. 단순한 옵션처럼 보이지만 **권한 동작이 달라질 수 있어서** 장애 원인이 되기도 합니다. (예: [Shallow clone](/dataengineering/term-shallow-clone/)에서 소스 `MODIFY` 권한 요구)
 
 # 1. 한 줄 정의
 

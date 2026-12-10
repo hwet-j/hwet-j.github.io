@@ -16,7 +16,7 @@ date: 2026-07-09
 last_modified_at: 2026-11-20
 ---
 
-업무에서 정한 운영 방안을 일반화해서 정리했습니다. 테이블·컬럼·함수·경로 이름은 모두 **예시**입니다.    
+업무에서 정한 운영 방안을 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 이 글은 **운영 설계 문서**이며, 직접 테스트한 결과는 포함하지 않습니다. 근거는 10장에 구분했습니다.    
 [Schema inference and evolution](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema) ·
@@ -235,7 +235,7 @@ WHERE row_hash = 'a1b2c3d4';
 
 예외 처리를 두 종류로 나눕니다.
 
-| 함수(예시 이름) | 역할 | 언제 |
+| 함수 | 역할 | 언제 |
 |---|---|---|
 | `fix_rescued_json(df)` | **`_rescued_data`의 JSON 문자열 자체**를 보정 (키 이름 정규화, 잘못된 값 치환 등) | 원본 데이터의 `_rescued_data` JSON에 예외 처리가 필요할 때 |
 | `standardize_columns(df)` | **원본 테이블의 컬럼 자체**를 표준화 (이름·타입·병합) | 원본 컬럼에 예외 처리가 필요할 때, 의도적으로 추가한 필드를 **explode 테이블에서 병합·변환**해야 할 때 |
