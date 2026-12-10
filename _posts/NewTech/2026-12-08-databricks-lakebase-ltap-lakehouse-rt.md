@@ -10,6 +10,8 @@ tags:
 toc: true
 toc_sticky: true
 published: true
+tech_vendor: Databricks
+tech_status: Beta
 permalink: /newtech/databricks-lakebase-ltap-lakehouse-rt/
 
 date: 2026-12-08
