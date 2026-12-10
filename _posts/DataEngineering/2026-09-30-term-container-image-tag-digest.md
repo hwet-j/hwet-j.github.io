@@ -12,7 +12,7 @@ toc_sticky: true
 published: true
 permalink: /dataengineering/term-container-image-tag-digest/
 
-date: 2026-12-10
+date: 2026-09-30
 last_modified_at: 2026-12-10
 ---
 
