@@ -96,7 +96,7 @@ SELECT region, SUM(amount) AS total FROM main.sales.orders GROUP BY region;
 - 끄는 `SET use_cached_result = false`는 **테스트 전용**.
 
 # 관련 용어
-Disk cache, Databricks SQL UI cache, AI/BI 대시보드 캐시
+[Disk cache](/dataengineering/term-disk-cache/), [Databricks SQL UI cache](/dataengineering/term-sql-ui-cache/), [AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)
 
 ## 🔗 참고
 - [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)

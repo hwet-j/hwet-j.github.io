@@ -42,7 +42,7 @@ last_modified_at: 2026-12-02
 - 외부 DB로 쓰는 작업에서는 **`spark.speculation=false`** 로 두고, 재시도 중복에 대비해 멱등 설계(`batch_id`, `MERGE`)를 한다.
 
 # 관련 용어
-spark.task.maxFailures, 멱등성
+[spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Spark: Configuration](https://spark.apache.org/docs/latest/configuration.html)

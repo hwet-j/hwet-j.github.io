@@ -166,7 +166,7 @@ INSERT *
 - 스키마 변경은 **동시 쓰기와 충돌**하고 **스트림을 종료**시킨다.
 
 # 관련 용어
-스키마 강제(Schema enforcement), Type widening, Delta 프로토콜과 Table feature
+[스키마 강제(Schema enforcement)](/dataengineering/term-schema-enforcement/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)
 
 ## 🔗 참고
 - [Update table schemas with schema evolution](https://docs.databricks.com/aws/en/delta/update-schema)

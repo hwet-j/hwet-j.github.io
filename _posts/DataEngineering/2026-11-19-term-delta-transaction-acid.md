@@ -182,7 +182,7 @@ DESCRIBE HISTORY main.l0.orders;
 - 동시성은 **락 없는 낙관적 제어**로, 커밋 시점에 충돌을 검사한다.
 
 # 관련 용어
-격리 수준(WriteSerializable / Serializable), Row-level concurrency, replaceWhere, 청크(Chunk), 멱등성
+[격리 수준(WriteSerializable / Serializable)](/dataengineering/term-isolation-levels/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [What are ACID guarantees on Databricks?](https://docs.databricks.com/aws/en/lakehouse/acid)

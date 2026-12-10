@@ -332,7 +332,7 @@ def daily_customer_revenue():
 - ST는 **처리한 행을 다시 안 본다.** 정확성이 필요하면 MV, 풀적재 사고는 **`pipelines.reset.allowed=false`** 로 막는다.
 
 # 관련 용어
-MV 증분 갱신과 비결정적 함수, REPLACE WHERE 플로우, Streaming Table full refresh, 스트림-정적 조인, replaceWhere, Deletion vectors
+[MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/), [REPLACE WHERE 플로우](/dataengineering/term-replace-where-flow/), [Streaming Table full refresh](/dataengineering/term-streaming-table-full-refresh/), [스트림-정적 조인](/dataengineering/term-stream-static-join/), [replaceWhere](/dataengineering/term-replacewhere/), [Deletion vectors](/dataengineering/term-deletion-vectors/)
 
 ## 🔗 참고
 - [Databricks: Incremental refresh for materialized views](https://docs.databricks.com/aws/en/optimizations/incremental-refresh)

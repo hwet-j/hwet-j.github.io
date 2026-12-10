@@ -111,7 +111,7 @@ Databricks는 크게 **컨트롤 플레인(control plane)** 과 **컴퓨트 플�
 - 외부(사내망 등)와의 사설 연결은 Classic은 **내 네트워크 구성**, Serverless는 **NCC + Private Link** 등으로 따로 만든다.
 
 # 관련 용어
-NCC(Network Connectivity Configuration), 서버리스 아웃바운드 IP, SSH reverse tunnel, Databricks SFTP 커넥터
+[NCC(Network Connectivity Configuration)](/dataengineering/term-ncc/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/), [Databricks SFTP 커넥터](/dataengineering/term-sftp-connector/)
 
 ## 🔗 참고
 - [Classic compute plane networking](https://docs.databricks.com/aws/en/security/network/classic/)

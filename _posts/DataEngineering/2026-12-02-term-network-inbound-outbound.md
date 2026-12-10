@@ -43,7 +43,7 @@ Databricks 네트워크는 **세 연결 지점**으로 나뉘며 **각각 독립
 - **① 사용자→Databricks(Inbound), ② Control↔Classic, ③ Serverless→내 리소스(Outbound)** 를 따로 보안한다.
 
 # 관련 용어
-컴퓨트 플레인(Classic vs Serverless), VPC 엔드포인트와 PrivateLink, NCC, 고객 관리형 VPC
+[컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [NCC](/dataengineering/term-ncc/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)
 
 ## 🔗 참고
 - [Databricks: Networking](https://docs.databricks.com/aws/en/security/network/)

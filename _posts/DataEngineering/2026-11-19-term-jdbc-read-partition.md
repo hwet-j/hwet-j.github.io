@@ -181,7 +181,7 @@ print(df.rdd.getNumPartitions())     # 읽기 파티션 수 (predicates 개수�
 - 읽기 파티션이 여러 개여도 **쓰기 커밋은 한 번**이라는 점이 "한 달 실패 = 전체 실패"의 뿌리다.
 
 # 관련 용어
-청크(Chunk), Delta 트랜잭션(ACID), Delta 테이블 파티셔닝, spark.task.maxFailures
+[청크(Chunk)](/dataengineering/term-chunk/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/), [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/)
 
 ## 🔗 참고
 - [Spark JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)

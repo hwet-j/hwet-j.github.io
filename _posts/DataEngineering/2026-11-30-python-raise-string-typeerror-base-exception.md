@@ -181,7 +181,7 @@ else:
 - **Python 분기에는 `raise`, SQL 쿼리 안에는 `raise_error`**, `assert`는 운영 입력 검증에 쓰지 않는다.
 
 # 관련 용어
-Python 예외 계층(BaseException/Exception), raise_error
+[Python 예외 계층(BaseException/Exception)](/dataengineering/term-python-exception-hierarchy/), [raise_error](/dataengineering/term-raise-error/)
 
 ## 🔗 참고
 - [Python: The raise statement](https://docs.python.org/3/reference/simple_stmts.html)

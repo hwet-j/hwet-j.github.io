@@ -258,7 +258,7 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
 - **row-level concurrency를 허용**해 동시 쓰기 충돌이 줄어든다.
 
 # 관련 용어
-테이블 파티셔닝, Row-level concurrency, Deletion vectors, replaceWhere
+[테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [replaceWhere](/dataengineering/term-replacewhere/)
 
 ## 🔗 참고
 - [Use liquid clustering for tables](https://docs.databricks.com/aws/en/delta/clustering)

@@ -47,7 +47,7 @@ last_modified_at: 2026-12-02
 - **메타스토어 = UC 거버넌스의 최상위 컨테이너(계정 수준, 같은 리전의 워크스페이스에 연결)**. 레거시 Hive metastore(RDS)와는 별개다.
 
 # 관련 용어
-External Location, Storage Credential, Account console, 고객 관리형 VPC
+[External Location](/dataengineering/term-external-location/), [Storage Credential](/dataengineering/term-storage-credential/), [Account console](/dataengineering/term-databricks-account-console/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)
 
 ## 🔗 참고
 - [Databricks: Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/)

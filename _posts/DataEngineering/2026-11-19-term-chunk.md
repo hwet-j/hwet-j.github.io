@@ -195,7 +195,7 @@ with ThreadPoolExecutor(max_workers=3) as ex:        # 동시 3개 → 동시 Or
 - 병렬도는 **Oracle 연결 수·클러스터 자원·쓰기 충돌**을 보고 정한다.
 
 # 관련 용어
-Delta 트랜잭션(ACID), JDBC 읽기 파티션, replaceWhere, 멱등성, For each task, Repair run
+[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/), [멱등성](/dataengineering/term-idempotency/), [For each task](/dataengineering/term-for-each-task/), [Repair run](/dataengineering/term-repair-run/)
 
 ## 🔗 참고
 - 공식 용어가 아니며, 이 설계의 근거가 되는 동작은 아래 문서를 참고하세요.

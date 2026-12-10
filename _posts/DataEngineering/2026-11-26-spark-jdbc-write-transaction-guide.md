@@ -263,7 +263,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 - Delta로 쓴다면 **`replaceWhere`(빈 원천 주의) + `MERGE`/`txnAppId`·`txnVersion`** , 실패 시 **`RESTORE`**.
 
 # 관련 용어
-Delta 트랜잭션과 원자성(ACID), replaceWhere, 멱등성, spark.task.maxFailures, Delta Idempotent writes, Staging 후 전환 패턴, Spark speculation
+[Delta 트랜잭션과 원자성(ACID)](/dataengineering/term-delta-transaction-acid/), [replaceWhere](/dataengineering/term-replacewhere/), [멱등성](/dataengineering/term-idempotency/), [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/), [Delta Idempotent writes](/dataengineering/term-delta-idempotent-writes/), [Staging 후 전환 패턴](/dataengineering/term-staging-swap-pattern/), [Spark speculation](/dataengineering/term-spark-speculation/)
 
 ## 🔗 참고
 - [Spark: JDBC To Other Databases](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)

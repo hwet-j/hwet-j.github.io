@@ -160,7 +160,7 @@ WHERE order_dt >= '2026-01-01' AND order_dt < '2026-02-01';
 - 이 시리즈의 해법: 청크별 **`replaceWhere`** (원자적 + 멱등).
 
 # 관련 용어
-replaceWhere, 청크(Chunk), Repair run, Delta 트랜잭션(ACID), For each task
+[replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/), [Repair run](/dataengineering/term-repair-run/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [For each task](/dataengineering/term-for-each-task/)
 
 ## 🔗 참고
 - [Troubleshoot and repair job failures](https://docs.databricks.com/aws/en/jobs/repair-job-failures)

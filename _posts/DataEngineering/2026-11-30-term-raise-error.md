@@ -57,7 +57,7 @@ spark.range(1).select(sf.raise_error("My error message")).show()
 - **Python 분기에서는 `raise ValueError(...)`, SQL 쿼리 안의 조건부 오류에는 `raise_error`.**
 
 # 관련 용어
-Python 예외 계층(BaseException/Exception)
+[Python 예외 계층(BaseException/Exception)](/dataengineering/term-python-exception-hierarchy/)
 
 ## 🔗 참고
 - [Databricks: raise_error (SQL)](https://docs.databricks.com/aws/en/sql/language-manual/functions/raise_error)

@@ -94,7 +94,7 @@ AI/BI 대시보드는 로딩 시간을 줄이기 위해 **24시간 결과 캐시
 - **공유 데이터 권한이면 공유 캐시**, 그렇지 않으면 **사용자별**. 캐시가 적중하면 **웨어하우스가 켜지지 않는다.**
 
 # 관련 용어
-SQL 쿼리 결과 캐시, Databricks SQL UI cache
+[SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), [Databricks SQL UI cache](/dataengineering/term-sql-ui-cache/)
 
 ## 🔗 참고
 - [Dataset optimization and caching](https://docs.databricks.com/aws/en/dashboards/caching)

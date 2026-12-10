@@ -88,7 +88,7 @@ last_modified_at: 2026-11-30
 - AWS는 **external ID + self-assuming**, Azure는 **Access Connector + Storage Blob Data Contributor**가 핵심이다.
 
 # 관련 용어
-External Location, DBFS 마운트
+[External Location](/dataengineering/term-external-location/), [DBFS 마운트](/dataengineering/term-dbfs-mount/)
 
 ## 🔗 참고
 - [Create a storage credential and external location for S3](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual)

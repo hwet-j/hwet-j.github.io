@@ -98,7 +98,7 @@ Spark cache가 **더 낫게** 쓰일 수 있는 경우: **서브쿼리의 임의
 - **서버리스**에서는 `CACHE TABLE`·`cacheTable`·`checkpoint`가 **예외**, `df.cache()`는 **Preview로 동작이 다르다.**
 
 # 관련 용어
-Disk cache, SQL 쿼리 결과 캐시
+[Disk cache](/dataengineering/term-disk-cache/), [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/)
 
 ## 🔗 참고
 - [Optimize performance with caching on Databricks](https://docs.databricks.com/aws/en/optimizations/disk-cache)

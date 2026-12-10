@@ -328,7 +328,7 @@ WHERE command LIKE 'Binlog Dump%';
 - **로그 기반 CDC는 가능**하지만 **Aurora writer 접속, binlog ROW/FULL, 7일 보존, 복제 권한, 수집 도구**가 필요하다. Lakeflow Connect의 **행 삭제 반영 방식과 출시 상태는 도입 전에 직접 확인**한다.
 
 # 관련 용어
-CDC(Change Data Capture), SCD Type 1/2, MySQL binlog, MERGE의 NOT MATCHED BY SOURCE, 멱등성, Staging 후 전환 패턴
+[CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [SCD Type 1/2](/dataengineering/term-scd-type-1-2/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/), [Staging 후 전환 패턴](/dataengineering/term-staging-swap-pattern/)
 
 ## 🔗 참고
 - [Databricks: MySQL ingestion](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/mysql)

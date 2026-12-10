@@ -398,7 +398,7 @@ LEFT JOIN SALES.CUSTOMERS c
 - 확인은 **이벤트 로그**, 강제는 **`INCREMENTAL STRICT`**.
 
 # 관련 용어
-워터마크(Watermark), 스트림-정적 조인(Stream-static join), 스트림-스트림 조인(Stream-stream join), MV 증분 갱신과 비결정적 함수
+[워터마크(Watermark)](/dataengineering/term-watermark/), [스트림-정적 조인(Stream-static join)](/dataengineering/term-stream-static-join/), [스트림-스트림 조인(Stream-stream join)](/dataengineering/term-stream-stream-join/), [MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/)
 
 ## 🔗 참고
 - [Spark: Structured Streaming APIs on DataFrames and Datasets](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html)

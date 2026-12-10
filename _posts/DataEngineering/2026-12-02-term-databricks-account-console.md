@@ -44,7 +44,7 @@ last_modified_at: 2026-12-02
 - **워크스페이스 위의 계정 수준 관리 화면**이다. 사용자 동기화, 워크스페이스·메타스토어·네트워크 구성을 여기서 다룬다.
 
 # 관련 용어
-SCIM, SSO, Unity Catalog 메타스토어
+[SCIM](/dataengineering/term-scim-provisioning/), [SSO](/dataengineering/term-sso-single-sign-on/), [Unity Catalog 메타스토어](/dataengineering/term-unity-catalog-metastore/)
 
 ## 🔗 참고
 - [Databricks: Manage your account](https://docs.databricks.com/aws/en/admin/account-settings/)

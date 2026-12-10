@@ -61,7 +61,7 @@ last_modified_at: 2026-11-30
 - **먼저 따로 쓰고, 검증하고, 한 번에 반영한다.** 실패의 영향 범위를 staging으로 한정하는 설계다.
 
 # 관련 용어
-멱등성, replaceWhere, Delta Idempotent writes
+[멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta Idempotent writes](/dataengineering/term-delta-idempotent-writes/)
 
 ## 🔗 참고
 - [Spark: JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)

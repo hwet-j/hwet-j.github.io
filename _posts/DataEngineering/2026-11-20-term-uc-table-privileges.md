@@ -92,7 +92,7 @@ REVOKE MODIFY ON TABLE main.demo.tbl_src FROM `dev_team`;
 - 권한은 **상위 → 하위로 상속**되므로 부여 범위를 신중히 정한다. `MODIFY`는 **INSERT/UPDATE/DELETE**를 의미한다.
 
 # 관련 용어
-컴퓨트 접근 모드(Standard/Dedicated), Shallow clone
+[컴퓨트 접근 모드(Standard/Dedicated)](/dataengineering/term-uc-access-mode/), [Shallow clone](/dataengineering/term-shallow-clone/)
 
 ## 🔗 참고
 - [Unity Catalog privileges and securable objects](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges)

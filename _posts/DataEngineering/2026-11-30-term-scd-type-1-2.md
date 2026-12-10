@@ -123,7 +123,7 @@ dp.create_auto_cdc_flow(
 - **Type 1 = 덮어쓰기(이력 없음), Type 2 = 행 추가로 이력 보존(`__END_AT IS NULL`이 현재 행).** AUTO CDC의 `stored_as_scd_type`으로 선택한다.
 
 # 관련 용어
-CDC(Change Data Capture), MERGE의 NOT MATCHED BY SOURCE, 멱등성
+[CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Databricks: The AUTO CDC APIs](https://docs.databricks.com/aws/en/ldp/cdc)

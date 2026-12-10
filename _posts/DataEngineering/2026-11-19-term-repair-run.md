@@ -146,7 +146,7 @@ databricks jobs repair-run <RUN_ID> --rerun-all-failed-tasks
 - **멱등성은 보장되지 않는다.** `append` 대신 **`replaceWhere`/`MERGE`** 로 안전하게.
 
 # 관련 용어
-For each task, 멱등성, replaceWhere, 청크(Chunk)
+[For each task](/dataengineering/term-for-each-task/), [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/)
 
 ## 🔗 참고
 - [Troubleshoot and repair job failures](https://docs.databricks.com/aws/en/jobs/repair-job-failures)

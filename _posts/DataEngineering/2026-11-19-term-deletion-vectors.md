@@ -131,7 +131,7 @@ purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습�
 - 물리 삭제는 `OPTIMIZE` / `REORG ... PURGE` 후 `VACUUM`.
 
 # 관련 용어
-Row-level concurrency, 격리 수준, Delta 트랜잭션(ACID)
+[Row-level concurrency](/dataengineering/term-row-level-concurrency/), [격리 수준](/dataengineering/term-isolation-levels/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)
 
 ## 🔗 참고
 - [Deletion vectors in Databricks](https://docs.databricks.com/aws/en/delta/deletion-vectors)

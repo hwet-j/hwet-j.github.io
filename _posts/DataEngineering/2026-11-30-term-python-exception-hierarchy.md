@@ -61,7 +61,7 @@ raise UnsupportedHostError(f"host_type={host_type!r}")
 - **예외 객체(또는 예외 클래스)만 `raise`할 수 있고, 직접 만들 때는 `Exception`을 상속한다.**
 
 # 관련 용어
-raise_error
+[raise_error](/dataengineering/term-raise-error/)
 
 ## 🔗 참고
 - [Python: The raise statement](https://docs.python.org/3/reference/simple_stmts.html)

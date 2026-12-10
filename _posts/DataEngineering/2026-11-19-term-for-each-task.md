@@ -167,7 +167,7 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 - 청크별 이력·재시도·알림이 필요할 때 적합하며, **멱등한 쓰기**와 함께 써야 안전하다.
 
 # 관련 용어
-Repair run, 청크(Chunk), 멱등성, replaceWhere
+[Repair run](/dataengineering/term-repair-run/), [청크(Chunk)](/dataengineering/term-chunk/), [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/)
 
 ## 🔗 참고
 - [Use a For each task to run another task in a loop](https://docs.databricks.com/aws/en/jobs/tasks/for-each)

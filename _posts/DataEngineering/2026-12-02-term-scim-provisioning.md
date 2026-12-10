@@ -44,7 +44,7 @@ last_modified_at: 2026-12-02
 - **SCIM = IdP의 사용자·그룹을 Databricks에 자동 동기화**한다. 계정 수준을 쓴다.
 
 # 관련 용어
-SSO, Account console
+[SSO](/dataengineering/term-sso-single-sign-on/), [Account console](/dataengineering/term-databricks-account-console/)
 
 ## 🔗 참고
 - [Databricks: SCIM](https://docs.databricks.com/aws/en/admin/users-groups/scim/)

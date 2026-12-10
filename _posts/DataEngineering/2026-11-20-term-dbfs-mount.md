@@ -68,7 +68,7 @@ df = spark.read.parquet("/mnt/landing/sales")
 - 대안은 **Unity Catalog External Location**(+ 볼륨)이다.
 
 # 관련 용어
-External Location, Storage Credential
+[External Location](/dataengineering/term-external-location/), [Storage Credential](/dataengineering/term-storage-credential/)
 
 ## 🔗 참고
 - [Mount object storage to DBFS (legacy)](https://docs.databricks.com/aws/en/dbfs/mounts)

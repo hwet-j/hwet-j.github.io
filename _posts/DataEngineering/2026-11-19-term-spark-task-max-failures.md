@@ -135,7 +135,7 @@ spark.task.maxFailures 8
 - 부분 성공은 이 설정이 아니라 **청크 단위 쓰기**로 해결한다.
 
 # 관련 용어
-Delta 트랜잭션(ACID), 청크(Chunk), JDBC 읽기 파티션, Repair run, 멱등성
+[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [청크(Chunk)](/dataengineering/term-chunk/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [Repair run](/dataengineering/term-repair-run/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Spark configuration](https://spark.apache.org/docs/latest/configuration.html)

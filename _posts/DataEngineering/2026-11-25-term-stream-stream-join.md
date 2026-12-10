@@ -69,7 +69,7 @@ orders.withWatermark("order_dt", "2 hours").join(
 - **양쪽 워터마크 + 시간 제약**으로 상태를 제한하고, **outer는 임계값 이후에 NULL이 확정**되며 **Append 전용**이다.
 
 # 관련 용어
-워터마크, 스트림-정적 조인
+[워터마크](/dataengineering/term-watermark/), [스트림-정적 조인](/dataengineering/term-stream-static-join/)
 
 ## 🔗 참고
 - [Spark Structured Streaming Guide](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html)

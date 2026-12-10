@@ -52,7 +52,7 @@ WHEN NOT MATCHED BY SOURCE THEN DELETE
 - **"소스에 없는 타깃 행"을 지우는 MERGE 절**이다. 소스가 전체 키 집합일 때만 안전하다.
 
 # 관련 용어
-CDC(Change Data Capture), 멱등성
+[CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Databricks: MERGE INTO](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into)

@@ -78,7 +78,7 @@ last_modified_at: 2026-11-20
 - **Bronze는 원본 보존**, **정제 규칙은 Silver**에 둔다.
 
 # 관련 용어
-_rescued_data, Auto Loader
+[_rescued_data](/dataengineering/term-rescued-data-column/), [Auto Loader](/dataengineering/term-auto-loader/)
 
 ## 🔗 참고
 - [What is the medallion lakehouse architecture?](https://docs.databricks.com/aws/en/lakehouse/medallion)

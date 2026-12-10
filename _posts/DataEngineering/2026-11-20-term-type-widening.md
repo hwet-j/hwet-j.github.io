@@ -155,7 +155,7 @@ ALTER TABLE main.l0.job_hist DROP FEATURE 'typeWidening' [TRUNCATE HISTORY];
 - 켜면 **프로토콜이 올라가** 호환성에 영향. 제거는 `DROP FEATURE`.
 
 # 관련 용어
-스키마 강제(Schema enforcement), 스키마 진화(Schema evolution), Delta 프로토콜과 Table feature
+[스키마 강제(Schema enforcement)](/dataengineering/term-schema-enforcement/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)
 
 ## 🔗 참고
 - [Type widening](https://docs.databricks.com/aws/en/tables/features/type-widening)

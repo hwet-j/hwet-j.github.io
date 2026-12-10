@@ -47,7 +47,7 @@ last_modified_at: 2026-12-02
 - **내가 만든 VPC에 클래식 클러스터를 띄우는 방식**이며, 서브넷 2개(다른 AZ)·NAT·DNS·SG 규칙을 내가 책임진다. PrivateLink의 전제 조건이다.
 
 # 관련 용어
-AWS 서브넷·가용 영역, AWS 라우팅과 게이트웨이, 보안 그룹, VPC 엔드포인트와 PrivateLink
+[AWS 서브넷·가용 영역](/dataengineering/term-aws-subnet-availability-zone/), [AWS 라우팅과 게이트웨이](/dataengineering/term-aws-routing-gateways/), [보안 그룹](/dataengineering/term-aws-security-group/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/)
 
 ## 🔗 참고
 - [Configure a customer-managed VPC](https://docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc)

@@ -65,7 +65,7 @@ FROM SALES.ORDERS GROUP BY customer_id, order_dt;
 - **조건 구간만 지우고 다시 채운다.** 롤링 윈도우에서 이력을 유지하는 문서 권장 방식이며, **full refresh로 윈도우 밖이 사라지는 위험**을 막아야 한다.
 
 # 관련 용어
-replaceWhere, MV 증분 갱신과 비결정적 함수, Streaming Table full refresh
+[replaceWhere](/dataengineering/term-replacewhere/), [MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/), [Streaming Table full refresh](/dataengineering/term-streaming-table-full-refresh/)
 
 ## 🔗 참고
 - [Databricks: REPLACE WHERE flows](https://docs.databricks.com/aws/en/ldp/flows-replace-where)

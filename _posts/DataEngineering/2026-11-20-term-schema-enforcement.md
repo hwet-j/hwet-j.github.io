@@ -149,7 +149,7 @@ spark.table("main.l0.orders").printSchema()
 - 스키마를 바꾸려면 `ALTER TABLE`, 스키마 진화, type widening, `overwriteSchema` 중 목적에 맞게 선택한다.
 
 # 관련 용어
-스키마 진화(Schema evolution), Type widening, Delta 프로토콜과 Table feature
+[스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)
 
 ## 🔗 참고
 - [Schema enforcement](https://docs.databricks.com/aws/en/tables/schema-enforcement)

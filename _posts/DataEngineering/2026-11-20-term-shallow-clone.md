@@ -115,7 +115,7 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 - **비-UC에서는 소스 VACUUM이 클론을 깨뜨리고**, **UC에서는 깨지지 않는다.** UC에서는 관리형↔관리형 등 제약과 접근 모드별 권한이 있다.
 
 # 관련 용어
-Deep clone, Delta 트랜잭션(ACID)
+[Deep clone](/dataengineering/term-deep-clone/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)
 
 ## 🔗 참고
 - [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone)

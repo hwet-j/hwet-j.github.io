@@ -35,7 +35,7 @@ last_modified_at: 2026-12-02
 - **SG = 리소스 단위 가상 방화벽**이다. Databricks는 워크스페이스에 1~5개의 SG와 필수 포트 규칙을 요구한다.
 
 # 관련 용어
-고객 관리형 VPC, VPC 엔드포인트와 PrivateLink
+[고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/)
 
 ## 🔗 참고
 - [AWS: Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)
