@@ -5,7 +5,7 @@ excerpt: "Databricks 계정 수준 설정을 관리하는 계정 관리자용 �
 categories:
   - Infra
 tags:
-  - [Glossary, Databricks, Account Console, Administration]
+  - [Glossary, Databricks, Account Console]
 
 toc: true
 toc_sticky: true

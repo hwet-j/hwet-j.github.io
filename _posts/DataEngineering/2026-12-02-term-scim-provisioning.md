@@ -5,7 +5,7 @@ excerpt: "IdP의 사용자·그룹을 Databricks에 자동으로 만들고 지�
 categories:
   - Security
 tags:
-  - [Glossary, Databricks, SCIM, Identity, IdP]
+  - [Glossary, Databricks, SCIM, IdP]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "클라우드 스토리지를 /mnt 경로의 별칭으로 연결하던 
 categories:
   - Security
 tags:
-  - [Glossary, Databricks, DBFS, Mount, Legacy]
+  - [Glossary, Databricks, DBFS, Mount]
 
 toc: true
 toc_sticky: true
