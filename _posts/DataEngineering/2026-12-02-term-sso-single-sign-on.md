@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Databricks: Configure SSO](https://docs.databricks.com/aws/en/security/auth/single-sign-on/)
 {: .notice--warning}
@@ -25,6 +25,7 @@ last_modified_at: 2026-12-02
 **SSO**는 계정 콘솔과 워크스페이스 **로그인(인증)** 을 회사 IdP로 처리하는 방식입니다. **SAML 2.0 또는 OpenID Connect(OIDC)** 를 지원합니다. (공식 문서)
 
 # 2. 핵심
+
 | 항목 | 내용 |
 |---|---|
 | **Unified login** | 하나의 SSO 설정이 **계정과 모든 워크스페이스**에 적용. 대부분 계정은 기본 활성. **2023-06-21 이후 생성**했거나 **2024-12-12 이전에 SSO를 설정하지 않았다면 자동 활성(비활성 불가)** |

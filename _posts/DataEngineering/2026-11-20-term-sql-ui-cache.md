@@ -16,14 +16,14 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)
 {: .notice--warning}
 
 # 0. 이 글을 읽기 전에
 
-SQL 편집기에서 쿼리를 열면 **방금 실행하지 않았는데도 지난 결과가 먼저 보이는** 경험이 있을 것입니다. 이것이 **Databricks SQL UI cache**입니다. 이름이 비슷한 **AI/BI 대시보드 캐시**와 다르니 구분해서 읽으세요.
+SQL 편집기에서 쿼리를 열면 **방금 실행하지 않았는데도 지난 결과가 먼저 보이는** 경험이 있을 것입니다. 이것이 **Databricks SQL UI cache**입니다. 이름이 비슷한 **[AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)**와 다르니 구분해서 읽으세요.
 
 # 1. 한 줄 정의
 

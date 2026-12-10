@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone)    
 [Shallow clone for Unity Catalog tables](https://docs.databricks.com/aws/en/delta/clone-unity-catalog)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-"운영 테이블에 영향 없이 잠깐 실험해 보고 싶다"는 요구에 쓰는 가벼운 복제입니다. **Deep clone**과 비교하면 이해가 쉽습니다.
+"운영 테이블에 영향 없이 잠깐 실험해 보고 싶다"는 요구에 쓰는 가벼운 복제입니다. **[Deep clone](/dataengineering/term-deep-clone/)**과 비교하면 이해가 쉽습니다.
 
 # 1. 한 줄 정의
 

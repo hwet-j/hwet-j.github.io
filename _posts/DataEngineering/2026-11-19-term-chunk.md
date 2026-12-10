@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [What are ACID guarantees on Databricks?](https://docs.databricks.com/aws/en/lakehouse/acid)    
 [Selectively overwrite data with Delta Lake](https://docs.databricks.com/aws/en/delta/selective-overwrite)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-> **"청크(chunk)"는 Databricks나 Spark의 공식 기능 이름이 아닙니다.** 이 시리즈에서 쓰는 **설계 용어**(덩어리, 조각이라는 뜻)입니다. 그래서 이 글에는 "공식 문서가 이렇게 말한다"보다 **"공식 문서의 동작 때문에 이런 설계가 필요하다"** 는 설명이 많습니다. 근거가 되는 동작은 **Delta 트랜잭션(ACID)**, **JDBC 읽기 파티션** 글을 참고하세요.
+> **"청크(chunk)"는 Databricks나 Spark의 공식 기능 이름이 아닙니다.** 이 시리즈에서 쓰는 **설계 용어**(덩어리, 조각이라는 뜻)입니다. 그래서 이 글에는 "공식 문서가 이렇게 말한다"보다 **"공식 문서의 동작 때문에 이런 설계가 필요하다"** 는 설명이 많습니다. 근거가 되는 동작은 **[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)**, **[JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/)** 글을 참고하세요.
 {: .notice--info}
 
 # 1. 한 줄 정의
@@ -109,7 +109,6 @@ Spark에서 DataFrame 하나를 쓰는 것은 **Delta 커밋 한 번**입니다.
 
 # 6. 구현을 이루는 네 가지 요소
 
-(실제 이름이 아닌 예시 코드입니다.)
 
 ## 6-1. 청크 정의: 읽기 조건과 쓰기 조건을 **같은 범위**로
 

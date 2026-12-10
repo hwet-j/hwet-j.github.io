@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Optimize performance with caching on Databricks](https://docs.databricks.com/aws/en/optimizations/disk-cache)    
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-클라우드 스토리지(S3 등)에서 파일을 읽는 것은 **로컬 디스크에서 읽는 것보다 느립니다.** 같은 데이터를 계속 읽는 작업이라면 매번 원격에서 가져오는 것이 낭비입니다. 이 글은 그 낭비를 줄이는 **Disk cache**를 다룹니다. 다른 캐시와의 관계는 *Databricks 캐시 총정리* 글을 참고하세요.
+클라우드 스토리지(S3 등)에서 파일을 읽는 것은 **로컬 디스크에서 읽는 것보다 느립니다.** 같은 데이터를 계속 읽는 작업이라면 매번 원격에서 가져오는 것이 낭비입니다. 이 글은 그 낭비를 줄이는 **Disk cache**를 다룹니다. 다른 캐시와의 관계는 *[Databricks 캐시 총정리](/dataengineering/databricks-cache-types/)* 글을 참고하세요.
 
 # 1. 한 줄 정의
 

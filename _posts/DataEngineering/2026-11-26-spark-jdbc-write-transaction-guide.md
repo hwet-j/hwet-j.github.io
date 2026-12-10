@@ -24,7 +24,6 @@ last_modified_at: 2026-11-30
 [Databricks: foreachBatch](https://docs.databricks.com/aws/en/structured-streaming/foreach)
 {: .notice--warning}
 
-> 이 글의 테이블 이름(`SALES.ORDERS` 등)은 모두 **예시 이름**입니다.    
 > 출발점은 **Databricks 담당 엔지니어링 팀이 작성한 "Spark JDBC 트랜잭션 구현 가이드"(PDF, 2026-11-26)** 입니다. 이 PDF는 **공식 문서가 아니라 벤더 제공 가이드**이고, 이 글은 그 주장을 **공식 문서와 대조**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** (10장 근거 표)
 
 관련 글: [Oracle → Delta 병렬 적재가 부분 실패할 때](/dataengineering/databricks-oracle-jdbc-partial-load/) (같은 주제를 **읽기·적재 쪽**에서 다룬 글)

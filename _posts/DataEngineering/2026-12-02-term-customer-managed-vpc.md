@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Configure a customer-managed VPC](https://docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc)
 {: .notice--warning}
@@ -32,6 +32,7 @@ last_modified_at: 2026-12-02
 - **PrivateLink 전제**: 프런트엔드·백엔드 PrivateLink는 **고객 관리형 VPC 필수** (서버리스 전용 워크스페이스, 서버리스 PrivateLink는 불필요)
 
 # 3. 핵심 요구사항
+
 | 항목 | 내용 |
 |---|---|
 | 서브넷 | 워크스페이스당 **최소 2개, 서로 다른 AZ**, **private**, 넷마스크 **/17~/26** |

@@ -16,14 +16,14 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Ingest files from SFTP servers](https://docs.databricks.com/aws/en/ingestion/sftp)
 {: .notice--warning}
 
 # 0. 이 글을 읽기 전에
 
-SFTP 서버의 파일을 Databricks로 가져오는 공식 방법을 다룹니다. **컴퓨트 플레인(Classic vs Serverless)** 글의 "접속 Source IP가 컴퓨트에 따라 다르다"를 알고 계시면 "네트워크 사전 확인" 부분이 쉽게 이해됩니다. (AWS 문서 기준)
+SFTP 서버의 파일을 Databricks로 가져오는 공식 방법을 다룹니다. **[컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/)** 글의 "접속 Source IP가 컴퓨트에 따라 다르다"를 알고 계시면 "네트워크 사전 확인" 부분이 쉽게 이해됩니다. (AWS 문서 기준)
 
 # 1. 한 줄 정의
 

@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Deletion vectors in Databricks](https://docs.databricks.com/aws/en/delta/deletion-vectors)    
 [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-"Delta에서 행 하나를 지우면 내부에서 무슨 일이 일어나지?"를 설명합니다. **Delta 트랜잭션(ACID)** 글의 "Delta 테이블 = 데이터 파일 + 트랜잭션 로그" 설명을 먼저 보시면 좋습니다.
+"Delta에서 행 하나를 지우면 내부에서 무슨 일이 일어나지?"를 설명합니다. **[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)** 글의 "Delta 테이블 = 데이터 파일 + 트랜잭션 로그" 설명을 먼저 보시면 좋습니다.
 
 # 1. 한 줄 정의
 

@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Troubleshoot and repair job failures](https://docs.databricks.com/aws/en/jobs/repair-job-failures)
 {: .notice--warning}

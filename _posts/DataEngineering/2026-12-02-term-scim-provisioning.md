@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Databricks: SCIM](https://docs.databricks.com/aws/en/admin/users-groups/scim/)
 {: .notice--warning}
@@ -25,6 +25,7 @@ last_modified_at: 2026-12-02
 **SCIM(System for Cross-domain Identity Management)** 은 사용자 프로비저닝을 자동화하는 **오픈 표준**입니다. IdP(예: 회사 로그인 시스템)에서 **사용자를 만들고, 권한 수준을 주고, 퇴사·불필요 시 접근을 회수**합니다. (공식 문서)
 
 # 2. 핵심
+
 | 항목 | 내용 |
 |---|---|
 | 수단 | IdP의 **SCIM 프로비저닝 커넥터** 또는 **SCIM API** 직접 호출 |
@@ -34,6 +35,7 @@ last_modified_at: 2026-12-02
 | 확장 | 계정 SCIM 2.1로 title, department, costCenter 같은 속성을 프로비저닝(**Beta**) |
 
 # 3. SSO와의 차이 (해석)
+
 | | SSO | SCIM |
 |---|---|---|
 | 역할 | **로그인(인증)** | **사용자·그룹 수명주기 동기화** |

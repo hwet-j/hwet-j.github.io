@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-12-04
 ---
 
-업무에서 겪은 상황을 일반화해서 정리했습니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+업무에서 겪은 상황을 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20, Type widening 지원 범위는 2026-12-04 재확인)    
 [Schema enforcement](https://docs.databricks.com/aws/en/tables/schema-enforcement) ·
 [Update table schemas](https://docs.databricks.com/aws/en/delta/update-schema) ·
@@ -35,7 +35,7 @@ last_modified_at: 2026-12-04
 
 # 2. 상황: 실제로 겪은 경과
 
-예시 이름으로 일반화한 순서입니다. (사용자가 직접 겪은 내용)
+일반화한 순서입니다. (사용자가 직접 겪은 내용)
 
 | 단계 | 상황 | 결과 |
 |---|---|---|

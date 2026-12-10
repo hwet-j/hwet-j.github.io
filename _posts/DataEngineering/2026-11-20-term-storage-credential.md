@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-30
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Create a storage credential and external location for S3](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual)    
 [Azure: Use Azure managed identities in Unity Catalog](https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/azure-managed-identities)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-30
 
 # 0. 이 글을 읽기 전에
 
-**External Location**이 "경로 + 자격"의 묶음이라면, **Storage Credential**은 그중 "자격" 부분입니다.
+**[External Location](/dataengineering/term-external-location/)**이 "경로 + 자격"의 묶음이라면, **Storage Credential**은 그중 "자격" 부분입니다.
 
 # 1. 한 줄 정의
 

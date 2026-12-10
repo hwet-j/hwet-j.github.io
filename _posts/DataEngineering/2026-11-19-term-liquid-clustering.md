@@ -16,7 +16,7 @@ date: 2026-11-19
 last_modified_at: 2026-11-19
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
 [Use liquid clustering for tables](https://docs.databricks.com/aws/en/delta/clustering)    
 [When to partition tables on Databricks](https://docs.databricks.com/aws/en/tables/partitions)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-"데이터 레이아웃(data layout)"이란 **같은 데이터를 어떤 파일에 어떻게 나눠 담을지**를 뜻합니다. 레이아웃이 좋으면 쿼리가 필요한 파일만 읽고 나머지를 건너뛸 수 있어 빨라집니다. 이 글은 그 방법 중 Databricks가 현재 권장하는 **Liquid Clustering**을 다룹니다. **Delta 테이블 파티셔닝** 글을 먼저 보시면 비교가 쉽습니다.
+"데이터 레이아웃(data layout)"이란 **같은 데이터를 어떤 파일에 어떻게 나눠 담을지**를 뜻합니다. 레이아웃이 좋으면 쿼리가 필요한 파일만 읽고 나머지를 건너뛸 수 있어 빨라집니다. 이 글은 그 방법 중 Databricks가 현재 권장하는 **Liquid Clustering**을 다룹니다. **[Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/)** 글을 먼저 보시면 비교가 쉽습니다.
 
 # 1. 한 줄 정의
 

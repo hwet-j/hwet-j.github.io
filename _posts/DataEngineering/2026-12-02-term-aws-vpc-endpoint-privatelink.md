@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)    
 [AWS: Gateway endpoints](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-gateway.html)    
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-02
 {: .notice--warning}
 
 # 1. 한 줄 정의
+
 | 종류 | 정의 (AWS 문서) |
 |---|---|
 | **AWS PrivateLink** | VPC를 서비스·리소스에 **마치 VPC 안에 있는 것처럼 사설로 연결**하는 기술. **IGW, NAT, 공인 IP, Direct Connect, VPN 불필요** |
@@ -31,6 +32,7 @@ last_modified_at: 2026-12-02
 | **Gateway endpoint** | **S3·DynamoDB**에 IGW/NAT 없이 연결. **PrivateLink를 쓰지 않음**, **추가 비용 없음** |
 
 # 2. Databricks에서의 쓰임
+
 | 용도 | 내용 |
 |---|---|
 | 프런트엔드 PrivateLink | 사용자 → Control plane을 공용 IP 없이 |

@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-11-20
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Dataset optimization and caching](https://docs.databricks.com/aws/en/dashboards/caching)    
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-20
 
 # 0. 이 글을 읽기 전에
 
-"데이터를 갱신했는데 대시보드 숫자가 그대로"인 경우의 가장 흔한 원인입니다. **쿼리 결과 캐시**(테이블이 바뀌면 무효화)와 **성격이 다릅니다.**
+"데이터를 갱신했는데 대시보드 숫자가 그대로"인 경우의 가장 흔한 원인입니다. **[쿼리 결과 캐시](/dataengineering/term-sql-result-cache/)**(테이블이 바뀌면 무효화)와 **성격이 다릅니다.**
 
 # 1. 한 줄 정의
 

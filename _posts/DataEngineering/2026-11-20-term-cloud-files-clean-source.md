@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Clean up processed files with Auto Loader](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/clean-source)    
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-12-02
 
 # 0. 이 글을 읽기 전에
 
-Auto Loader는 파일을 읽어도 **원본을 그대로 둡니다.** 시간이 지나면 랜딩 폴더에 파일이 계속 쌓이고, 리스팅이 느려지고 저장 비용이 늘어납니다. 이 글은 처리된 파일을 **자동으로 정리**하는 `cloudFiles.cleanSource`를 다룹니다. **DBR 16.4 이상**에서 사용합니다.
+[Auto Loader](/dataengineering/term-auto-loader-schema-evolution-mode/)는 파일을 읽어도 **원본을 그대로 둡니다.** 시간이 지나면 랜딩 폴더에 파일이 계속 쌓이고, 리스팅이 느려지고 저장 비용이 늘어납니다. 이 글은 처리된 파일을 **자동으로 정리**하는 `cloudFiles.cleanSource`를 다룹니다. **DBR 16.4 이상**에서 사용합니다.
 
 # 1. 한 줄 정의
 

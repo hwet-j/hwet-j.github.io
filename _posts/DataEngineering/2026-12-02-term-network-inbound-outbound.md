@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [Databricks: Networking](https://docs.databricks.com/aws/en/security/network/)    
 [Databricks: Network reference architecture overview](https://docs.databricks.com/aws/en/security/network/deployment-architecture/)

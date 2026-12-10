@@ -16,7 +16,7 @@ date: 2026-11-20
 last_modified_at: 2026-12-02
 ---
 
-레퍼런스 글입니다. (함수·옵션·설정 하나를 정리한 글) 테이블명·컬럼명은 모두 **예시**입니다.    
+레퍼런스 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)    
 [Configure Auto Loader for production workloads](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production)
@@ -24,7 +24,7 @@ last_modified_at: 2026-12-02
 
 # 0. 이 글을 읽기 전에
 
-**Auto Loader 파일 추적과 체크포인트** 글에서 파일 상태가 계속 쌓인다고 했습니다. 이 글은 그 증가를 막는 `cloudFiles.maxFileAge`와, **왜 함부로 건드리면 안 되는지**를 설명합니다.
+**[Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/)** 글에서 파일 상태가 계속 쌓인다고 했습니다. 이 글은 그 증가를 막는 `cloudFiles.maxFileAge`와, **왜 함부로 건드리면 안 되는지**를 설명합니다.
 
 # 1. 한 줄 정의
 

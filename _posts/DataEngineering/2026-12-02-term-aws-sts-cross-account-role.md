@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: Temporary security credentials (STS)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)    
 [Databricks: Create a workspace](https://docs.databricks.com/aws/en/admin/account-settings-e2/credentials)
@@ -26,6 +26,7 @@ last_modified_at: 2026-12-02
 **AWS STS(Security Token Service)** 는 신뢰하는 사용자에게 **짧은 수명의 임시 보안 자격 증명**을 발급하는 서비스입니다. 몇 분~몇 시간만 유효하고 **만료되면 AWS가 더 이상 인식하지 않습니다.** (AWS 문서)
 
 # 2. Databricks에서
+
 | 항목 | 내용 (공식 문서) |
 |---|---|
 | **Cross-account IAM 역할** | 내 AWS 계정에 만드는 역할. **신뢰 대상은 Databricks의 AWS 계정**, **External ID는 내 Databricks 계정 ID** |

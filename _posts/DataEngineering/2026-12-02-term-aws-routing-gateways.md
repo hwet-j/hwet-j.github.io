@@ -16,7 +16,7 @@ date: 2026-12-02
 last_modified_at: 2026-12-02
 ---
 
-용어 정리 글입니다. 테이블명·컬럼명은 모두 **예시**입니다.    
+용어 정리 글입니다.    
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
 [AWS: Route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)    
 [AWS: Internet gateway](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html)    
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-02
 {: .notice--warning}
 
 # 1. 한 줄 정의
+
 | 용어 | 정의 (AWS 문서) |
 |---|---|
 | **Route table** | VPC의 "트래픽 컨트롤러". 서브넷·게이트웨이의 트래픽이 **어디로 갈지** 정하는 **route(규칙)** 모음. route = **목적지(CIDR/prefix list) + 대상(target)** |
@@ -39,6 +40,7 @@ NAT gateway               ──route 0.0.0.0/0──▶  Internet gateway ─�
 - `0.0.0.0/0`은 "모든 목적지"(quad-zero)입니다. Databricks 문서는 워크스페이스 서브넷의 `0.0.0.0/0`이 **NAT gateway 또는 프록시 장비**를 향해야 한다고 요구합니다.
 
 # 3. "Gateway" 세 가지 비교
+
 | 이름 | 방향 | 용도 |
 |---|---|---|
 | Internet gateway | VPC ↔ 인터넷 | 퍼블릭 서브넷의 인터넷 출입구 |

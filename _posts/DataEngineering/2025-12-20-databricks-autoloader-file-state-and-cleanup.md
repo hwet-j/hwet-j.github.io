@@ -16,7 +16,7 @@ date: 2025-12-20
 last_modified_at: 2026-11-20
 ---
 
-업무에서 겪은 상황을 일반화해서 정리했습니다. 경로·테이블명은 모두 **예시**입니다.    
+업무에서 겪은 상황을 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [cloud_files_state](https://docs.databricks.com/aws/en/sql/language-manual/functions/cloud_files_state) ·
 [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options) ·
