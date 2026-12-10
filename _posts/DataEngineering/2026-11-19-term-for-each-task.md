@@ -5,7 +5,7 @@ excerpt: "입력 목록의 항목마다 task를 반복 실행하는 기능: 구�
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Lakeflow Jobs, Workflow]
+  - [Glossary, Lakeflow Jobs, Workflow]
 
 toc: true
 toc_sticky: true

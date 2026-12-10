@@ -5,7 +5,7 @@ excerpt: "else 분기에서 raise에 문자열을 그대로 던져 생기는 Typ
 categories:
   - Python
 tags:
-  - [Python, PySpark, Databricks, Troubleshooting, Exception]
+  - [PySpark, Databricks, Troubleshooting, Exception]
 
 toc: true
 toc_sticky: true

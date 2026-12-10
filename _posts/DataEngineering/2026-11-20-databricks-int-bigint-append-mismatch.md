@@ -5,7 +5,7 @@ excerpt: "INT 테이블에 BIGINT가 들어와도, BIGINT 테이블에 INT가 �
 categories:
   - Databricks
 tags:
-  - [Databricks, Delta Lake, Schema Enforcement, saveAsTable, cast, Type Widening]
+  - [Delta Lake, Schema Enforcement, saveAsTable, cast, Type Widening]
 
 toc: true
 toc_sticky: true

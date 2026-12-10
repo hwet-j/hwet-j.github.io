@@ -5,7 +5,7 @@ excerpt: "Auto Loader가 체크포인트에 저장한 파일별 상태를 SQL로
 categories:
   - Databricks
 tags:
-  - [Reference, Databricks, Auto Loader, cloud_files_state, Monitoring]
+  - [Reference, Auto Loader, cloud_files_state, Monitoring]
 
 toc: true
 toc_sticky: true

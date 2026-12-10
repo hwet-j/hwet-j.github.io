@@ -5,7 +5,7 @@ excerpt: "Spark가 Oracle 같은 DB를 병렬로 읽는 단위를 정하는 두 
 categories:
   - Spark
 tags:
-  - [Glossary, Spark, JDBC, Oracle, Parallel Read]
+  - [Glossary, JDBC, Oracle, Parallel Read]
 
 toc: true
 toc_sticky: true

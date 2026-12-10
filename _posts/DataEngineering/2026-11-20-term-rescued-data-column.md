@@ -5,7 +5,7 @@ excerpt: "스키마에 맞지 않아 파싱하지 못한 데이터를 버리지 
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, Rescued Data, Schema]
+  - [Glossary, Auto Loader, Rescued Data, Schema]
 
 toc: true
 toc_sticky: true

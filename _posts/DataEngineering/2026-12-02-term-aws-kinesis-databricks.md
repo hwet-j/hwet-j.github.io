@@ -5,7 +5,7 @@ excerpt: "Kinesis Data Streams가 무엇이며, Databricks 클래식 워크스�
 categories:
   - AWS
 tags:
-  - [Reference, AWS, Kinesis, Databricks, Networking]
+  - [Reference, Kinesis, Databricks, Networking]
 
 toc: true
 toc_sticky: true

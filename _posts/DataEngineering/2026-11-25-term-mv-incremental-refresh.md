@@ -5,7 +5,7 @@ excerpt: "Materialized View가 변경분만 계산하는 증분 갱신의 조건
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Materialized View, Incremental Refresh, Non-deterministic]
+  - [Glossary, Materialized View, Incremental Refresh, Non-deterministic]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "어떤 캐시가 무엇을 어디에 저장하고 언제 사라지는�
 categories:
   - Databricks
 tags:
-  - [Databricks, Cache, Disk Cache, Result Cache, Spark Cache, Dashboard]
+  - [Cache, Disk Cache, Result Cache, Spark Cache, Dashboard]
 
 toc: true
 toc_sticky: true

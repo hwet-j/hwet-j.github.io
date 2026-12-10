@@ -5,7 +5,7 @@ excerpt: "SQL 웨어하우스가 쿼리의 최종 결과를 보관해 같은 쿼
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Cache, Result Cache, SQL Warehouse]
+  - [Glossary, Cache, Result Cache, SQL Warehouse]
 
 toc: true
 toc_sticky: true

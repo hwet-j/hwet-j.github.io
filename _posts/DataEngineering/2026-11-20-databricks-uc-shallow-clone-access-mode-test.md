@@ -5,7 +5,7 @@ excerpt: "Dedicated 모드에서는 타깃을 변경할 때 소스 테이블의 
 categories:
   - Security
 tags:
-  - [Databricks, Unity Catalog, Shallow Clone, Access Mode, Permission, Test]
+  - [Databricks, Unity Catalog, Shallow Clone, Access Mode, Permission]
 
 toc: true
 toc_sticky: true

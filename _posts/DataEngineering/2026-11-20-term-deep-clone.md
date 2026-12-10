@@ -5,7 +5,7 @@ excerpt: "소스 테이블의 데이터와 메타데이터를 모두 복사해 �
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Delta Lake, Clone, Deep Clone]
+  - [Glossary, Delta Lake, Clone, Deep Clone]
 
 toc: true
 toc_sticky: true

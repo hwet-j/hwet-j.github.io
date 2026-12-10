@@ -5,7 +5,7 @@ excerpt: "스트리밍 테이블을 비우고 체크포인트를 초기화해 �
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Lakeflow, Streaming Table, Full Refresh]
+  - [Glossary, Lakeflow, Streaming Table, Full Refresh]
 
 toc: true
 toc_sticky: true

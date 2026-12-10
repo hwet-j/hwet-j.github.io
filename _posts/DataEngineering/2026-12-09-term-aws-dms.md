@@ -5,7 +5,7 @@ excerpt: "DB를 AWS로 옮기거나 변경분(CDC)을 계속 복제해 주는 �
 categories:
   - AWS
 tags:
-  - [Glossary, AWS DMS, CDC, MySQL, AWS]
+  - [Glossary, AWS DMS, CDC, MySQL]
 
 toc: true
 toc_sticky: true

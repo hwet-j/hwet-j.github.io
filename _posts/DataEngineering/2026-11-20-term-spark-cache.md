@@ -5,7 +5,7 @@ excerpt: "DataFrame이나 쿼리 결과를 메모리에 올려 재사용하는 S
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Cache, Spark Cache, CACHE TABLE]
+  - [Glossary, Cache, Spark Cache, CACHE TABLE]
 
 toc: true
 toc_sticky: true

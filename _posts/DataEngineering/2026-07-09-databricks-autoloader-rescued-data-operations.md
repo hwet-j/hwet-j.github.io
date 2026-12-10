@@ -5,7 +5,7 @@ excerpt: "_rescued_data가 무엇이고 왜 생기는지, 로그 유형별로 �
 categories:
   - Databricks
 tags:
-  - [Databricks, Auto Loader, Rescued Data, Schema Evolution, Bronze, Silver]
+  - [Auto Loader, Rescued Data, Schema Evolution, Bronze, Silver]
 
 toc: true
 toc_sticky: true

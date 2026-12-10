@@ -5,7 +5,7 @@ excerpt: "파일 이벤트 추적 기간을 제한해 체크포인트 상태 증
 categories:
   - Databricks
 tags:
-  - [Reference, Databricks, Auto Loader, maxFileAge, State Management]
+  - [Reference, Auto Loader, maxFileAge, State Management]
 
 toc: true
 toc_sticky: true

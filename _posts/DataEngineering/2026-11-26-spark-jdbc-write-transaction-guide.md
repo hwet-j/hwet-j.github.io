@@ -5,7 +5,7 @@ excerpt: "Delta의 ACID가 Oracle 같은 외부 JDBC 대상에는 적용되지 �
 categories:
   - Spark
 tags:
-  - [Spark, JDBC, Oracle, Delta Lake, Transaction, Idempotency, Databricks]
+  - [JDBC, Oracle, Delta Lake, Transaction, Idempotency, Databricks]
 
 toc: true
 toc_sticky: true

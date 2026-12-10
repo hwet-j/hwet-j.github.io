@@ -5,7 +5,7 @@ excerpt: "MV가 전체 재계산으로 폴백하는 원인(비결정적 함수, 
 categories:
   - Databricks
 tags:
-  - [Databricks, Materialized View, Streaming Table, Incremental Refresh, Lakeflow, Join]
+  - [Materialized View, Streaming Table, Incremental Refresh, Lakeflow, Join]
 
 toc: true
 toc_sticky: true

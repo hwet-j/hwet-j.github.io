@@ -5,7 +5,7 @@ excerpt: "클라우드 스토리지에 도착하는 새 파일을 자동으로, 
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, File Ingestion, Structured Streaming]
+  - [Glossary, Auto Loader, File Ingestion, Structured Streaming]
 
 toc: true
 toc_sticky: true

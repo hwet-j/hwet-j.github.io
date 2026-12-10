@@ -5,7 +5,7 @@ excerpt: "실패한 Job을 처음부터 다시 돌리지 않고 실패 지점부
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Lakeflow Jobs, Retry]
+  - [Glossary, Lakeflow Jobs, Retry]
 
 toc: true
 toc_sticky: true

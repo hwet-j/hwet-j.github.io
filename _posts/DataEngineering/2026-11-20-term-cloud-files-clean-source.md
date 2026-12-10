@@ -5,7 +5,7 @@ excerpt: "처리가 끝난 원본 파일을 자동으로 이동(MOVE)하거나 �
 categories:
   - Databricks
 tags:
-  - [Reference, Databricks, Auto Loader, cleanSource, Source Cleanup]
+  - [Reference, Auto Loader, cleanSource, Source Cleanup]
 
 toc: true
 toc_sticky: true

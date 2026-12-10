@@ -5,7 +5,7 @@ excerpt: "느린 태스크를 다른 실행기에서 다시 실행하는 기능.
 categories:
   - Spark
 tags:
-  - [Reference, Spark, Spark Configuration, Idempotency]
+  - [Reference, Spark Configuration, Idempotency]
 
 toc: true
 toc_sticky: true

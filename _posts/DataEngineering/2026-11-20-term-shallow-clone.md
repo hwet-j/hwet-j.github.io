@@ -5,7 +5,7 @@ excerpt: "메타데이터만 복사하고 소스의 데이터 파일을 참조�
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Delta Lake, Clone, Shallow Clone]
+  - [Glossary, Delta Lake, Clone, Shallow Clone]
 
 toc: true
 toc_sticky: true
