@@ -40,6 +40,7 @@ var store = [
               replace:"</h6>", " "|
             strip_html | strip_newlines | truncatewords: 50 | jsonify }},
           {%- endif -%}
+        "summary": {{ doc.excerpt | strip_html | strip_newlines | strip | truncate: 160 | jsonify }},
         "categories": {{ doc.categories | jsonify }},
         "tags": {{ doc.tags | jsonify }},
         "url": {{ doc.url | absolute_url | jsonify }},
