@@ -12,7 +12,7 @@ toc_sticky: true
 published: true
 permalink: /dataengineering/term-streaming-table/
 
-date: 2026-12-10
+date: 2026-11-26
 last_modified_at: 2026-12-10
 ---
 

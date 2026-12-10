@@ -12,7 +12,7 @@ toc_sticky: true
 published: true
 permalink: /dataengineering/term-materialized-view/
 
-date: 2026-12-10
+date: 2026-11-25
 last_modified_at: 2026-12-10
 ---
 
