@@ -5,7 +5,7 @@ excerpt: "소스에 대응 행이 없는 타깃 행을 삭제하거나 갱신하
 categories:
   - Databricks
 tags:
-  - [Reference, Delta Lake, MERGE, Databricks, CDC]
+  - [Reference, Delta Lake, MERGE, CDC]
 
 toc: true
 toc_sticky: true

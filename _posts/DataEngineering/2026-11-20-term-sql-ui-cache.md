@@ -5,7 +5,7 @@ excerpt: "SQL 편집기와 레거시 SQL 대시보드에서 최근 결과를 바
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Cache, SQL UI Cache, SQL Editor]
+  - [Glossary, Cache, SQL UI Cache, SQL Editor]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "VPC는 가상 네트워크, 서브넷은 그 안의 IP 범위, AZ는 �
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, VPC, Subnet, Networking]
+  - [Glossary, VPC, Subnet, Networking]
 
 toc: true
 toc_sticky: true

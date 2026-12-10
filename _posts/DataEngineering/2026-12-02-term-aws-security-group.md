@@ -5,7 +5,7 @@ excerpt: "리소스에 연결해 허용 트래픽을 제어하는 AWS의 가상 
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, Security Group, Networking]
+  - [Glossary, Security Group, Networking]
 
 toc: true
 toc_sticky: true

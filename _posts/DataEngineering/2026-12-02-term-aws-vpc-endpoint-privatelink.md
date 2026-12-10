@@ -5,7 +5,7 @@ excerpt: "인터넷·NAT 없이 VPC를 서비스에 사설로 연결하는 방�
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, PrivateLink, VPC Endpoint, Databricks]
+  - [Glossary, PrivateLink, VPC Endpoint, Databricks]
 
 toc: true
 toc_sticky: true

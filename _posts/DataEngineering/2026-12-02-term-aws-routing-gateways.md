@@ -5,7 +5,7 @@ excerpt: "트래픽 경로를 정하는 route table과, 인터넷 출입을 담�
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, Networking, NAT, Route Table]
+  - [Glossary, Networking, NAT, Route Table]
 
 toc: true
 toc_sticky: true

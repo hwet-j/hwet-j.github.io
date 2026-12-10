@@ -5,7 +5,7 @@ excerpt: "Auto Loader가 '이미 처리한 파일'을 기억하는 방법과 체
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Auto Loader, Checkpoint, RocksDB]
+  - [Glossary, Auto Loader, Checkpoint, RocksDB]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "Databricks 트리거는 MySQL을 직접 감시하지 못한다. 변경
 categories:
   - Databricks
 tags:
-  - [Databricks, MySQL, Lakeflow Jobs, Lakeflow Connect, CDC, AWS DMS]
+  - [MySQL, Lakeflow Jobs, Lakeflow Connect, CDC, AWS DMS]
 
 toc: true
 toc_sticky: true

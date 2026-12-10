@@ -5,7 +5,7 @@ excerpt: "같은 (txnAppId, txnVersion) 쓰기를 한 번만 반영해 재시도
 categories:
   - Databricks
 tags:
-  - [Glossary, Delta Lake, Idempotency, Structured Streaming, Databricks]
+  - [Glossary, Delta Lake, Idempotency, Structured Streaming]
 
 toc: true
 toc_sticky: true

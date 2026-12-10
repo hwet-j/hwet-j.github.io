@@ -5,7 +5,7 @@ excerpt: "새 컬럼이 들어왔을 때 Auto Loader가 어떻게 반응할지 �
 categories:
   - Databricks
 tags:
-  - [Reference, Databricks, Auto Loader, Schema Evolution, schemaEvolutionMode]
+  - [Reference, Auto Loader, Schema Evolution, schemaEvolutionMode]
 
 toc: true
 toc_sticky: true

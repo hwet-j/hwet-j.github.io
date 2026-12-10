@@ -5,7 +5,7 @@ excerpt: "STS는 임시 자격 증명을 발급하는 AWS 서비스. Databricks�
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, STS, IAM, Databricks]
+  - [Glossary, STS, IAM, Databricks]
 
 toc: true
 toc_sticky: true

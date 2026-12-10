@@ -5,7 +5,7 @@ excerpt: "처리된 파일을 확인하는 방법, 체크포인트 상태가 커
 categories:
   - Databricks
 tags:
-  - [Databricks, Auto Loader, cloud_files_state, cleanSource, maxFileAge, Checkpoint]
+  - [Auto Loader, cloud_files_state, cleanSource, maxFileAge, Checkpoint]
 
 toc: true
 toc_sticky: true

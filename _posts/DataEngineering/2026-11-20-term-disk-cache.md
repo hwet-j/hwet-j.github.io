@@ -5,7 +5,7 @@ excerpt: "원격 스토리지의 Parquet 파일 사본을 워커의 로컬 SSD�
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Cache, Disk Cache, Performance]
+  - [Glossary, Cache, Disk Cache, Performance]
 
 toc: true
 toc_sticky: true

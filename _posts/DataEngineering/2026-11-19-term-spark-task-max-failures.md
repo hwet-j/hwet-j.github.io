@@ -5,7 +5,7 @@ excerpt: "task가 몇 번 연속 실패해야 Spark가 job을 포기하는지, �
 categories:
   - Spark
 tags:
-  - [Reference, Spark, Retry, Configuration]
+  - [Reference, Retry, Spark Configuration]
 
 toc: true
 toc_sticky: true

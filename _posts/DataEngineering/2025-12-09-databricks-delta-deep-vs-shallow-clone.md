@@ -5,7 +5,7 @@ excerpt: "두 클론의 차이를 공식 문서로 정리하고, 16개 테이블
 categories:
   - Databricks
 tags:
-  - [Databricks, Delta Lake, Clone, Deep Clone, Shallow Clone, Benchmark]
+  - [Delta Lake, Clone, Deep Clone, Shallow Clone, Benchmark]
 
 toc: true
 toc_sticky: true

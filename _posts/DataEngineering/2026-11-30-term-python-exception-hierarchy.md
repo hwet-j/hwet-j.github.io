@@ -5,7 +5,7 @@ excerpt: "raise가 던질 수 있는 대상과 예외 클래스를 만들 때 �
 categories:
   - Python
 tags:
-  - [Reference, Python, Exception, Troubleshooting]
+  - [Reference, Exception, Troubleshooting]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "SFTP 서버의 파일을 Unity Catalog 연결과 Auto Loader로 증분
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, SFTP, Lakeflow Connect, Auto Loader]
+  - [Glossary, SFTP, Lakeflow Connect, Auto Loader]
 
 toc: true
 toc_sticky: true

@@ -5,7 +5,7 @@ excerpt: "파이프라인에서 조건에 맞는 구간만 지우고 소스 쿼�
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Lakeflow, Streaming Table, Incremental Refresh]
+  - [Glossary, Lakeflow, Streaming Table, Incremental Refresh]
 
 toc: true
 toc_sticky: true

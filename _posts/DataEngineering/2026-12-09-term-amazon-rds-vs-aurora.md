@@ -5,7 +5,7 @@ excerpt: "RDS는 관리형 DB 서비스 전체, Aurora는 그 안의 AWS 자체 
 categories:
   - AWS
 tags:
-  - [Glossary, AWS, RDS, Aurora, MySQL, CDC]
+  - [Glossary, RDS, Aurora, MySQL, CDC]
 
 toc: true
 toc_sticky: true

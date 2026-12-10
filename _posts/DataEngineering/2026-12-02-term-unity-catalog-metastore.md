@@ -5,7 +5,7 @@ excerpt: "데이터·AI 자산의 중앙 거버넌스 컨테이너. 레거시 Hi
 categories:
   - Databricks
 tags:
-  - [Glossary, Databricks, Unity Catalog, Metastore, Governance]
+  - [Glossary, Unity Catalog, Metastore, Governance]
 
 toc: true
 toc_sticky: true
