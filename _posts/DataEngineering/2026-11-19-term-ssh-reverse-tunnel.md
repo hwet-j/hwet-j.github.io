@@ -114,7 +114,7 @@ OPTIONS (
 - **자체 구성·운영** 솔루션이다.
 
 # 관련 용어
-NCC, 컴퓨트 플레인(Classic vs Serverless), 서버리스 아웃바운드 IP
+[NCC](/dataengineering/term-ncc/), [컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/)
 
 ## 🔗 참고
 - [Connect to on-premises resources using an SSH reverse tunnel](https://docs.databricks.com/aws/en/security/network/serverless-network-security/ssh-reverse-tunnel)

@@ -104,7 +104,7 @@ spark.conf.set("spark.databricks.io.cache.enabled", "false")    # 끄기 ("true"
 - 쿼리 결과가 아니라 **파일**을 저장하므로 조건이 달라도 같은 파일이면 효과가 있다.
 
 # 관련 용어
-Spark cache(CACHE TABLE), SQL 쿼리 결과 캐시, 클러스터
+[Spark cache(CACHE TABLE)](/dataengineering/term-spark-cache/), [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), 클러스터
 
 ## 🔗 참고
 - [Optimize performance with caching on Databricks](https://docs.databricks.com/aws/en/optimizations/disk-cache)

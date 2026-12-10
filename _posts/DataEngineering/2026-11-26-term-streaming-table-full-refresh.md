@@ -64,7 +64,7 @@ last_modified_at: 2026-11-26
 - 처음부터 다시 처리하는 **파괴적 작업**이다. 필요한 변경 목록을 알고, **`pipelines.reset.allowed=false`** 와 **소스 보존 기간 확인**으로 사고를 막는다.
 
 # 관련 용어
-REPLACE WHERE 플로우, 스트림-정적 조인, MV 증분 갱신과 비결정적 함수
+[REPLACE WHERE 플로우](/dataengineering/term-replace-where-flow/), [스트림-정적 조인](/dataengineering/term-stream-static-join/), [MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/)
 
 ## 🔗 참고
 - [Databricks: Full refresh of streaming tables](https://docs.databricks.com/aws/en/ldp/full-refresh-st)

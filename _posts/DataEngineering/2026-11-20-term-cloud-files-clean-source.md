@@ -120,7 +120,7 @@ Delta·일반 파일 스트리밍 소스의 **`cleanSource`**(`off/delete/archiv
 - 정리는 **다음 실행의 `commit_time` 이후 + 새 배치가 있을 때 + 최선 노력**으로 일어난다.
 
 # 관련 용어
-Auto Loader, Auto Loader 파일 추적과 체크포인트, cloud_files_state, cloudFiles.maxFileAge
+[Auto Loader](/dataengineering/term-auto-loader/), [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/)
 
 ## 🔗 참고
 - [Clean up processed files with Auto Loader](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/clean-source)

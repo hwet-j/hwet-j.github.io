@@ -42,7 +42,7 @@ last_modified_at: 2026-12-02
 - Databricks 클래식 클러스터는 **Kinesis로 로그를 보내야 하므로** NAT를 쓰거나 **Kinesis interface endpoint**를 만들어야 한다.
 
 # 관련 용어
-STS와 Cross-account 역할, VPC 엔드포인트와 PrivateLink, 고객 관리형 VPC
+[STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)
 
 ## 🔗 참고
 - [AWS: Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)

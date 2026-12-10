@@ -68,7 +68,7 @@ SQL UI cache (사용자별 화면용 결과, ≤7일)
 - **AI/BI 대시보드에는 적용되지 않는다.** (AI/BI 대시보드 캐시 글 참고)
 
 # 관련 용어
-SQL 쿼리 결과 캐시, AI/BI 대시보드 캐시
+[SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), [AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)
 
 ## 🔗 참고
 - [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching)

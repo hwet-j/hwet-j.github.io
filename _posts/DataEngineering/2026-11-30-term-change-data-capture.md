@@ -55,7 +55,7 @@ last_modified_at: 2026-11-30
 - **삭제까지 정확히 반영하려면 변경 이력(로그)이나 키 비교가 필요**하다. 시간 컬럼 증분만으로는 물리 삭제를 모른다.
 
 # 관련 용어
-SCD Type 1/2, MySQL binlog, MERGE의 NOT MATCHED BY SOURCE, 멱등성
+[SCD Type 1/2](/dataengineering/term-scd-type-1-2/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Databricks: The AUTO CDC APIs](https://docs.databricks.com/aws/en/ldp/cdc)

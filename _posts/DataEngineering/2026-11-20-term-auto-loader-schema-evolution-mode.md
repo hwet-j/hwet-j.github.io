@@ -90,7 +90,7 @@ Auto Loader는 **파티션 컬럼을 스키마 진화에서 고려하지 않습�
 - **자동 편입은 `addNewColumns`(1회 실패 후 재시작)**, **멈추지 않고 격리는 `rescue`(`_rescued_data`)**.
 
 # 관련 용어
-_rescued_data, 스키마 진화(Schema evolution), Auto Loader
+[_rescued_data](/dataengineering/term-rescued-data-column/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Auto Loader](/dataengineering/term-auto-loader/)
 
 ## 🔗 참고
 - [Schema inference and evolution](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema)

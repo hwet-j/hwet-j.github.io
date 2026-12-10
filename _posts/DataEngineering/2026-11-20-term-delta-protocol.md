@@ -141,7 +141,7 @@ last_modified_at: 2026-11-20
 - 외부 시스템이 읽는 테이블은 **기능을 켜기 전에 호환성을 확인**한다.
 
 # 관련 용어
-Liquid Clustering, Deletion vectors, Type widening, 스키마 진화(Schema evolution)
+[Liquid Clustering](/dataengineering/term-liquid-clustering/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [Type widening](/dataengineering/term-type-widening/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/)
 
 ## 🔗 참고
 - [Delta Lake feature compatibility and protocols](https://docs.databricks.com/aws/en/delta/feature-compatibility)

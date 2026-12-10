@@ -71,7 +71,7 @@ WHERE event_type = 'planning_information' ORDER BY timestamp DESC;
 - MV는 **결정적 쿼리만 증분**, 시간 함수는 **WHERE**에서만 허용된다. 폴백은 조용히 일어나므로 **이벤트 로그**로 확인한다.
 
 # 관련 용어
-Deletion vectors, 스트림-정적 조인
+[Deletion vectors](/dataengineering/term-deletion-vectors/), [스트림-정적 조인](/dataengineering/term-stream-static-join/)
 
 ## 🔗 참고
 - [Databricks: Incremental refresh for materialized views](https://docs.databricks.com/aws/en/optimizations/incremental-refresh)

@@ -90,7 +90,7 @@ Auto Loader는 파일을 발견할 때마다 **그 파일의 메타데이터를 
 - 상태 크기는 **`maxFileAge`(위험)** 와 **`cleanSource`(원본 정리)** 로 관리하고, 고용량은 **DBR 15.4 LTS+** 를 쓴다.
 
 # 관련 용어
-Auto Loader, cloud_files_state, cloudFiles.maxFileAge, cloudFiles.cleanSource, 멱등성
+[Auto Loader](/dataengineering/term-auto-loader/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [What is Auto Loader?](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/)

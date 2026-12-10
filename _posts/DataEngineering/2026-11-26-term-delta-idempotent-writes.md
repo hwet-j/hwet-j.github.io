@@ -68,7 +68,7 @@ def write_batch(batch_df, batch_id):
 - `txnAppId` + `txnVersion`(=`batch_id`)로 **같은 배치의 Delta 쓰기를 한 번만 반영**한다. 외부 JDBC에는 효과가 없다.
 
 # 관련 용어
-멱등성, replaceWhere, Delta 트랜잭션과 원자성(ACID)
+[멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta 트랜잭션과 원자성(ACID)](/dataengineering/term-delta-transaction-acid/)
 
 ## 🔗 참고
 - [Databricks: Use foreachBatch to write to arbitrary data sinks](https://docs.databricks.com/aws/en/structured-streaming/foreach)

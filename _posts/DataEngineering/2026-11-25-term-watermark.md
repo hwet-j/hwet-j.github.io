@@ -70,7 +70,7 @@ counts = (events.withWatermark("event_dt", "10 minutes")
 - 워터마크 = **이벤트 시간 + 허용 지연**. 임계값 이내만 **보장**, 이후는 **보장 없음**. 상태 정리와 outer join의 NULL 확정에 쓰인다.
 
 # 관련 용어
-스트림-스트림 조인, 스트림-정적 조인, 멱등성
+[스트림-스트림 조인](/dataengineering/term-stream-stream-join/), [스트림-정적 조인](/dataengineering/term-stream-static-join/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [Spark Structured Streaming Guide](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html)

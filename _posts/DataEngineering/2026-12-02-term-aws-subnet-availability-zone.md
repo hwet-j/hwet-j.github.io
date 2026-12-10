@@ -49,7 +49,7 @@ Region ─ VPC ─ Subnet A (AZ-a) ─ EC2 ...
 - **VPC(네트워크) ⊃ 서브넷(IP 범위, 한 AZ에 속함)**. Databricks 클래식은 **다른 AZ의 private 서브넷 2개 이상**이 필요하다.
 
 # 관련 용어
-고객 관리형 VPC, AWS 라우팅과 게이트웨이
+[고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [AWS 라우팅과 게이트웨이](/dataengineering/term-aws-routing-gateways/)
 
 ## 🔗 참고
 - [AWS: What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)

@@ -207,7 +207,7 @@ INSERT INTO TABLE main.l0.orders
 - `mode("overwrite")`에 `replaceWhere`를 **빼먹으면 전체 덮어쓰기**다.
 
 # 관련 용어
-Delta 트랜잭션(ACID), 멱등성, 청크(Chunk), Row-level concurrency, 테이블 파티셔닝
+[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [멱등성](/dataengineering/term-idempotency/), [청크(Chunk)](/dataengineering/term-chunk/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/)
 
 ## 🔗 참고
 - [Selectively overwrite data with Delta Lake](https://docs.databricks.com/aws/en/delta/selective-overwrite)

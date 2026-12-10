@@ -48,7 +48,7 @@ last_modified_at: 2026-12-02
 - **PrivateLink는 인터넷을 거치지 않는 사설 연결**이다. S3는 gateway endpoint, STS·Kinesis·Databricks 연결은 interface endpoint로 만든다.
 
 # 관련 용어
-AWS 라우팅과 게이트웨이, 고객 관리형 VPC, NCC, STS와 Cross-account 역할
+[AWS 라우팅과 게이트웨이](/dataengineering/term-aws-routing-gateways/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [NCC](/dataengineering/term-ncc/), [STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/)
 
 ## 🔗 참고
 - [AWS: What is AWS PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)

@@ -92,7 +92,7 @@ last_modified_at: 2026-11-19
 - **사설망 전용 연결**이 필요하면 IP 허용이 아니라 **Private Link**를 쓴다.
 
 # 관련 용어
-컴퓨트 플레인(Classic vs Serverless), NCC, SSH reverse tunnel
+[컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [NCC](/dataengineering/term-ncc/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/)
 
 ## 🔗 참고
 - [Serverless compute firewall configuration](https://docs.databricks.com/aws/en/security/network/serverless-network-security/serverless-firewall)

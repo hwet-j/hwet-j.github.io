@@ -133,7 +133,7 @@ df.awaitTermination()
 - 인바운드가 막힌 서버라면 **사설 경로 구성**(Classic + 사설 라우팅, NCC Private Link, SSH reverse tunnel 등)이 필요하다.
 
 # 관련 용어
-컴퓨트 플레인(Classic vs Serverless), 서버리스 아웃바운드 IP, NCC, SSH reverse tunnel
+[컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [NCC](/dataengineering/term-ncc/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/)
 
 ## 🔗 참고
 - [Ingest files from SFTP servers](https://docs.databricks.com/aws/en/ingestion/sftp)

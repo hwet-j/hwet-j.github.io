@@ -155,7 +155,7 @@ deltaTable.alias("t").merge(source.alias("s"),
 - 파티션 테이블에서는 **조건 컬럼으로 파티셔닝 + 조건에 파티션 필터 명시**로 충돌을 줄인다.
 
 # 관련 용어
-Deletion vectors, 격리 수준, 테이블 파티셔닝, Liquid Clustering, replaceWhere
+[Deletion vectors](/dataengineering/term-deletion-vectors/), [격리 수준](/dataengineering/term-isolation-levels/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Liquid Clustering](/dataengineering/term-liquid-clustering/), [replaceWhere](/dataengineering/term-replacewhere/)
 
 ## 🔗 참고
 - [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency)

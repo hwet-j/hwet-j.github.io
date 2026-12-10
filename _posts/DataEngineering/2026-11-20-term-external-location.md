@@ -88,7 +88,7 @@ SHOW GRANTS ON EXTERNAL LOCATION `sales_landing`;
 - **WRITE FILES에는 READ FILES가 필요**하다.
 
 # 관련 용어
-Storage Credential, DBFS 마운트, Unity Catalog 테이블 권한
+[Storage Credential](/dataengineering/term-storage-credential/), [DBFS 마운트](/dataengineering/term-dbfs-mount/), [Unity Catalog 테이블 권한](/dataengineering/term-uc-table-privileges/)
 
 ## 🔗 참고
 - [Connect to cloud object storage using Unity Catalog](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations)

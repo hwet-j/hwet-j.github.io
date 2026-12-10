@@ -38,7 +38,7 @@ last_modified_at: 2026-12-02
 - **SSO = 로그인을 IdP에 맡기는 것**. 사용자·그룹 목록 동기화는 SCIM 또는 automatic identity management가 맡는다.
 
 # 관련 용어
-SCIM, Account console
+[SCIM](/dataengineering/term-scim-provisioning/), [Account console](/dataengineering/term-databricks-account-console/)
 
 ## 🔗 참고
 - [Databricks: Configure SSO](https://docs.databricks.com/aws/en/security/auth/single-sign-on/)

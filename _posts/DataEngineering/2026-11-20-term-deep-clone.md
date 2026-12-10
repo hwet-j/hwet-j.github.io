@@ -118,7 +118,7 @@ TBLPROPERTIES (
 - **이력·태그·설명은 복제되지 않고**, 스트리밍 테이블·MV는 대상이 아니다.
 
 # 관련 용어
-Shallow clone, Delta 트랜잭션(ACID)
+[Shallow clone](/dataengineering/term-shallow-clone/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)
 
 ## 🔗 참고
 - [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone)

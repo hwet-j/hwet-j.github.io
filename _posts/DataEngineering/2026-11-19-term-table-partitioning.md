@@ -181,7 +181,7 @@ DESCRIBE DETAIL main.l0.orders;
 - 파티션 테이블은 row-level concurrency를 못 쓰고, 파티션 변경은 전체 재작성이 필요할 수 있다.
 
 # 관련 용어
-Liquid Clustering, Row-level concurrency, JDBC 읽기 파티션, replaceWhere
+[Liquid Clustering](/dataengineering/term-liquid-clustering/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/)
 
 ## 🔗 참고
 - [When to partition tables on Databricks](https://docs.databricks.com/aws/en/tables/partitions)

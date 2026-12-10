@@ -148,7 +148,7 @@ WHERE NOT EXISTS (SELECT 1 FROM main.l0.orders t WHERE t.order_id = s.order_id);
 - 읽지 않는 순수 append는 WriteSerializable에서 **충돌하지 않는다**.
 
 # 관련 용어
-Delta 트랜잭션(ACID), Row-level concurrency, Deletion vectors
+[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/)
 
 ## 🔗 참고
 - [Isolation levels (WriteSerializable and Serializable)](https://docs.databricks.com/aws/en/optimizations/isolation/isolation-levels)

@@ -123,7 +123,7 @@ WHERE ingestion_state IN ('SKIPPED_CORRUPTED', 'SKIPPED_MISSING');
 - 누락 의심 파일은 **`commit_time IS NULL`** 과 **`SKIPPED_*`** 로 찾는다.
 
 # 관련 용어
-Auto Loader, Auto Loader 파일 추적과 체크포인트, cloudFiles.cleanSource
+[Auto Loader](/dataengineering/term-auto-loader/), [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/)
 
 ## 🔗 참고
 - [cloud_files_state table-valued function](https://docs.databricks.com/aws/en/sql/language-manual/functions/cloud_files_state)

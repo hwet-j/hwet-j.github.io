@@ -103,7 +103,7 @@ df = (spark.readStream.format("cloudFiles")
 - 상태 증가는 **DBR 15.4+**, **파일 이벤트 모드**, **`cleanSource`** 를 먼저 검토한다.
 
 # 관련 용어
-Auto Loader 파일 추적과 체크포인트, cloudFiles.cleanSource, cloud_files_state
+[Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [cloud_files_state](/dataengineering/term-cloud-files-state/)
 
 ## 🔗 참고
 - [Auto Loader options](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options)

@@ -40,7 +40,7 @@ last_modified_at: 2026-12-02
 - **STS = 임시 자격 증명 발급**. Databricks는 **cross-account 역할 + External ID**로 내 계정에 접근하고, VPC는 **STS endpoint**로 닿을 수 있어야 한다.
 
 # 관련 용어
-Storage Credential, External Location, VPC 엔드포인트와 PrivateLink
+[Storage Credential](/dataengineering/term-storage-credential/), [External Location](/dataengineering/term-external-location/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/)
 
 ## 🔗 참고
 - [AWS: Temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)

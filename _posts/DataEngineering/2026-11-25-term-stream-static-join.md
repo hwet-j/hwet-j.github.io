@@ -59,7 +59,7 @@ stream_df.join(static_df, "customer_id", "left")
 - 상태 없는 저지연 조인. **처리한 행은 정적 쪽이 바뀌어도 다시 계산되지 않으므로**, 정적 데이터가 늦게 오는 경우는 순서 보장·보정 배치·full refresh로 대응한다.
 
 # 관련 용어
-스트림-스트림 조인, 워터마크
+[스트림-스트림 조인](/dataengineering/term-stream-stream-join/), [워터마크](/dataengineering/term-watermark/)
 
 ## 🔗 참고
 - [Databricks: Work with joins](https://docs.databricks.com/aws/en/transform/join)

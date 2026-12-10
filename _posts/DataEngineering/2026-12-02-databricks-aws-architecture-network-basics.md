@@ -328,7 +328,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 - **SSO는 로그인, SCIM은 사용자·그룹 동기화, Account console은 계정 관리, Unity Catalog 메타스토어는 데이터 거버넌스**다.
 
 # 관련 용어
-컴퓨트 플레인(Classic vs Serverless), NCC, 서버리스 아웃바운드 IP, External Location, Storage Credential, 고객 관리형 VPC, AWS 서브넷·가용 영역, AWS 라우팅과 게이트웨이, 보안 그룹, VPC 엔드포인트와 PrivateLink, STS와 Cross-account 역할, AWS Kinesis, SCIM, SSO, Account console, Unity Catalog 메타스토어
+[컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [NCC](/dataengineering/term-ncc/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [External Location](/dataengineering/term-external-location/), [Storage Credential](/dataengineering/term-storage-credential/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [AWS 서브넷·가용 영역](/dataengineering/term-aws-subnet-availability-zone/), [AWS 라우팅과 게이트웨이](/dataengineering/term-aws-routing-gateways/), [보안 그룹](/dataengineering/term-aws-security-group/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/), [AWS Kinesis](/dataengineering/term-aws-kinesis-databricks/), [SCIM](/dataengineering/term-scim-provisioning/), [SSO](/dataengineering/term-sso-single-sign-on/), [Account console](/dataengineering/term-databricks-account-console/), [Unity Catalog 메타스토어](/dataengineering/term-unity-catalog-metastore/)
 
 ## 🔗 참고
 - [Databricks: High-level architecture](https://docs.databricks.com/aws/en/getting-started/high-level-architecture)

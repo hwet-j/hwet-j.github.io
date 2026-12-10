@@ -85,7 +85,7 @@ Databricks에서 클러스터(컴퓨트)를 만들 때 **Access mode**(접근 �
 - 같은 권한이어도 **모드에 따라 결과가 달라질 수 있다.** (예: Shallow clone의 소스 `MODIFY`)
 
 # 관련 용어
-Unity Catalog 테이블 권한, Shallow clone
+[Unity Catalog 테이블 권한](/dataengineering/term-uc-table-privileges/), [Shallow clone](/dataengineering/term-shallow-clone/)
 
 ## 🔗 참고
 - [Compute configuration (Access modes)](https://docs.databricks.com/aws/en/compute/configure)

@@ -112,7 +112,7 @@ parsed = F.from_json("_rescued_data", "new_field STRING, amount STRING")   # 스
 - **깨진 레코드는 대상이 아니다.** 건수를 모니터링하고 후속 처리 방안을 정해 둔다.
 
 # 관련 용어
-Auto Loader 스키마 진화 모드, 메달리온 아키텍처, Auto Loader
+[Auto Loader 스키마 진화 모드](/dataengineering/term-auto-loader-schema-evolution-mode/), [메달리온 아키텍처](/dataengineering/term-medallion-architecture/), [Auto Loader](/dataengineering/term-auto-loader/)
 
 ## 🔗 참고
 - [Schema inference and evolution](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema)

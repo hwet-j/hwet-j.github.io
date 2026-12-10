@@ -118,7 +118,7 @@ Auto Loader에는 새 파일을 알아내는 방법이 두 가지 있습니다.
 - 배치처럼 쓰려면 **`availableNow`** 트리거, 상태 관리는 **체크포인트/`maxFileAge`/`cleanSource`**.
 
 # 관련 용어
-Auto Loader 파일 추적과 체크포인트, cloud_files_state, cloudFiles.maxFileAge, cloudFiles.cleanSource, 멱등성
+[Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [멱등성](/dataengineering/term-idempotency/)
 
 ## 🔗 참고
 - [What is Auto Loader?](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/)

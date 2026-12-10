@@ -59,7 +59,7 @@ SHOW GLOBAL VARIABLES WHERE Variable_name IN ('log_bin','binlog_format','binlog_
 - binlog는 **변경 이력 로그**이며, Databricks 커넥터는 **ROW/FULL, 7일 보존, writer 접속**을 요구한다.
 
 # 관련 용어
-CDC(Change Data Capture), MERGE의 NOT MATCHED BY SOURCE
+[CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/)
 
 ## 🔗 참고
 - [Databricks: Configure RDS and Aurora MySQL](https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/mysql-aws-rds-config)

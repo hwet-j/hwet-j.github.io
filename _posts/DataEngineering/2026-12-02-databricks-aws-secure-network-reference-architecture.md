@@ -261,7 +261,7 @@ last_modified_at: 2026-12-02
 - **PrivateLink를 쓰면 DNS가 사설 IP로 해석되는지**, **IP access list는 사설 트래픽에 안 먹는다는 점**, **버킷 정책에 UC도 허용**해야 한다는 점을 꼭 확인한다.
 
 # 관련 용어
-Databricks 네트워크 세 연결 지점, 컴퓨트 플레인, 고객 관리형 VPC, VPC 엔드포인트와 PrivateLink, NCC, 서버리스 아웃바운드 IP, 보안 그룹, STS와 Cross-account 역할
+[Databricks 네트워크 세 연결 지점](/dataengineering/term-network-inbound-outbound/), [컴퓨트 플레인](/dataengineering/term-compute-plane/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [NCC](/dataengineering/term-ncc/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [보안 그룹](/dataengineering/term-aws-security-group/), [STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/)
 
 ## 🔗 참고
 - [Databricks: Network reference architecture overview](https://docs.databricks.com/aws/en/security/network/deployment-architecture/)
