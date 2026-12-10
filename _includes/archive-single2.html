@@ -16,7 +16,7 @@
   <div class="post-card__title">{{ post.title }}</div>
   {% if is_de and post.excerpt %}<div class="post-card__excerpt">{{ post.excerpt | strip_html | strip }}</div>{% endif %}
   <div class="post-card__meta">
-    {% if post.tech_status %}확인일 {{ checked | date: "%Y.%m.%d" }}
+    {% if post.tech_status %}작성 {{ post.date | date: "%Y.%m.%d" }} · 확인일 {{ checked | date: "%Y.%m.%d" }}
       {% assign now_s = 'now' | date: '%s' | plus: 0 %}{% assign chk_s = checked | date: '%s' | plus: 0 %}
       {% assign age_days = now_s | minus: chk_s | divided_by: 86400 %}
       {% if age_days > 180 %} · <span class="post-card__stale">6개월 이상 지남, 최신 상태 재확인 필요</span>{% endif %}
