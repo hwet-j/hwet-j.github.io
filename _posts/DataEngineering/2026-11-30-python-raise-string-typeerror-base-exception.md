@@ -169,7 +169,7 @@ else:
 | 문자열 예외: 2.5 DeprecationWarning, 2.6 제거(TypeError) | **공식 문서** | Python 2.5 exceptions 문서, What's New in Python 2.6 |
 | f-string `!r`, `str.strip`, `lower`, `casefold` | **공식 문서** | Python reference/library |
 | `raise_error` SQL/PySpark 시그니처, `USER_RAISED_EXCEPTION`/`P0001`, 예시 | **공식 문서** | Databricks 문서 (2026-09 갱신본) |
-| 에러 메시지 문구 `exceptions must derive from BaseException` | **메모** | 공식 문서에서 문구 자체는 찾지 못함 |
+| 에러 메시지 문구 `exceptions must derive from BaseException` | **실제 겪은 에러 문구** | 직접 겪으며 확인한 문구이고, 공식 문서에서는 이 문구 자체를 찾지 못함 |
 | `else` 도달 전까지 문제가 드러나지 않는다, `raise_error`의 지연 실행, 쉼표 튜플 경우, 원인 후보 표 | **추정/해석** | 문서 규칙에서 도출한 해석. 실행으로 검증하지 않음 |
 
 - 이 글은 **직접 재현 테스트가 없는 문법 정리**여서 포트폴리오 자료는 만들지 않았습니다.
