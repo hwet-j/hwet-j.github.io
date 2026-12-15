@@ -160,7 +160,7 @@ else:
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **직접 확인(실제 발생)** | 정리해 둔 노트. 이 글이 재현하지 않음. 런타임·Python 버전: **기록 없음, 기록 권장** |
+| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **직접 확인(실제 발생)** | 실제 발생한 사례. 이 글이 재현하지 않음. 런타임·Python 버전: **기록 없음, 기록 권장** |
 | `raise`는 `BaseException`의 하위 클래스/인스턴스만, 클래스는 인수 없이 인스턴스화 | **공식 문서** | Python reference: raise statement |
 | 괄호 그룹은 같은 값으로 평가 | **공식 문서** | Python reference: Parenthesized groups |
 | `BaseException`은 직접 상속하지 말고 `Exception`을 상속 | **공식 문서** | Python library: Built-in Exceptions |

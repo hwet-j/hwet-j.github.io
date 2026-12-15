@@ -69,13 +69,13 @@ last_modified_at: 2026-11-30
 - 외부 테이블/볼륨을 만들 때는 **권한이 있는 External Location에 포함된 경로**를 참조해야 합니다.
 - UC는 경로 기반(URI) 접근도 지원하지만, Databricks는 **테이블은 이름으로, 볼륨은 `/Volumes` 경로로** 접근하라고 권장합니다.
 
-## 3-3. 정리한 장점과 문서 대조
+## 3-3. External Location의 장점과 공식 문서 설명
 
-| 정리한 내용 | 공식 문서 |
+| 장점 | 공식 문서 기준 내용 |
 |---|---|
-| 스토리지 전체가 아니라 **특정 컨테이너·디렉터리 단위**로 External Location을 만들어 권한 분리 | ✅ External Location은 **경로 단위**이고, 같은 credential을 여러 External Location이 공유 가능 |
-| 사용자가 **AWS Access Key나 Azure Service Principal Key를 몰라도** 됨 | ✅ 개념상 맞음. 접근은 **IAM 역할/Managed Identity** 기반 credential로 이뤄지고 사용자 권한은 UC가 통제 (직접 키를 쓰는 방식이 아님) |
-| **마운트(`dbfs:/mnt`)는 보안이 취약** | ⚠️ 문서는 "취약"이 아니라 **"deprecated 패턴이며 Unity Catalog와 호환되지 않고 serverless와도 호환되지 않음"** 이라고 표현. 마운트는 **UC 거버넌스(권한·감사·계보)의 바깥**이라는 점이 핵심 (3-4) |
+| 경로 단위 권한 분리 | 스토리지 전체가 아니라 **특정 컨테이너·디렉터리 단위**로 만들 수 있습니다. External Location은 **경로 단위**이고, 같은 credential을 여러 External Location이 공유 가능 |
+| 사용자가 키를 몰라도 됨 | 사용자가 **AWS Access Key나 Azure Service Principal Key를 몰라도** 됩니다. 접근은 **IAM 역할/Managed Identity** 기반 credential로 이뤄지고 사용자 권한은 UC가 통제 (직접 키를 쓰는 방식이 아님) |
+| 마운트(`dbfs:/mnt`)와의 차이 | 문서는 **"deprecated 패턴이며 Unity Catalog와 호환되지 않고 serverless와도 호환되지 않음"** 이라고 표현. 마운트는 **UC 거버넌스(권한·감사·계보)의 바깥**이라는 점이 핵심 (3-4) |
 
 ## 3-4. 마운트와 비교
 
@@ -139,7 +139,7 @@ Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤�
 - 위 권한을 부여하려면 **Owner 또는 User Access Administrator** 역할이 필요합니다. (Account Contributor와 EventGrid 역할 부여에는 **관리 ID와 리소스 그룹**에 대한 해당 권한이 필요하다고 원문에 있음)
 - 파일 이벤트 유형을 **Provided**(조직이 큐를 직접 만들어 제공)로 하면 **Storage Queue Data Contributor를 스토리지 계정에서** 확인합니다. 이때 **큐는 외부 위치에 해당하는 컨테이너의 Event Grid 알림을 구독**해야 하며(이벤트 유형 `Microsoft.Storage.BlobCreated` 등) **Databricks는 이 구성을 지원하지 않습니다.**
 
-> 정리해 둔 절차의 "설정 입력(Credential name, Authentication type, Access Connector ID)"은 **IAM 역할 부여 단계가 아니라 Databricks에서 credential을 만드는 단계(4-4)** 에 해당합니다. IAM에서는 **멤버로 Access Connector의 Managed Identity를 선택**합니다.
+> "설정 입력(Credential name, Authentication type, Access Connector ID)"은 **IAM 역할 부여 단계가 아니라 Databricks에서 credential을 만드는 단계(4-4)** 에 해당합니다. IAM에서는 **멤버로 Access Connector의 Managed Identity를 선택**합니다.
 {: .notice--info}
 
 ## 4-4. Databricks에서 Credential 만들기

@@ -26,13 +26,13 @@ last_modified_at: 2026-11-30
 [MERGE INTO](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into)
 {: .notice--warning}
 
-> 출발점은 **정리해 둔 질의응답 노트(2026-11-30)** 입니다. 이 글은 그 노트를 **공식 문서와 대조해 틀리거나 부족한 부분을 보완**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** 현재 적재 방식에 대한 서술은 **경험 설명**이며 이 글이 확인한 것이 아닙니다. (11장 근거 표)    
-> 노트와 달라진 점은 **9장**에 모았습니다.
+> 이 글은 AWS DMS, Aurora/RDS, Databricks(Lakeflow Connect, AUTO CDC) 공식 문서를 대조해 정리했습니다. **직접 실행·측정한 테스트 결과는 없고**, 현재 적재 방식은 경험을 바탕으로 한 서술입니다. (11장 근거 표)    
+> 도입 전에 더 확인할 사항은 **9장**에 모았습니다.
 
 # 1. 상황
 
 - 원천은 **MySQL 호환 DB(Aurora MySQL 가정)**, 타깃은 **Delta 테이블**입니다.
-- 현재 적재 방식 (경험 설명):
+- 현재 적재 방식:
   - 타깃 테이블이 **없으면 Full 적재**
   - **있으면 `created_at`·`updated_at` 시간 기준 1일 증분** 적재 (JDBC)
 - 원천에서 **행이 삭제**되면 Delta에도 지워져야 하는지, CDC가 가능한지 확인하려 합니다.
@@ -148,7 +148,7 @@ WHEN NOT MATCHED AND s.is_deleted <> 'Y' THEN INSERT *
 ```
 - **원천 시스템 변경**(플래그 도입, `updated_at` 갱신 보장)이 필요하고, 이미 물리 삭제된 과거 행에는 효과가 없습니다.
 
-## 5-3. 스냅샷 비교로 삭제 감지 (AUTO CDC FROM SNAPSHOT) — 노트에 없던 선택지
+## 5-3. 스냅샷 비교로 삭제 감지 (AUTO CDC FROM SNAPSHOT)
 
 JDBC로 **전체 스냅샷**을 읽는 구조라면, Databricks의 **AUTO CDC FROM SNAPSHOT**이 **연속된 스냅샷을 비교해 삽입·수정·삭제를 도출**합니다. (Python: `create_auto_cdc_from_snapshot_flow`)
 
@@ -176,7 +176,7 @@ JDBC/Lakehouse Federation 기반의 **커서(시간 컬럼) 증분** 커넥터�
 | **물리 삭제** | `hard_deletion_sync_min_interval_in_seconds`. **Beta, API로만 설정.** PK를 스냅샷해 **소스에 없는 행을 삭제로 처리**. **`SCD_TYPE_2`에서는 미지원**, `primary_keys` 필요 |
 | 소스 | MySQL 및 MariaDB를 포함 (외부 연결 방식) |
 
-- **"SCD Type 2 불가"가 아니라 "물리 삭제 동기화와 SCD_TYPE_2 조합이 불가"** 입니다. (노트 표현 정정)
+- **"SCD Type 2 불가"가 아니라 "물리 삭제 동기화와 SCD_TYPE_2 조합이 불가"** 입니다.
 
 ## 5-5. 로그 기반 CDC (binlog)
 
@@ -276,23 +276,23 @@ WHERE command LIKE 'Binlog Dump%';
 - [ ] **원천 테이블 삭제 시** 타깃 테이블은 **자동 삭제되지 않음**(수동 삭제), 삭제된 컬럼은 **inactive 처리**
 - [ ] (gateway 방식 한정) gateway는 **binlog가 정리되기 전에 변경을 가져오도록 계속 실행**됨
 
-# 9. 노트에서 보완·정정한 부분
+# 9. 도입 전 확인할 사항 (문서 기준)
 
-| 노트의 내용 | 확인 결과 |
+| 항목 | 확인된 내용 |
 |---|---|
-| Lakeflow Connect가 **SCD Type 1 또는 2**로 반영 | MySQL 페이지 기능 표에서 확인된 것은 **SCD type 2 지원**. **Type 1은 열람한 페이지에서 확인 못 함** |
-| Lakeflow Connect가 삭제를 반영 | **행 단위 DELETE 처리 방식이 열람한 페이지에 서술 없음** → 도입 전 확인 필요 |
-| query-based: "**SCD Type 2 불가**" | SCD2 자체는 **지원**. **물리 삭제 동기화(Beta)와 SCD2 조합이 불가** |
-| query-based: "primary_keys, API 설정" | 맞음. 추가로 **논리 삭제는 `deletion_condition`(API)** 으로 가능하다는 점이 누락됨 |
-| 복제 권한: `REPLICATION SLAVE/CLIENT` | 부족. **대상 테이블 `SELECT`, `mysql.user`의 `SELECT(plugin,user)`** 필요, **`mysql_native_password` 미지원** |
-| Aurora는 reader 불가, writer + binlog | 맞음. 추가: **RDS Proxy 미지원, MariaDB 미지원, 최소 버전**, RDS는 read replica 가능 |
-| binlog 보존 7일 권장 | 맞음. 최소 24시간, **설정 명령**(`rds_set_configuration`) 보완 |
-| 파라미터 변경 후 재부팅 | Aurora는 **binlog `OFF`→다른 값에서 재부팅 필요**(AWS 문서, 검색 확인). 파라미터별 재부팅 필요 여부는 **개별 확인** |
-| 삭제 반영 방안 4개 | **AUTO CDC FROM SNAPSHOT**(스냅샷 비교) 누락 → 5-3에 추가 |
-| "1일 고정 증분은 job 실패 시 누락" | 맞음. 개선 코드와 **트랜잭션 지연 위험**을 보완 |
-| DMS → `Op` 컬럼(I/U/D) | 맞음. 추가: **`CdcInsertsOnly`/`CdcInsertsAndUpdates`는 삭제 누락**, **`TimestampColumnName`을 순서(sequence) 후보로** |
-| PK 비교 `MERGE` | 맞음(문법·버전 확인). 추가: **삭제 범위 조건**, **빈 키/임계치 안전장치**, **reader 복제 지연** |
-| Q4의 프로세스리스트 확인 | 가능하나 **Binlog Dump 접속이 없다고 CDC 미사용이 아님**. DMS/Debezium/Databricks 파이프라인 직접 확인이 필요 |
+| Lakeflow Connect의 MySQL 반영 방식 | MySQL 페이지 기능 표에서 확인된 것은 **SCD type 2 지원**. Type 1은 열람한 페이지에서 확인하지 못함 (확인 필요) |
+| Lakeflow Connect의 삭제 처리 | 행 단위 DELETE 처리 방식이 열람한 페이지에 서술 없음. 도입 전 확인 필요 |
+| query-based와 SCD Type 2 | SCD2 자체는 **지원**. **물리 삭제 동기화(Beta)와 SCD2 조합**이 불가 |
+| query-based 설정 | `primary_keys`, API 설정이 필요. **논리 삭제는 `deletion_condition`(API)** 으로 가능 |
+| 복제 권한 | `REPLICATION SLAVE/CLIENT` 외에 **대상 테이블 `SELECT`, `mysql.user`의 `SELECT(plugin,user)`** 필요, **`mysql_native_password` 미지원** |
+| Aurora 요건 | reader 불가, writer + binlog. **RDS Proxy 미지원, MariaDB 미지원, 최소 버전 있음**. RDS는 read replica 가능 |
+| binlog 보존 | 7일 권장, 최소 24시간, 설정 명령은 `rds_set_configuration` |
+| 파라미터 변경 후 재부팅 | Aurora는 binlog `OFF`에서 다른 값으로 바꿀 때 재부팅 필요(AWS 문서, 검색 확인). 파라미터별 필요 여부는 개별 확인 |
+| 삭제 반영 방안 | 스냅샷 비교(**AUTO CDC FROM SNAPSHOT**)도 선택지 (5-3) |
+| 1일 고정 증분 | job 실패 시 누락 가능. 개선 코드와 **트랜잭션 지연 위험** 참고 |
+| DMS `Op` 컬럼(I/U/D) | **`CdcInsertsOnly`/`CdcInsertsAndUpdates`는 삭제가 누락**되고, **`TimestampColumnName`을 순서(sequence) 후보로** 쓸 수 있음 |
+| PK 비교 `MERGE` | 문법·버전 확인. **삭제 범위 조건**, **빈 키/임계치 안전장치**, **reader 복제 지연**을 함께 고려 |
+| binlog 사용 여부 점검 | 프로세스리스트에 Binlog Dump 접속이 없다고 CDC 미사용이 아님. DMS/Debezium/Databricks 파이프라인을 직접 확인 |
 
 # 10. 상황별 선택
 
@@ -308,7 +308,7 @@ WHERE command LIKE 'Binlog Dump%';
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **경험 설명** | 메모 기준. 이 글이 직접 확인한 것이 아님 |
+| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **경험(현재 상황)** | 이 글이 직접 확인한 것이 아님 |
 | MySQL Integrated CDC 파이프라인, gateway 신규 고객 미제공, binlog 요건·보존 권장, 지원 버전, Aurora reader 미지원, RDS Proxy 미지원, 권한 요건, 제한사항(250개, 10 MiB, spatial) | **공식 문서** | Databricks Lakeflow Connect MySQL 페이지들 |
 | query-based connector의 커서·`primary_keys`·`deletion_condition`·물리 삭제 Beta·SCD2 조합 불가 | **공식 문서** | Databricks Query-based connector reference |
 | `MERGE ... WHEN NOT MATCHED BY SOURCE` 문법과 조건 | **공식 문서(원문 확인)** | Databricks MERGE INTO 페이지: 조건은 **타깃 컬럼만** 참조, 동작은 `DELETE`/`UPDATE`, 여러 절은 순서대로 평가되며 **마지막 절을 제외하고 조건 필요**. 버전은 페이지의 "Databricks Runtime 12.2 LTS or above" 표기(이미지 대체 텍스트) |
