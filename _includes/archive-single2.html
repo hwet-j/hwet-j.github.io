@@ -1,4 +1,6 @@
-<div class="post-card-wrap" markdown="0">
+{% assign kind = 'general' %}
+{% if post.tags contains 'Glossary' %}{% assign kind = 'glossary' %}{% elsif post.tags contains 'Reference' %}{% assign kind = 'reference' %}{% endif %}
+<div class="post-card-wrap" markdown="0" data-kind="{{ kind }}">
 {% assign checked = post.last_modified_at | default: post.date %}
 {% assign is_de = false %}
 {% if post.url contains '/dataengineering/' or post.url contains '/newtech/' %}{% assign is_de = true %}{% endif %}

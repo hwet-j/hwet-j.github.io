@@ -8,5 +8,7 @@ sidebar_main: true
 
 ***
 
+{% include post-kind-filter.html %}
+
 {% assign posts = site.categories.Infra %}
 {% for post in posts %} {% include archive-single2.html type=page.entries_layout %} {% endfor %}
