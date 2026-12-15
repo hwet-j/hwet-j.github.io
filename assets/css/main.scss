@@ -42,3 +42,11 @@
 .post-card__excerpt { font-size: .88em; opacity: .75; line-height: 1.55; }
 .post-card__meta { margin-top: 10px; font-size: .78em; opacity: .6; }
 .post-card__stale { color: #b45309; }
+
+/* 글 종류 필터 (일반 글 / 용어 / 레퍼런스) */
+.kind-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.kind-filter[hidden] { display: none; }
+.kind-filter__btn { padding: 5px 14px; border: 1px solid rgba(128,128,128,.4); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .85em; cursor: pointer; }
+.kind-filter__btn:hover { border-color: #9aa5b1; }
+.kind-filter__btn.is-active { background: #3b4a5a; border-color: #3b4a5a; color: #fff; }
+.kind-filter__count { opacity: .7; font-size: .9em; }

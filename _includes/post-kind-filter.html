@@ -1,0 +1,31 @@
+{% comment %}글 종류 필터(전체 / 일반 글 / 용어 / 레퍼런스). 분류는 태그 기준: Glossary=용어, Reference=레퍼런스, 그 외=일반 글. 카드(.post-card-wrap[data-kind])가 있는 페이지에 한 번만 넣는다.{% endcomment %}
+<div class="kind-filter" id="kind-filter" role="group" aria-label="글 종류 필터" hidden>
+  <button type="button" class="kind-filter__btn is-active" data-kind="all">전체 <span class="kind-filter__count"></span></button>
+  <button type="button" class="kind-filter__btn" data-kind="general">일반 글 <span class="kind-filter__count"></span></button>
+  <button type="button" class="kind-filter__btn" data-kind="glossary">용어 <span class="kind-filter__count"></span></button>
+  <button type="button" class="kind-filter__btn" data-kind="reference">레퍼런스 <span class="kind-filter__count"></span></button>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('kind-filter');
+  var cards = document.querySelectorAll('.post-card-wrap[data-kind]');
+  if (!bar || !cards.length) return;
+  var btns = bar.querySelectorAll('.kind-filter__btn');
+  var counts = { all: cards.length, general: 0, glossary: 0, reference: 0 };
+  cards.forEach(function (c) { counts[c.getAttribute('data-kind')]++; });
+  btns.forEach(function (b) {
+    var k = b.getAttribute('data-kind');
+    if (k !== 'all' && counts[k] === 0) { b.style.display = 'none'; return; }
+    b.querySelector('.kind-filter__count').textContent = counts[k];
+  });
+  function apply(kind) {
+    cards.forEach(function (c) { c.style.display = (kind === 'all' || c.getAttribute('data-kind') === kind) ? '' : 'none'; });
+    btns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-kind') === kind); });
+    try { history.replaceState(null, '', kind === 'all' ? location.pathname : '#' + kind); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-kind')); }); });
+  bar.hidden = false;
+  var h = (location.hash || '').replace('#', '');
+  if (counts[h] > 0) apply(h);
+})();
+</script>

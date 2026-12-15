@@ -10,5 +10,7 @@ sidebar_main: true
 
 ***
 
+{% include post-kind-filter.html %}
+
 {% assign posts = site.posts | where_exp: "p", "p.url contains '/dataengineering/'" %}
 {% for post in posts %} {% include archive-single2.html type=page.entries_layout %} {% endfor %}
