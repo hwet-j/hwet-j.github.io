@@ -65,7 +65,7 @@ Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10
 
 - 덱을 볼 수 있는 사람은 **스냅샷 데이터도 볼 수 있다**고 문서가 밝힌다. 공유 범위를 정할 때 데이터 노출 범위를 함께 본다.
 - Beta이며 Artifacts를 Previews에서 켜야 한다.
-- 파일(PPT 등)로 내려받는 기능은 이 문서에서 언급을 찾지 못했다. 사용자 메모는 "PPT 같은 파일로 다운받을 수 없고 Databricks 내 Share로만 공유"라고 했으며, 문서가 이를 직접 부정하지는 않는다. (확인 필요)
+- 파일(PPT 등)로 내려받는 기능은 이 문서에서 언급을 찾지 못했다. 메모에는 "PPT 같은 파일로 다운받을 수 없고 Databricks 내 Share로만 공유"라고 적혀 있으며, 문서가 이를 직접 부정하지는 않는다. (확인 필요)
 
 # 7. 도입 판단
 
@@ -88,7 +88,7 @@ that reviews sales by country and by product.
 # 9. 성숙도·로드맵 메모
 
 - 문서 상단에 Beta 표기와 활성화 안내가 있다. 로드맵 정보는 확인하지 못했다.
-- 사용자 메모(11월 25일 확인): Workspace Previews(Beta) Artifacts, 자연어 요청으로 생성, Genie One > Discover > Artifacts 또는 Slides 필터에서 확인. 문서와 일치한다.
+- 메모(11월 25일 확인): Workspace Previews(Beta) Artifacts, 자연어 요청으로 생성, Genie One > Discover > Artifacts 또는 Slides 필터에서 확인. 문서와 일치한다.
 
 # 10. 이 글의 근거
 
@@ -97,7 +97,7 @@ that reviews sales by country and by product.
 | 1 | Beta, Previews에서 Artifacts 활성화 필요 | 공식 문서 | Slides in Genie One, 직접 테스트 아님 |
 | 2 | 생성·편집·발표·Ask Genie·공유 방식 | 공식 문서 | 같은 페이지 |
 | 3 | 덱 조회자는 스냅샷 데이터를 볼 수 있음 | 공식 문서 | Share a deck 절 |
-| 4 | PPT 파일로 다운받을 수 없음 | 사용자 확인(메모) | 문서에서 확인 못함 (확인 필요) |
+| 4 | PPT 파일로 다운받을 수 없음 | 메모 | 문서에서 확인 못함 (확인 필요) |
 
 # 11. 한 줄 정리
 
