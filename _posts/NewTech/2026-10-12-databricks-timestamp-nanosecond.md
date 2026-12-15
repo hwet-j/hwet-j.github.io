@@ -96,8 +96,8 @@ SELECT CAST('2026-08-18 14:30:45.123456789' AS TIMESTAMP(9));
 
 # 9. 성숙도·로드맵 메모
 
-- 사용자 메모(10월 12일 확인)는 "Workspace Previews에서 활성화해야 하고 Beta라 운영 사용은 권장하지 않는다"고 했다. 현재 TIMESTAMP 문서 페이지는 Beta와 DBR 19+, 테이블 feature는 명시하지만 **Workspace Previews 활성화 요건은 이 페이지에서 확인하지 못했다.** (확인 필요)
-- 사용자 메모의 미지원 조합(Iceberg, generated column, Liquid Clustering 컬럼)은 공식 문서와 일치한다.
+- 메모(10월 12일 확인)는 "Workspace Previews에서 활성화해야 하고 Beta라 운영 사용은 권장하지 않는다"고 했다. 현재 TIMESTAMP 문서 페이지는 Beta와 DBR 19+, 테이블 feature는 명시하지만 **Workspace Previews 활성화 요건은 이 페이지에서 확인하지 못했다.** (확인 필요)
+- 메모의 미지원 조합(Iceberg, generated column, Liquid Clustering 컬럼)은 공식 문서와 일치한다.
 
 # 10. 이 글의 근거
 
@@ -106,7 +106,7 @@ SELECT CAST('2026-08-18 14:30:45.123456789' AS TIMESTAMP(9));
 | 1 | 정밀도 6~9, 기본 6, 7~9는 DBR 19+ Beta | 공식 문서 | TIMESTAMP type 페이지, 직접 테스트 아님 |
 | 2 | feature 설정과 프로토콜 업그레이드 | 공식 문서 | 같은 페이지의 Notes |
 | 3 | Iceberg·generated column·Liquid Clustering 미지원, 1677~2262년 제한 | 공식 문서 | 같은 페이지 |
-| 4 | Workspace Previews 활성화 필요 | 사용자 확인(메모) | 해당 문서 페이지에서는 확인 못함 (확인 필요) |
+| 4 | Workspace Previews 활성화 필요 | 메모 | 해당 문서 페이지에서는 확인 못함 (확인 필요) |
 
 # 11. 한 줄 정리
 

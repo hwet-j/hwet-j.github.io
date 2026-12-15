@@ -35,7 +35,7 @@ last_modified_at: 2026-12-04
 
 # 2. 상황: 실제로 겪은 경과
 
-일반화한 순서입니다. (사용자가 직접 겪은 내용)
+일반화한 순서입니다. (직접 겪은 내용)
 
 | 단계 | 상황 | 결과 |
 |---|---|---|
@@ -268,7 +268,7 @@ ALTER TABLE main.demo.target_tbl ALTER COLUMN row_cnt TYPE BIGINT;
 | 4 | 건수 컬럼을 대상 테이블 타입으로 cast하면 해결된다 | **직접 테스트** | cast 적용 후 같은 오류가 발생하지 않음 |
 | 5 | 건수 컬럼에 cast가 없었고 파이썬 int가 `IntegerType`이 되었다 | **직접 코드 확인** | 해당 컬럼만 `lit(값)`에 cast가 없었고 다른 컬럼에는 cast가 있었음 |
 | 6 | INT 테이블에 BIGINT가 들어올 때(①)와 BIGINT 테이블에 INT가 들어올 때(③) 오류 메시지가 같다 | **직접 확인** | `[DELTA_FAILED_TO_MERGE_FIELDS] Failed to merge fields 'A' and 'A' SQLSTATE: 22005`, DBR 16.4 LTS / Spark 3.5.2 / Scala 2.12 |
-| 7 | 그냥 `insert`로 쓰면 오류가 없다 | **직접 확인** | 사용자 확인. `INSERT` 구문의 정확한 형태(`INSERT ... VALUES/SELECT` 또는 `insertInto`)는 기록 없음 |
+| 7 | 그냥 `insert`로 쓰면 오류가 없다 | **직접 확인** | 직접 확인. `INSERT` 구문의 정확한 형태(`INSERT ... VALUES/SELECT` 또는 `insertInto`)는 기록 없음 |
 | 8 | SQL `INSERT`는 정수를 BIGINT 컬럼에 안전하게 cast한다 | **공식 문서** | Schema enforcement 문서의 `INSERT` 예시(`42` → `BIGINT`) |
 | 9 | BIGINT → INT로 좁히는 변경은 type widening으로 불가하고 INT → BIGINT는 가능하다 | **공식 문서** | Type widening 문서 "Supported type changes" 표 (확인일 2026-12-04). 직접 테스트 아님 |
 | 10 | type widening이 꺼져 있으면 스키마 진화는 대상 타입으로 downcast를 시도한다 | **공식 문서** | 같은 문서의 note. 직접 테스트 아님 |

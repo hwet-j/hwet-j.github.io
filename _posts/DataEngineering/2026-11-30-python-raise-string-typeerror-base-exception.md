@@ -160,7 +160,7 @@ else:
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **사용자 제공(실제 발생)** | 사용자가 정리한 노트. 이 글이 재현하지 않음. 런타임·Python 버전: **기록 없음, 기록 권장** |
+| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **직접 확인(실제 발생)** | 정리해 둔 노트. 이 글이 재현하지 않음. 런타임·Python 버전: **기록 없음, 기록 권장** |
 | `raise`는 `BaseException`의 하위 클래스/인스턴스만, 클래스는 인수 없이 인스턴스화 | **공식 문서** | Python reference: raise statement |
 | 괄호 그룹은 같은 값으로 평가 | **공식 문서** | Python reference: Parenthesized groups |
 | `BaseException`은 직접 상속하지 말고 `Exception`을 상속 | **공식 문서** | Python library: Built-in Exceptions |
@@ -169,7 +169,7 @@ else:
 | 문자열 예외: 2.5 DeprecationWarning, 2.6 제거(TypeError) | **공식 문서** | Python 2.5 exceptions 문서, What's New in Python 2.6 |
 | f-string `!r`, `str.strip`, `lower`, `casefold` | **공식 문서** | Python reference/library |
 | `raise_error` SQL/PySpark 시그니처, `USER_RAISED_EXCEPTION`/`P0001`, 예시 | **공식 문서** | Databricks 문서 (2026-09 갱신본) |
-| 에러 메시지 문구 `exceptions must derive from BaseException` | **사용자 제공** | 공식 문서에서 문구 자체는 찾지 못함 |
+| 에러 메시지 문구 `exceptions must derive from BaseException` | **메모** | 공식 문서에서 문구 자체는 찾지 못함 |
 | `else` 도달 전까지 문제가 드러나지 않는다, `raise_error`의 지연 실행, 쉼표 튜플 경우, 원인 후보 표 | **추정/해석** | 문서 규칙에서 도출한 해석. 실행으로 검증하지 않음 |
 
 - 이 글은 **직접 재현 테스트가 없는 문법 정리**여서 포트폴리오 자료는 만들지 않았습니다.

@@ -26,13 +26,13 @@ last_modified_at: 2026-11-30
 [MERGE INTO](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into)
 {: .notice--warning}
 
-> 출발점은 **사용자가 정리한 질의응답 노트(2026-11-30)** 입니다. 이 글은 그 노트를 **공식 문서와 대조해 틀리거나 부족한 부분을 보완**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** 현재 적재 방식에 대한 서술은 **사용자 설명**이며 이 글이 확인한 것이 아닙니다. (11장 근거 표)    
+> 출발점은 **정리해 둔 질의응답 노트(2026-11-30)** 입니다. 이 글은 그 노트를 **공식 문서와 대조해 틀리거나 부족한 부분을 보완**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** 현재 적재 방식에 대한 서술은 **경험 설명**이며 이 글이 확인한 것이 아닙니다. (11장 근거 표)    
 > 노트와 달라진 점은 **9장**에 모았습니다.
 
 # 1. 상황
 
 - 원천은 **MySQL 호환 DB(Aurora MySQL 가정)**, 타깃은 **Delta 테이블**입니다.
-- 현재 적재 방식 (사용자 설명):
+- 현재 적재 방식 (경험 설명):
   - 타깃 테이블이 **없으면 Full 적재**
   - **있으면 `created_at`·`updated_at` 시간 기준 1일 증분** 적재 (JDBC)
 - 원천에서 **행이 삭제**되면 Delta에도 지워져야 하는지, CDC가 가능한지 확인하려 합니다.
@@ -308,7 +308,7 @@ WHERE command LIKE 'Binlog Dump%';
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **사용자 설명** | 사용자 노트 기준. 이 글이 직접 확인한 것이 아님 |
+| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **경험 설명** | 메모 기준. 이 글이 직접 확인한 것이 아님 |
 | MySQL Integrated CDC 파이프라인, gateway 신규 고객 미제공, binlog 요건·보존 권장, 지원 버전, Aurora reader 미지원, RDS Proxy 미지원, 권한 요건, 제한사항(250개, 10 MiB, spatial) | **공식 문서** | Databricks Lakeflow Connect MySQL 페이지들 |
 | query-based connector의 커서·`primary_keys`·`deletion_condition`·물리 삭제 Beta·SCD2 조합 불가 | **공식 문서** | Databricks Query-based connector reference |
 | `MERGE ... WHEN NOT MATCHED BY SOURCE` 문법과 조건 | **공식 문서(원문 확인)** | Databricks MERGE INTO 페이지: 조건은 **타깃 컬럼만** 참조, 동작은 `DELETE`/`UPDATE`, 여러 절은 순서대로 평가되며 **마지막 절을 제외하고 조건 필요**. 버전은 페이지의 "Databricks Runtime 12.2 LTS or above" 표기(이미지 대체 텍스트) |
