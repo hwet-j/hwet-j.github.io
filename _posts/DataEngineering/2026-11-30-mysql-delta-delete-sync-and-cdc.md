@@ -308,7 +308,7 @@ WHERE command LIKE 'Binlog Dump%';
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **경험(현재 상황)** | 이 글이 직접 확인한 것이 아님 |
+| 현재 적재 방식(Full/1일 증분), 삭제가 반영되지 않는 현상 | **업무 경험** | 업무에서 겪은 상황을 적은 것이라 이 글에서 따로 재현하지는 않음 |
 | MySQL Integrated CDC 파이프라인, gateway 신규 고객 미제공, binlog 요건·보존 권장, 지원 버전, Aurora reader 미지원, RDS Proxy 미지원, 권한 요건, 제한사항(250개, 10 MiB, spatial) | **공식 문서** | Databricks Lakeflow Connect MySQL 페이지들 |
 | query-based connector의 커서·`primary_keys`·`deletion_condition`·물리 삭제 Beta·SCD2 조합 불가 | **공식 문서** | Databricks Query-based connector reference |
 | `MERGE ... WHEN NOT MATCHED BY SOURCE` 문법과 조건 | **공식 문서(원문 확인)** | Databricks MERGE INTO 페이지: 조건은 **타깃 컬럼만** 참조, 동작은 `DELETE`/`UPDATE`, 여러 절은 순서대로 평가되며 **마지막 절을 제외하고 조건 필요**. 버전은 페이지의 "Databricks Runtime 12.2 LTS or above" 표기(이미지 대체 텍스트) |

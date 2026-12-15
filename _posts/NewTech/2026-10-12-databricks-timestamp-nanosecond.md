@@ -106,7 +106,7 @@ SELECT CAST('2026-08-18 14:30:45.123456789' AS TIMESTAMP(9));
 | 1 | 정밀도 6~9, 기본 6, 7~9는 DBR 19+ Beta | 공식 문서 | TIMESTAMP type 페이지, 직접 테스트 아님 |
 | 2 | feature 설정과 프로토콜 업그레이드 | 공식 문서 | 같은 페이지의 Notes |
 | 3 | Iceberg·generated column·Liquid Clustering 미지원, 1677~2262년 제한 | 공식 문서 | 같은 페이지 |
-| 4 | Workspace Previews 활성화 필요 | 메모 | 해당 문서 페이지에서는 확인 못함 (확인 필요) |
+| 4 | Workspace Previews 활성화 필요 | 내가 알던 내용 | 내가 알기로는 필요한 설정인데 해당 문서 페이지에서는 확인하지 못함 (확인 필요) |
 
 # 11. 한 줄 정리
 

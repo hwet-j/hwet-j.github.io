@@ -97,7 +97,7 @@ that reviews sales by country and by product.
 | 1 | Beta, Previews에서 Artifacts 활성화 필요 | 공식 문서 | Slides in Genie One, 직접 테스트 아님 |
 | 2 | 생성·편집·발표·Ask Genie·공유 방식 | 공식 문서 | 같은 페이지 |
 | 3 | 덱 조회자는 스냅샷 데이터를 볼 수 있음 | 공식 문서 | Share a deck 절 |
-| 4 | PPT 파일로 다운받을 수 없음 | 메모 | 문서에서 확인 못함 (확인 필요) |
+| 4 | PPT 파일로 다운받을 수 없음 | 사용해 본 경험 | 써 본 바로는 그렇지만 문서에서는 확인하지 못함 (확인 필요) |
 
 # 11. 한 줄 정리
 
