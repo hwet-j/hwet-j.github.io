@@ -6,7 +6,7 @@
   <button type="button" class="kind-filter__btn" data-kind="reference">레퍼런스 <span class="kind-filter__count"></span></button>
 </div>
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var bar = document.getElementById('kind-filter');
   var cards = document.querySelectorAll('.post-card-wrap[data-kind]');
   if (!bar || !cards.length) return;
@@ -27,5 +27,5 @@
   bar.hidden = false;
   var h = (location.hash || '').replace('#', '');
   if (counts[h] > 0) apply(h);
-})();
+});
 </script>
