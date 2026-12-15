@@ -65,7 +65,7 @@ Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10
 
 - 덱을 볼 수 있는 사람은 **스냅샷 데이터도 볼 수 있다**고 문서가 밝힌다. 공유 범위를 정할 때 데이터 노출 범위를 함께 본다.
 - Beta이며 Artifacts를 Previews에서 켜야 한다.
-- 파일(PPT 등)로 내려받는 기능은 이 문서에서 언급을 찾지 못했다. 메모에는 "PPT 같은 파일로 다운받을 수 없고 Databricks 내 Share로만 공유"라고 적혀 있으며, 문서가 이를 직접 부정하지는 않는다. (확인 필요)
+- 파일(PPT 등)로 내려받는 기능은 이 문서에서 언급을 찾지 못했다. 사용해 본 바로는 PPT 같은 파일로는 받을 수 없고 Databricks 안의 Share로만 공유하는 것으로 보이며, 문서가 이를 직접 부정하지는 않는다. (확인 필요)
 
 # 7. 도입 판단
 
@@ -88,7 +88,7 @@ that reviews sales by country and by product.
 # 9. 성숙도·로드맵 메모
 
 - 문서 상단에 Beta 표기와 활성화 안내가 있다. 로드맵 정보는 확인하지 못했다.
-- 메모(11월 25일 확인): Workspace Previews(Beta) Artifacts, 자연어 요청으로 생성, Genie One > Discover > Artifacts 또는 Slides 필터에서 확인. 문서와 일치한다.
+- 11월 25일 기준: Workspace Previews(Beta)에서 Artifacts를 켜고, 자연어 요청으로 생성하며, Genie One > Discover > Artifacts 또는 Slides 필터에서 확인한다. 문서 설명과 같다.
 
 # 10. 이 글의 근거
 

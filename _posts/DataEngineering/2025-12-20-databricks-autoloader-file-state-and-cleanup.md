@@ -264,18 +264,18 @@ df = (spark.readStream.format("cloudFiles")
 - 정리 상태는 4장의 ⑤번 쿼리로 확인합니다.
 - 체크포인트에는 **수명 주기 정책을 걸지 않습니다.**
 
-# 8. 흔한 설명과 공식 문서의 차이
+# 8. 헷갈리기 쉬운 점 (공식 문서 기준)
 
-| 자주 보이는 설명 | 공식 문서 |
+| 항목 | 공식 문서 기준 내용 |
 |---|---|
-| MOVE 목적지는 **같은 버킷을 권장**, 다른 버킷은 비용이 든다 | **다른 버킷/컨테이너는 지원되지 않고 오류**. 같은 external location/볼륨/마운트 **필수** |
-| DELETE는 **최소 7일 이상** | "**greater than 7 days**" (7일 **초과**). MOVE는 최소 제한 없음 |
-| `commit_time`이 찍힌 뒤 N일 후 정리 | 맞지만, `commit_time`은 **다음 실행(N+1)에서 기록**되고 **새 파일 배치가 있어야** 정리가 시작됨. **최선 노력**이며 즉시 보장 없음 |
-| `commit_time`이 NULL이 아니면 처리 완료 | **`commit_time` NOT NULL + `INGESTED`** 가 완료. 또한 이 컬럼들은 **런타임/옵션 조건**에서만 채워짐 |
-| `maxFileAge`를 너무 줄이면 **중복**이 생긴다 | **중복과 누락 모두** 가능. **최소 14일**, 처음 시작 때 설정하면 **오래된 데이터 미수집** |
-| MOVE 목적지에 대한 제한은 없다 | 소스의 **하위 경로면 다시 수집**됨, **쓰기 권한 필요** |
-| `ingestion_state`는 INGESTED/PROCESSING/SKIPPED_CORRUPTED 등 | `SKIPPED_MISSING`, `NOT_RECOGNIZED_BY_DBR`도 있음. `INGESTED`는 **최소 한 번** 처리(멱등하지 않은 sink는 재처리 가능) |
-| `cleanSource`가 모든 스트림에 적용 | Auto Loader는 `cloudFiles.cleanSource`, Delta/파일 소스는 **별도 옵션**(`cleanSource`+`sourceArchiveDir`) |
+| MOVE 목적지 위치 | **다른 버킷/컨테이너는 지원되지 않고 오류**. 같은 external location/볼륨/마운트 **필수** |
+| DELETE·MOVE 보존 기간 | "**greater than 7 days**" (7일 **초과**). MOVE는 최소 제한 없음 |
+| 정리 시점 | 맞지만, `commit_time`은 **다음 실행(N+1)에서 기록**되고 **새 파일 배치가 있어야** 정리가 시작됨. **최선 노력**이며 즉시 보장 없음 |
+| 처리 완료 판정 | **`commit_time` NOT NULL + `INGESTED`** 가 완료. 또한 이 컬럼들은 **런타임/옵션 조건**에서만 채워짐 |
+| `maxFileAge` 설정 | **중복과 누락 모두** 가능. **최소 14일**, 처음 시작 때 설정하면 **오래된 데이터 미수집** |
+| MOVE 목적지 제한 | 소스의 **하위 경로면 다시 수집**됨, **쓰기 권한 필요** |
+| `ingestion_state` 값 | `SKIPPED_MISSING`, `NOT_RECOGNIZED_BY_DBR`도 있음. `INGESTED`는 **최소 한 번** 처리(멱등하지 않은 sink는 재처리 가능) |
+| `cleanSource` 적용 범위 | Auto Loader는 `cloudFiles.cleanSource`, Delta/파일 소스는 **별도 옵션**(`cleanSource`+`sourceArchiveDir`) |
 
 # 9. 상황별 선택
 

@@ -1,6 +1,6 @@
 ---
 title:  "[DE/Spark] JDBC 쓰기의 트랜잭션 범위와 '전부 성공/전부 실패' 설계"
-excerpt: "Delta의 ACID가 Oracle 같은 외부 JDBC 대상에는 적용되지 않는 이유, 실패 시 되돌리는 방법, staging 후 전환·replaceWhere·idempotent write 설계를 공식 문서와 대조해 정리"
+excerpt: "Delta의 ACID가 Oracle 같은 외부 JDBC 대상에는 적용되지 않는 이유, 실패 시 되돌리는 방법, staging 후 전환·replaceWhere·idempotent write 설계를 공식 문서와 Spark 소스로 확인해 정리"
 
 categories:
   - Spark
@@ -13,18 +13,19 @@ published: true
 permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-15
 ---
 
-공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26, 원문 재확인: 2026-11-30)    
+공식 문서와 Spark 소스 코드를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
 [Spark: JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html) ·
 [Databricks: ACID guarantees](https://docs.databricks.com/aws/en/lakehouse/acid) ·
 [Databricks: Selective overwrite](https://docs.databricks.com/aws/en/delta/selective-overwrite) ·
 [Databricks: Table history and RESTORE](https://docs.databricks.com/aws/en/tables/history) ·
-[Databricks: foreachBatch](https://docs.databricks.com/aws/en/structured-streaming/foreach)
+[Databricks: foreachBatch](https://docs.databricks.com/aws/en/structured-streaming/foreach) ·
+[Spark 소스: JdbcUtils.scala](https://github.com/apache/spark/blob/master/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/jdbc/JdbcUtils.scala)
 {: .notice--warning}
 
-> 출발점은 **Databricks 담당 엔지니어링 팀이 작성한 "Spark JDBC 트랜잭션 구현 가이드"(PDF, 2026-11-26)** 입니다. 이 PDF는 **공식 문서가 아니라 벤더 제공 가이드**이고, 이 글은 그 주장을 **공식 문서와 대조**한 것입니다. **직접 실행·측정한 테스트 결과는 없습니다.** (10장 근거 표)
+> Spark JDBC 쓰기는 공식 JDBC 문서에 트랜잭션 서술이 없어서, **Spark 소스 코드(`JdbcUtils.savePartition`)**, Databricks·Delta 문서, Oracle 19c 문서를 함께 대조해 정리했습니다. **직접 실행·측정한 테스트 결과는 없습니다.** (10장 근거 표)
 
 관련 글: [Oracle → Delta 병렬 적재가 부분 실패할 때](/dataengineering/databricks-oracle-jdbc-partial-load/) (같은 주제를 **읽기·적재 쪽**에서 다룬 글)
 
@@ -32,27 +33,27 @@ last_modified_at: 2026-11-30
 
 Spark로 데이터를 **Oracle 같은 외부 DB에 쓰는(이관)** 작업을 하고 있습니다. Delta 테이블에서는 write가 실패해도 "반쯤 들어간" 상태가 남지 않았으니, **외부 DB에서도 Spark 작업 전체가 하나의 원자적 트랜잭션**일 것이라고 기대하기 쉽습니다.
 
-# 2. 핵심 요약 (가이드의 결론)
+# 2. 핵심 요약
 
 > **Delta의 트랜잭션 보장은 외부 JDBC 대상에 자동으로 적용되지 않습니다.** Spark 작업 전체가 Oracle에서 하나의 원자적 트랜잭션으로 처리된다고 가정할 수 없습니다.
 
 | | Delta 테이블 | 외부 RDB (JDBC) |
 |---|---|---|
-| 보장 | **Delta 트랜잭션 경계** 안에서 ACID | **파티션별 DB 트랜잭션**은 가능 (가이드 주장) |
+| 보장 | **Delta 트랜잭션 경계** 안에서 ACID | **파티션별 DB 트랜잭션** (Spark 소스에서 확인) |
 | 의미 | Delta 로그에 대한 커밋 | **Spark 작업 전체를 아우르는 단일 commit/rollback은 기본 보장 아님** |
 
 - **Delta 쪽은 공식 문서로 확인**됩니다. 기본적으로 **SQL 문 하나가 테이블 하나에 대한 하나의 원자적 트랜잭션**이고, 데이터 파일을 먼저 쓴 뒤 **트랜잭션 로그에 커밋 항목이 기록되어야** 테이블의 일부가 됩니다. 커밋되지 않은 파일은 테이블에 포함되지 않습니다. (Databricks ACID 페이지) 이 페이지는 **Delta 기반 테이블에 대한 설명**이며 외부 시스템은 범위 밖입니다.
-- **"JDBC는 파티션별 커넥션·트랜잭션"** 은 **가이드의 주장**이고, **Spark 공식 JDBC 문서에는 트랜잭션·롤백·원자성에 대한 서술이 없습니다.** 문서가 말하는 것은 `numPartitions`가 **최대 동시 JDBC 커넥션 수**를 정한다는 점과, 쓸 파티션이 이 값을 넘으면 **`coalesce(numPartitions)`** 로 줄인다는 점뿐입니다. 즉 "전체가 한 트랜잭션"이라고 **보장하는 문서도 없습니다.**
+- **"JDBC는 파티션별 커넥션·트랜잭션"** 은 **Spark 소스 코드로 확인**했습니다. `JdbcUtils.saveTable`이 `foreachPartition`으로 `savePartition`을 호출하고, `savePartition`은 **파티션마다 커넥션을 열어 `setAutoCommit(false)` → 배치 INSERT → `commit()`**, 실패하면 **`rollback()`** 합니다(DB가 트랜잭션을 지원하고 isolation level이 `NONE`이 아닐 때). 즉 **커밋 단위는 파티션**이고 작업 전체를 묶는 트랜잭션은 없습니다. 반면 **Spark 공식 JDBC 문서에는 트랜잭션·롤백·원자성에 대한 서술이 없고**, `numPartitions`가 **최대 동시 JDBC 커넥션 수**를 정하며 쓸 파티션이 이 값을 넘으면 **`coalesce(numPartitions)`** 로 줄인다는 점만 적혀 있습니다.
 
-# 3. 대상별 쓰기의 트랜잭션 범위 (가이드 표 + 확인 결과)
+# 3. 대상별 쓰기의 트랜잭션 범위
 
-| 대상 | 실패 시 동작 (가이드) | 확인 |
+| 대상 | 실패 시 동작 | 근거 |
 |---|---|---|
-| **JDBC** (Oracle, MySQL, PostgreSQL) | **파티션마다 각자 커넥션·트랜잭션으로 커밋** | 공식 문서에 서술 없음 → **벤더 가이드 주장** |
+| **JDBC** (Oracle, MySQL, PostgreSQL) | **파티션마다 각자 커넥션·트랜잭션으로 커밋** | Spark 소스 `JdbcUtils.savePartition` (공식 문서에는 서술 없음) |
 | **Parquet/CSV** (S3, ADLS, HDFS) | **파일 단위**로 씀. 작업이 끝나야 `_SUCCESS` 생김 | `_SUCCESS`는 **공식 Databricks/Spark 문서에서 확인 못 함**(7장) |
 | **Delta Lake** | **한 번의 write는 원자적**, 실패하면 커밋 안 됨 | **공식 문서** |
 
-## 3-1. 실패하면 이런 모양이 됩니다 (가이드 주장 기반 해석, 추정)
+## 3-1. 실패하면 이런 모양이 됩니다 (소스 동작 기반 해석, 추정)
 
 ```
 파티션 0~5: 각자 커밋 완료
@@ -88,7 +89,7 @@ RESTORE TABLE SALES.ORDERS TO VERSION AS OF 42;      -- 이관 전 버전으로
 
 # 5. 전부 성공하거나 전부 실패하게 설계하는 방법
 
-## 5-1. Staging 후 전환 (가장 확실한 방법, 가이드 권장)
+## 5-1. Staging 후 전환 (가장 확실한 방법)
 
 ```
 (1) Spark → 임시(staging) 테이블에 먼저 쓴다
@@ -114,7 +115,7 @@ INSERT INTO SALES.ORDERS SELECT * FROM SALES.ORDERS_STG;
 COMMIT;
 ```
 
-- 가이드의 예시는 `BEGIN; INSERT INTO target SELECT * FROM staging; COMMIT;` 형태입니다. **Oracle 문서(19c Concepts, `SET TRANSACTION`)** 에 따르면 **트랜잭션은 "첫 번째 실행 가능한 SQL 문"에서 암묵적으로 시작**되고(DML, DDL, `SET TRANSACTION` 포함), **`COMMIT` 또는 `ROLLBACK`으로 끝납니다.** 별도의 `BEGIN TRANSACTION` 문은 문서에서 찾지 못했고, 명시적으로 시작하려면 `SET TRANSACTION`(트랜잭션의 첫 문이어야 함)을 씁니다. 따라서 **Oracle에서는 `INSERT ... SELECT` 후 `COMMIT`** 으로 쓰는 것이 맞습니다. (`BEGIN`이 PL/SQL 블록의 시작이라는 점은 이번에 PL/SQL 문서를 열람하지 않아 **일반 지식**입니다.)
+- `BEGIN; INSERT INTO target SELECT * FROM staging; COMMIT;` 형태로 쓰는 예가 흔합니다. **Oracle 문서(19c Concepts, `SET TRANSACTION`)** 에 따르면 **트랜잭션은 "첫 번째 실행 가능한 SQL 문"에서 암묵적으로 시작**되고(DML, DDL, `SET TRANSACTION` 포함), **`COMMIT` 또는 `ROLLBACK`으로 끝납니다.** 별도의 `BEGIN TRANSACTION` 문은 문서에서 찾지 못했고, 명시적으로 시작하려면 `SET TRANSACTION`(트랜잭션의 첫 문이어야 함)을 씁니다. 따라서 **Oracle에서는 `INSERT ... SELECT` 후 `COMMIT`** 으로 쓰는 것이 맞습니다. (`BEGIN`이 PL/SQL 블록의 시작이라는 점은 PL/SQL 문서를 열람하지 않은 **일반 지식**입니다.)
 - **테이블 이름 바꿔치기(rename/swap)** 는 DDL이라 **문 전후에 암묵적 커밋**이 일어나고(위 문서), **여러 테이블을 바꾸면 전체가 하나의 원자적 트랜잭션이 되지는 않습니다.** (두 사실의 조합은 추정)
 - 파티션 단위 교체가 필요하면 Oracle의 **`ALTER TABLE ... EXCHANGE PARTITION`** 이 후보입니다. 문서(SQL Language Reference)에 따르면 파티션과 **비파티션 테이블의 세그먼트(테이블스페이스·로깅 등 세그먼트 속성 포함)를 교환**하고, **기본값은 `WITH VALIDATION`(교환 테이블의 행이 파티션 범위에 맞지 않으면 오류)** 이며, 교환 대상 객체의 **글로벌 인덱스는 무효화**되어 `UPDATE INDEXES` 등으로 갱신해야 합니다. 글로벌 통계는 교환되지 않으므로 `DBMS_STATS`로 다시 수집합니다. 이 역시 DDL이므로 **암묵적 커밋**이 일어납니다. (EXCHANGE PARTITION의 암묵적 커밋은 ALTER 문이 DDL이라는 점에서 도출한 해석)
 
@@ -185,8 +186,8 @@ DELETE FROM SALES.ORDERS WHERE batch_id = '20261126_01';
 
 ### `coalesce(1)`의 의미와 비용
 
-- 가이드: **"테이블 하나가 트랜잭션 하나로 들어가서 그 테이블 안에서는 전부 들어가거나 전부 안 들어간다."** — 파티션이 1개면 커넥션·트랜잭션도 1개라는 **가이드 주장**을 따른 설명입니다.
-- 비용(추정): **병렬성이 1**이 되어 **처리 시간이 길어지고**, 한 트랜잭션이 커져 DB의 **undo 사용량·잠금 시간**이 늘 수 있습니다. 그래서 가이드도 "부분적 해결"이라고 표현했습니다.
+- 파티션이 1개면 커넥션·트랜잭션도 1개라서, **테이블 하나가 트랜잭션 하나로 들어가 그 테이블 안에서는 전부 들어가거나 전부 안 들어갑니다.** (Spark 소스의 파티션 단위 커밋 동작에서 따라오는 결과)
+- 비용(추정): **병렬성이 1**이 되어 **처리 시간이 길어지고**, 한 트랜잭션이 커져 DB의 **undo 사용량·잠금 시간**이 늘 수 있습니다. 또 보장 범위가 **테이블 하나**뿐이라 여러 테이블을 함께 묶지는 못하므로 **부분적인 해결책**입니다.
 
 ## 5-5. 여러 테이블을 이관할 때
 
@@ -214,7 +215,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 
 # 7. `_SUCCESS` 파일에 대한 주의
 
-- 가이드의 "`_SUCCESS`가 있으면 완료, 없으면 불완전" 규칙은 **Hadoop 출력 커미터 관례에 근거한 것으로 보이나, 이번에 Databricks/Spark 공식 문서에서 `_SUCCESS`를 설명하는 페이지를 찾지 못했습니다.** (Spark 클라우드 연동 문서는 `_SUCCESS`를 언급하지 않음, Databricks DBIO 문서는 **보관(archived) 페이지**이며 `_started_<id>`, `_committed_<id>` 메타데이터 파일을 설명함)
+- "`_SUCCESS`가 있으면 완료, 없으면 불완전"이라는 판정은 **Hadoop 출력 커미터 관례에 근거한 것으로 보이지만, Databricks/Spark 공식 문서에서 `_SUCCESS`를 설명하는 페이지는 찾지 못했습니다.** (Spark 클라우드 연동 문서는 `_SUCCESS`를 언급하지 않고, Databricks DBIO 문서는 **보관(archived) 페이지**이며 `_started_<id>`, `_committed_<id>` 메타데이터 파일을 설명함)
 - 커뮤니티 답변(**공식 아님**)에는 설정으로 `_SUCCESS` 생성을 끌 수 있다는 내용이 있습니다. → **파일이 없어도 실패가 아닐 수 있으므로**, 이 규칙을 쓰려면 **환경에서 `_SUCCESS` 생성이 켜져 있는지부터 확인**해야 합니다. (추정)
 - 객체 저장소에서 rename 기반 커밋은 **느리고 실패 시 상태가 불분명**할 수 있다는 점은 Spark 클라우드 연동 문서에 있습니다.
 
@@ -229,16 +230,17 @@ CREATE TABLE ETL.LOAD_STATUS (
 - [ ] 재시도에 **`batch_id` 또는 `txnAppId`/`txnVersion`** 이 쓰이는가?
 - [ ] 여러 테이블이면 **테이블별 상태 기록**이 있는가?
 
-# 9. 가이드와 공식 문서가 어긋나거나 확인되지 않은 부분
+# 9. 확인이 더 필요한 부분
 
-| 가이드의 내용 | 확인 결과 |
+| 항목 | 확인 상태 |
 |---|---|
-| JDBC는 파티션별 커넥션·트랜잭션 | **공식 JDBC 문서에 서술 없음** (보장도, 부정도 없음) |
-| `BEGIN; ... COMMIT;` | Oracle 문서상 **트랜잭션은 첫 실행 SQL에서 암묵적으로 시작**, 별도 `BEGIN TRANSACTION` 문은 찾지 못함 (**공식 문서 원문 확인**) |
-| `overwrite` + `truncate=true`로 안전하게 재적재 | **TRUNCATE는 롤백 불가**(공식 문서 원문)이고 DDL 전후 **암묵적 커밋**(공식 문서 원문). 따라서 파티션별 삽입과 합쳐 **원자적이지 않다는 결론은 두 사실에서 도출한 해석** |
-| `_SUCCESS`로 완료 판정 | **공식 문서로 확인 못 함**, 설정으로 꺼질 수 있다는 커뮤니티 보고 있음 |
-| `txnAppId`/`txnVersion` | **공식 문서(Delta Lake) 원문 확인**. 단 "마지막 값 이하 무시", "체크포인트 재시작 시 appId 변경", "다른 데이터 재시도 시 무시" 등을 5-2에 보강 |
-| `replaceWhere` | 공식 문서 일치. 단 **빈 원천이 행을 삭제할 수 있다**는 주의가 가이드에는 없음 |
+| JDBC 파티션별 커넥션·트랜잭션 | Spark 소스(master 브랜치)에서 확인. **특정 릴리스·Databricks Runtime 버전의 구현은 확인하지 못함** (확인 필요) |
+| JDBC 공식 문서의 원자성 서술 | 보장도 부정도 없음. 소스 코드가 근거이므로 버전에 따라 달라질 수 있음 |
+| Oracle에서 `BEGIN; ... COMMIT;` | 트랜잭션은 첫 실행 SQL에서 암묵적으로 시작하고 별도 `BEGIN TRANSACTION` 문은 문서에서 찾지 못함 (Oracle 문서 원문 확인) |
+| `overwrite` + `truncate=true` 재적재 | `TRUNCATE`는 롤백 불가이고 DDL 전후에 암묵적 커밋이 일어남 (Oracle 문서 원문 확인). 파티션별 삽입과 합쳐 원자적이지 않다는 결론은 두 사실에서 도출한 **해석** |
+| `_SUCCESS`로 완료 판정 | 공식 문서로 확인하지 못했고, 설정으로 꺼질 수 있다는 커뮤니티 보고가 있음 |
+| `txnAppId`/`txnVersion` | Delta Lake 문서 원문 확인. "마지막 값 이하 무시", "체크포인트 재시작 시 appId 변경", "다른 데이터 재시도 시 무시"를 5-2에 반영 |
+| `replaceWhere` | 공식 문서와 일치. **빈 원천이 행을 삭제할 수 있다**는 점에 주의 |
 
 # 10. 이 글의 근거
 
@@ -249,7 +251,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 | `RESTORE` 새 커밋, VACUUM 후 복구 불가, 보존 기본값 | **공식 문서** | Table history 페이지 |
 | `numPartitions`/`batchsize`/`truncate` 설명, 기본값 | **공식 문서** | Spark JDBC 페이지 |
 | `spark.speculation` 기본 false | **공식 문서(원문 확인)** | Spark configuration 페이지 Scheduling 표: 기본 `false`, "느리게 도는 태스크를 다시 실행(re-launched)" |
-| JDBC 파티션별 독립 트랜잭션 | **벤더 가이드 주장** | PDF(Databricks 담당 팀 작성). Spark 공식 문서에는 서술 없음 |
+| JDBC 파티션별 독립 트랜잭션 | **Spark 소스 코드(공식 저장소)** | `JdbcUtils.saveTable`/`savePartition` (master 브랜치, 2026-12-15 확인). 공식 문서에는 서술 없음, 릴리스 버전별 확인은 하지 못함 |
 | `txnAppId`/`txnVersion` 규칙 | **공식 문서(원문 확인)** | Delta Lake 문서의 foreachBatch 멱등 쓰기, Idempotent writes 절 |
 | Oracle DDL 암묵적 커밋, TRUNCATE 롤백 불가, 트랜잭션 시작 시점, EXCHANGE PARTITION 동작 | **공식 문서(원문 확인)** | Oracle Database 19c Concepts(Transactions), SQL Language Reference(TRUNCATE TABLE, ALTER TABLE, SET TRANSACTION) |
 | `_SUCCESS` 생성·끄기 | **공식 아님(커뮤니티)** + **공식 문서 미확인** | 커뮤니티 답변, DBIO 보관 문서 |

@@ -22,7 +22,7 @@ last_modified_at: 2026-11-30
 [Databricks: ACID guarantees](https://docs.databricks.com/aws/en/lakehouse/acid)
 {: .notice--warning}
 
-> **공식 용어가 아닌 설계 패턴**입니다. 이 글의 구조는 Databricks 담당 팀의 "Spark JDBC 트랜잭션 구현 가이드"에서 권장하는 방식을 정리한 것이며, 공식 문서는 개별 옵션만 다룹니다. 확인일 2026-11-26.
+> **공식 용어가 아닌 설계 패턴**입니다. 공식 문서는 `truncate`, `replaceWhere` 같은 개별 옵션만 다루고, 이 글은 그 옵션들을 조합한 구성을 정리한 것입니다. 확인일 2026-12-15.
 
 # 1. 한 줄 정의
 
@@ -30,7 +30,7 @@ last_modified_at: 2026-11-30
 
 # 2. 왜 필요한가
 
-- 외부 JDBC 쓰기는 **Spark 작업 전체가 하나의 트랜잭션이 아닙니다.** (가이드 주장. Spark 공식 문서는 원자성을 약속하지 않음)
+- 외부 JDBC 쓰기는 **Spark 작업 전체가 하나의 트랜잭션이 아닙니다.** (Spark 소스에서 커밋 단위가 파티션임을 확인, Spark 공식 문서는 원자성을 약속하지 않음)
 - 직접 쓰면 실패 시 **일부 파티션만 커밋된 부분 적재**가 본 테이블에 남습니다.
 
 # 3. 절차

@@ -154,7 +154,7 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 | 실패한 청크만 사람이 확인 후 **다시 실행**하고 싶음 | For each + **Repair run** (멱등한 쓰기 필수) |
 | 입력 목록이 매우 큼 | 입력 제한(5,000자/48 KB/10,000자) 확인, lookup 방식 고려 |
 
-# 10. 확인되지 않은 점 (직접 테스트 권장)
+# 10. 확인이 더 필요한 부분
 
 - 반복 중 일부가 실패했을 때 **For each task 전체의 상태**가 어떻게 되는지, **Repair 시 실패한 반복만** 다시 실행되는지 아니면 For each 전체가 다시 실행되는지는 이번에 공식 문서에서 확인하지 못했습니다. 상세는 공식 문서의 "Run and monitor a job with a For each task" 등을 확인하세요.
 - 어느 쪽이든 안전하도록 **각 반복을 멱등하게(replaceWhere)** 만들어 두면 전체가 다시 실행돼도 문제가 없습니다.

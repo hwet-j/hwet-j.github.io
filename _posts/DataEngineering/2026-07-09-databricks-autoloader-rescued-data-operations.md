@@ -73,13 +73,13 @@ last_modified_at: 2026-11-20
 | 3 | **대소문자 불일치** | 스키마는 `userId`인데 파일에는 `userid`가 있는 경우. `readerCaseSensitive=false`로 바꾸면 대소문자 구분 없이 읽음 |
 | 4 | **빈 struct 레코드** | Avro/JSON에서 필드가 0개인 객체(`{}`). Parquet은 빈 struct를 금지해서 `_rescued_data`로 보냄 |
 
-## 3-3. 정리해 둔 원인과 공식 문서의 차이
+## 3-3. 원인별로 정확히 알아둘 점
 
-| 정리한 내용 | 공식 문서 |
+| 항목 | 공식 문서 기준 내용 |
 |---|---|
-| "신규 스키마 유입, **스키마 진화에 실패**했거나 `rescue`로 설정된 경우" | `rescue` 모드에서는 **스키마를 진화시키지 않고** 새 컬럼을 `_rescued_data`에 기록 → ✅ 일치. `addNewColumns`에서는 신규 컬럼이 **스키마에 추가**되므로 보통 `_rescued_data`로 가지 않음 |
-| "원본 로그 파일의 **특정 행이 깨진** 경우" | **깨진 레코드(불완전/잘못된 JSON·CSV)는 `_rescued_data`의 대상이 아님.** 파서 모드(`PERMISSIVE`/`DROPMALFORMED`/`FAILFAST`)에 따라 처리되고, `rescuedDataColumn`을 쓰면 **타입 불일치는 레코드를 버리거나 오류를 내지 않지만, 깨진 레코드만 오류·드롭**. `badRecordsPath`에는 **불완전·잘못된 JSON/CSV만** 저장 → ⚠️ **구분 필요** |
-| "Delta 테이블이 **허용하지 않는 필드명**" | 문서의 `_rescued_data` 원인 목록에 **없음**. Delta는 **column mapping을 켜면 공백과 `,;{}()\n\t=`** 같은 문자를 컬럼명에 허용 → ⚠️ 이 경우의 정확한 동작은 **직접 테스트 필요** (7장) |
+| 신규 스키마 유입 | `rescue` 모드에서는 **스키마를 진화시키지 않고** 새 컬럼을 `_rescued_data`에 기록 `addNewColumns`에서는 신규 컬럼이 **스키마에 추가**되므로 보통 `_rescued_data`로 가지 않음 |
+| 원본 파일의 특정 행이 깨진 경우 | **깨진 레코드(불완전/잘못된 JSON·CSV)는 `_rescued_data`의 대상이 아님.** 파서 모드(`PERMISSIVE`/`DROPMALFORMED`/`FAILFAST`)에 따라 처리되고, `rescuedDataColumn`을 쓰면 **타입 불일치는 레코드를 버리거나 오류를 내지 않지만, 깨진 레코드만 오류·드롭**. `badRecordsPath`에는 **불완전·잘못된 JSON/CSV만** 저장 → ⚠️ **구분 필요** |
+| Delta 테이블이 허용하지 않는 필드명 | 문서의 `_rescued_data` 원인 목록에 **없음**. Delta는 **column mapping을 켜면 공백과 `,;{}()\n\t=`** 같은 문자를 컬럼명에 허용 이 경우의 정확한 동작은 **직접 테스트 필요** (7장) |
 
 > 깨진 행이 생기면 **`_rescued_data`를 모니터링하는 것만으로는 놓칠 수 있습니다.** 파서 모드와 `badRecordsPath` 같은 **별도 경로**도 함께 설계하세요.
 {: .notice--warning}

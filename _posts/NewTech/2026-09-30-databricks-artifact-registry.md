@@ -120,8 +120,8 @@ databricks software-artifacts list-software-artifacts \
 
 # 9. 성숙도·로드맵 메모
 
-- 메모(9월 30일 확인)에는 "Catalog UI에서는 안 보이고 CLI로만 확인되는 것 같다"고 적혀 있었다. 현재 공식 문서(2026-11-24 수정)는 Catalog Explorer에서 schema의 **Overview → Software artifacts**로 artifact와 버전을 조회·소유권 이전할 수 있다고 설명한다. 그 사이 UI가 추가됐을 가능성이 있으나 시점은 확인하지 못했다. (확인 필요) 삭제는 지금도 CLI/API만 가능하다.
-- 메모는 "UC volume에 저장"이라고 표현했다. 문서는 이미지를 "Unity Catalog의 관리 대상 자산(governed asset)"으로 저장한다고 쓰고, 권한 이름에 `VOLUME`이 들어간다(`CREATE VOLUME` 등). 문서가 UC 볼륨 객체라고 직접 말하는 문장은 찾지 못했다. (확인 필요)
+- 9월 30일 시점에는 Catalog UI에서는 보이지 않고 CLI로만 확인되는 것 같았다. 현재 공식 문서(2026-11-24 수정)는 Catalog Explorer에서 schema의 **Overview → Software artifacts**로 artifact와 버전을 조회·소유권 이전할 수 있다고 설명한다. 그 사이 UI가 추가됐을 가능성이 있으나 시점은 확인하지 못했다. (확인 필요) 삭제는 지금도 CLI/API만 가능하다.
+- "UC volume에 저장된다"고 표현하기 쉽지만, 문서는 이미지를 "Unity Catalog의 관리 대상 자산(governed asset)"으로 저장한다고 쓰고, 권한 이름에 `VOLUME`이 들어간다(`CREATE VOLUME` 등). 문서가 UC 볼륨 객체라고 직접 말하는 문장은 찾지 못했다. (확인 필요)
 
 # 10. 이 글의 근거
 
