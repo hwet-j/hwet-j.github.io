@@ -1,5 +1,5 @@
 ---
-title:  "[기술동향/Databricks] Decisions API GA: 분류·점수·라우팅 전용 AI 판단 API"
+title:  "[기술동향/Databricks] Decisions API GA: 분류, 점수, 라우팅 전용 AI 판단 API"
 excerpt: "텍스트·JSON·이미지를 입력으로 확률, 선택, 점수를 돌려주는 REST API와 ai_decide SQL 함수. GA 시점, 사용법, 제약, 28배·10배 벤치마크 주장의 근거"
 
 categories:

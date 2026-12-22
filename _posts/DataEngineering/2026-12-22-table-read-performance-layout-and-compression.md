@@ -1,5 +1,5 @@
 ---
-title:  "[DE/Databricks] 테이블 조회 성능 한눈에 정리: 파티셔닝·Z-order·Liquid Clustering·압축(Snappy/zstd)"
+title:  "[DE/Databricks] 테이블 조회 성능 한눈에 정리: 파티셔닝, Z-order, Liquid Clustering, 압축(Snappy/zstd)"
 excerpt: "조회가 빨라지는 원리를 '읽을 파일 수를 줄이는 것'과 '읽는 바이트를 줄이는 것'으로 나누고, 파티셔닝, Z-order, Liquid Clustering, 데이터 스키핑, OPTIMIZE, 압축 코덱을 한 줄기로 정리"
 
 categories:

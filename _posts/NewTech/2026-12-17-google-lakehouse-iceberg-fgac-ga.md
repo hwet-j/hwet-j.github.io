@@ -1,5 +1,5 @@
 ---
-title:  "[기술동향/Google Cloud] Iceberg 테이블 세분화 접근 제어(FGAC) GA: 행·열 보안과 동적 마스킹"
+title:  "[기술동향/Google Cloud] Iceberg 테이블 세분화 접근 제어(FGAC) GA: 행과 열 보안과 동적 마스킹"
 excerpt: "Lakehouse 런타임 카탈로그의 Iceberg 테이블에 BigQuery 행 수준 보안, 열 수준 보안, 동적 데이터 마스킹이 GA. 설정 방법, 제약, 외부 엔진 접근 차단 조건"
 
 categories:
