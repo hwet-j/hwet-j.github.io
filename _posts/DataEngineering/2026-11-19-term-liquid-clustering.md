@@ -13,11 +13,11 @@ published: true
 permalink: /dataengineering/term-liquid-clustering/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-22
 ---
 
 용어 정리 글입니다.    
-공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-22)    
 [Use liquid clustering for tables](https://docs.databricks.com/aws/en/delta/clustering)    
 [When to partition tables on Databricks](https://docs.databricks.com/aws/en/tables/partitions)
 {: .notice--warning}
@@ -237,6 +237,32 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
           └─ 그 외 → 현 상태 유지 후 업그레이드 계획
 외부 도구가 이 테이블을 읽는가? → 프로토콜(writer 7 / reader 3) 호환성 확인 필수
 ```
+
+## 10-1. 적용 기준 체크리스트 (2026-12-22 문서 기준 보강)
+
+| 질문 | 기준 | 선택 |
+|---|---|---|
+| 새 테이블인가 | Databricks는 스트리밍 테이블·구체화 뷰를 포함한 **모든 신규 테이블**에 liquid clustering 권장 | `CLUSTER BY` |
+| 테이블 종류 | Unity Catalog **관리형 Iceberg 테이블**은 liquid clustering만 지원하고 `PARTITIONED BY` 컬럼을 클러스터링 키로 해석 | 파티션 정의 = 클러스터링 키 |
+| 키를 정할 수 있는가 | 필터에 자주 쓰는 컬럼이 분명함 | 그 컬럼(최대 4개)을 직접 지정 |
+| 워크로드가 자주 바뀌는가 | 접근 패턴이 다양하거나 변함 | 자동 liquid clustering(`CLUSTER BY AUTO`, predictive optimization 필요) |
+| 한 컬럼이 더 중요한가 | 파티션처럼 우선순위를 두고 싶음 | 계층적 클러스터링(DBR 17.1 이상) |
+| 파티션 컬럼이 timestamp에서 만든 생성 컬럼인가 | 공식 문서는 생성 컬럼을 만들지 말고 **원본 컬럼**을 키로 쓰라고 안내 | 원본 timestamp/date 컬럼 |
+| struct 필드로 필터하는가 | 파티셔닝은 struct 필드를 컬럼으로 못 씀 | `CLUSTER BY (struct_col.field)` |
+| UPDATE/MERGE가 많고 수집 순서 스키핑이 필요한가 | 공식 문서는 수집 순서와 맞는 컬럼(이벤트 시각, 생성일)을 키로 쓰라고 안내 | 해당 컬럼 클러스터링 |
+
+쓰기 시점 클러스터링은 **트랜잭션 데이터가 임계 크기를 넘을 때만** 동작하므로 `OPTIMIZE`를 자주 돌려야 합니다.
+
+| 테이블 | 목표 파일 크기 | 임계 크기 |
+|---|---|---|
+| Unity Catalog 관리형, 640 GB 미만 | 64 MB | 1 GB |
+| 그 외 Delta, 2.56 TB 미만 | 256 MB | 4 GB |
+| 10 TB 이상 | 1 GB | 16 GB |
+
+- 임계는 목표 파일 크기의 16배입니다. (공식 문서 기준, 직접 테스트 아님)
+- predictive optimization을 쓰지 않는다면 변경이 많은 테이블은 1~2시간마다 `OPTIMIZE`를 예약하라는 안내가 있습니다.
+- 스트리밍 쓰기에서 쓰기 시점 클러스터링은 `spark.databricks.delta.liquid.eagerClustering.streaming.enabled=true`일 때 시도됩니다.
+- `OPTIMIZE ... EXTENDED`(키 추천)는 문서에서 **Beta**이고 워크스페이스 관리자가 Previews에서 켜야 합니다.
 
 # 11. 자주 하는 오해
 
