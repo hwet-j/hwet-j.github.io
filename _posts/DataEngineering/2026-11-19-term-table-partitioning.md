@@ -13,11 +13,11 @@ published: true
 permalink: /dataengineering/term-table-partitioning/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-22
 ---
 
 용어 정리 글입니다.    
-공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-19)    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-22)    
 [When to partition tables on Databricks](https://docs.databricks.com/aws/en/tables/partitions)    
 [Use liquid clustering for tables](https://docs.databricks.com/aws/en/delta/clustering)    
 [Row-level concurrency](https://docs.databricks.com/aws/en/optimizations/isolation/row-level-concurrency)
@@ -162,6 +162,22 @@ DESCRIBE DETAIL main.l0.orders;
 ## 이미 파티션된 테이블이라면
 
 `ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY` (DBR 18.1 이상)로 liquid clustering으로 변환할 수 있습니다. (→ Liquid Clustering 글)
+
+## 9-1. 파티셔닝을 고려해도 되는 조건 (2026-12-22 문서 기준 보강)
+
+공식 문서의 순서를 질문으로 바꾸면 다음과 같습니다.
+
+| 순서 | 질문 | 아니오면 |
+|---|---|---|
+| 1 | 관리형 Iceberg 테이블인가 | (예이면 파티션이 아니라 클러스터링 키로 해석됨) |
+| 2 | 데이터가 100 TB 이상인가 | 파티셔닝하지 않음 (1 TB 미만은 파티션 없이, 1~100 TB는 liquid clustering) |
+| 3 | 파티션 컬럼이 최상위 컬럼이고 지원 타입인가 | 파티셔닝 불가 (struct 필드, 복합 타입, VARIANT은 불가) |
+| 4 | 파티션 하나가 **1 GB 이상**인가, 카디널리티가 낮거나 알려져 있는가 | 파티셔닝하지 않음 |
+| 5 | liquid clustering과 **비교해서** 개선이 확인되었는가 | liquid clustering 유지 |
+
+- 파티션 없는 Delta 테이블은 수집 시간 기준 클러스터링이 자동 적용됩니다. 맞춤 파티셔닝은 이 기본값보다 나을 때만 고려하라고 합니다.
+- 파티셔닝과 liquid clustering은 **함께 쓸 수 없습니다.**
+- 컬럼 매핑을 켜면 Hive 스타일 파티션 디렉터리의 컬럼 이름이 무작위 접두어로 바뀌므로, 디렉터리 구조에 의존하는 도구는 쓰면 안 됩니다.
 
 # 10. 자주 하는 오해
 
