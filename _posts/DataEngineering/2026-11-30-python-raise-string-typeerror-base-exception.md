@@ -24,7 +24,7 @@ last_modified_at: 2026-11-30
 [Databricks: raise_error (PySpark)](https://docs.databricks.com/aws/en/pyspark/reference/functions/raise_error)
 {: .notice--warning}
 
-> 에러 발생 자체는 **사용자가 실제로 겪은 것**을 출발점으로 했고, 원인 설명은 **공식 문서와 대조**했습니다. 이 글에서 **직접 재현 실행한 결과는 없습니다.** (Databricks Runtime/Python 버전: **기록 없음, 기록 권장**) (9장 근거 표)
+> 에러 발생 자체는 **제가 실제로 겪은 것**을 출발점으로 했고, 원인 설명은 **공식 문서와 대조**했습니다. 이 글에서 **직접 재현 실행한 결과는 없습니다.** (Databricks Runtime/Python 버전: 기록해 두지 않았습니다) (9장 근거 표)
 
 # 1. 상황
 
@@ -160,7 +160,7 @@ else:
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **직접 확인(실제 발생)** | 실제 발생한 사례. 이 글이 재현하지 않음. 런타임·Python 버전: **기록 없음, 기록 권장** |
+| 에러가 발생했다는 사실, 문제 코드(`raise ("...")`), 수정 방향 | **직접 확인(실제 발생)** | 실제로 겪은 에러입니다. 이 글에서 재현하지는 않았고, 런타임·Python 버전은 기록해 두지 않았습니다 |
 | `raise`는 `BaseException`의 하위 클래스/인스턴스만, 클래스는 인수 없이 인스턴스화 | **공식 문서** | Python reference: raise statement |
 | 괄호 그룹은 같은 값으로 평가 | **공식 문서** | Python reference: Parenthesized groups |
 | `BaseException`은 직접 상속하지 말고 `Exception`을 상속 | **공식 문서** | Python library: Built-in Exceptions |

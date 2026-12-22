@@ -1,5 +1,5 @@
 ---
-title:  "[DE/Databricks] 테이블 조회 성능 한눈에 정리: 파티셔닝, Z-order, Liquid Clustering, 압축(Snappy/zstd)"
+title:  "[DE/Databricks] 테이블 조회 성능 정리: 파티셔닝, Z-order, Liquid Clustering, 압축 형식(Snappy/zstd)"
 excerpt: "조회가 빨라지는 원리를 '읽을 파일 수를 줄이는 것'과 '읽는 바이트를 줄이는 것'으로 나누고, 파티셔닝, Z-order, Liquid Clustering, 데이터 스키핑, OPTIMIZE, 압축 코덱을 한 줄기로 정리"
 
 categories:
@@ -73,7 +73,7 @@ Z-order의 특징은 OPTIMIZE 문서에 다음처럼 나옵니다.
 
 # 3. 2번 축: 파일 상태를 좋게 하는 기술
 
-| 기술 | 하는 일 | 메모 |
+| 기술 | 하는 일 | 비고 |
 |---|---|---|
 | OPTIMIZE | 작은 파일을 합치고, 클러스터링 키가 있으면 키 기준으로 재배치 | 파티션이 있으면 파티션 안에서 수행. Unity Catalog 관리형 테이블은 predictive optimization이 자동 실행 |
 | 자동 압축 (auto compaction) | 쓰기 후 같은 파티션·테이블의 작은 파일을 병합 | 쓰기 클러스터에서 동기 실행. OPTIMIZE를 완전히 대체하지는 못함 |

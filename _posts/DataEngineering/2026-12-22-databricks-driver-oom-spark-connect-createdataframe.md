@@ -1,5 +1,5 @@
 ---
-title:  "[DE/Databricks] Python 데이터를 createDataFrame으로 반복 적재할 때 driver OOM (Spark Connect)"
+title:  "[DE/Databricks] createDataFrame으로 반복 적재할 때 driver OOM (Spark Connect)"
 excerpt: "외부 소스에서 받은 list를 구간마다 createDataFrame으로 올려 Delta에 append하는 작업이 driver OOM으로 죽는 상황. 확인된 사실, 추정, 우회 설계를 구분해 정리"
 
 categories:
