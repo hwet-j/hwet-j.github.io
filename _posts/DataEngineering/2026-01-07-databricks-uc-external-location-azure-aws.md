@@ -111,7 +111,7 @@ last_modified_at: 2026-11-30
 
 ## 4-1. Storage Account와 Container 만들기
 
-1. Azure Portal에서 **Storage Account** 생성 — **Data Lake Gen2 + 계층 구조 네임스페이스(HNS) 활성화는 필수**입니다. (처음 글의 "권장"을 원문 기준으로 정정)
+1. Azure Portal에서 **Storage Account** 생성 — **Data Lake Gen2 + 계층 구조 네임스페이스(HNS) 활성화는 필수**입니다.
 2. **Container** 생성
 3. 경로 형식 확인: `abfss://<컨테이너>@<스토리지계정>.dfs.core.windows.net/<경로>`
 
@@ -168,7 +168,7 @@ Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤�
    display(dbutils.fs.ls('abfss://<container>@<account>.dfs.core.windows.net/'))
    spark.read.format("csv").option("header", "true").load('abfss://<container>@<account>.dfs.core.windows.net/example.csv').display()
    ```
-   (UI의 **Test connection** 버튼은 이번에 읽은 원문에 서술이 없어 "검증 = 파일 읽기"로 바꿨습니다.)
+   (UI의 **Test connection** 버튼은 읽어 본 원문에 서술이 없어서, 여기서는 "검증 = 파일 읽기"로 정리했습니다.)
 4. 사용자에게 권한을 부여합니다. (6장)
 
 # 5. AWS 설정 (S3)
@@ -380,8 +380,8 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 3 | AWS 수동·자동 설정 절차와 제약(점 금지, ASCII, ACL, self-assuming) | **공식 문서(AWS)** | S3 external location 문서 |
 | 4 | `WRITE FILES`는 `READ FILES`가 필요 | **공식 문서(AWS)** | Manage external locations |
 | 5 | Azure의 Access Connector, 역할(Blob/Queue/Account/EventGrid)과 범위, 파일 이벤트(Automatic/Provided), 사전 요건(HNS 필수, WORM 불가, ASCII, 신뢰 서비스 허용) | **공식 문서(Azure, 원문 확인 2026-11-30)** | Microsoft Learn: ADLS Gen2 external location, managed identities, Manage external locations (2026-11 갱신본) |
-| 6 | Access Connector의 리전 | **공식 문서(Azure, 원문 확인)** | **스토리지 계정과 같은 리전**이 요건, 모든 구성요소를 같은 리전에 두는 것은 성능 권장. 처음 정리("워크스페이스와 같은 리전")를 정정 |
-| 6-1 | "비관리자는 Access Connector Contributor 필요" | **원문에서 확인되지 않아 삭제** | credential 생성 요건은 `CREATE STORAGE CREDENTIAL` 권한 |
+| 6 | Access Connector의 리전 | **공식 문서(Azure, 원문 확인)** | **스토리지 계정과 같은 리전**이 요건, 모든 구성요소를 같은 리전에 두는 것은 성능 권장 |
+| 6-1 | "비관리자는 Access Connector Contributor 필요"라는 내용 | **원문에서 확인하지 못함** | credential 생성 요건은 `CREATE STORAGE CREDENTIAL` 권한 |
 | 7 | 마운트는 "보안이 취약하다" | **문서에 없는 표현** | 문서의 표현은 deprecated, UC 비호환 |
 | 8 | 코드·설정 예시 | **예시** | 직접 실행해 검증하지 않음 (**직접 테스트 결과 없음**) |
 

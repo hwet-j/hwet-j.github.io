@@ -272,7 +272,7 @@ silver_df = standardize_columns(fix_rescued_json(bronze_df))
 | 필드명에 **공백·특수문자** | **column mapping** 검토 (방안 2 케이스 B보다 먼저) |
 | **깨진 JSON** 행 | `_rescued_data`가 아니라 **파서 모드/`badRecordsPath`** |
 
-# 8. 문서에서 보강·정정할 점 (요약)
+# 8. 헷갈리기 쉬운 점 정리
 
 | # | 항목 | 내용 |
 |---|---|---|

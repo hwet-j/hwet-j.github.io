@@ -256,7 +256,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 | Oracle DDL 암묵적 커밋, TRUNCATE 롤백 불가, 트랜잭션 시작 시점, EXCHANGE PARTITION 동작 | **공식 문서(원문 확인)** | Oracle Database 19c Concepts(Transactions), SQL Language Reference(TRUNCATE TABLE, ALTER TABLE, SET TRANSACTION) |
 | `_SUCCESS` 생성·끄기 | **공식 아님(커뮤니티)** + **공식 문서 미확인** | 커뮤니티 답변, DBIO 보관 문서 |
 | 실패 시 부분 적재 모양, 재실행 중복, truncate 후 일부만 적재, `coalesce(1)` 비용 | **추정** | 위 근거를 결합한 해석 |
-| 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: **기록 없음, 기록 권장** |
+| 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: 기록해 두지 않았습니다 |
 
 # 11. 한 줄 정리
 

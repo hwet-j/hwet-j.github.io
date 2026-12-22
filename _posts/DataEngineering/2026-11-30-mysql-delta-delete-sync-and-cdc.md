@@ -320,7 +320,7 @@ WHERE command LIKE 'Binlog Dump%';
 | Aurora `binlog_format` 클러스터 파라미터(기본 OFF), `OFF`→변경 시 재부팅, `binlog_row_image` 수정 가능, binlog 보존 기본 24시간·최대 90일 | **공식 문서(원문 확인)** | AWS Aurora 사용자 가이드 binlog 복제 설정, 파라미터 레퍼런스 페이지 |
 | `SHOW GLOBAL VARIABLES`, processlist `Binlog Dump`, `SHOW BINARY LOGS` | **일반 지식(공식 확인 안 함)** | MySQL 매뉴얼(dev.mysql.com)이 접속 차단(403)으로 열리지 않아 확인하지 못함 |
 | 5-1의 안전장치(임계치), 범위 제한 조건, 대형 테이블 비교 방식, 커밋 지연 위험 | **추정(설계 제안)** | 문서 규칙을 조합한 설계 |
-| 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: **기록 없음, 기록 권장** |
+| 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: 기록해 두지 않았습니다 |
 
 # 12. 한 줄 정리
 
