@@ -87,4 +87,9 @@
   } catch (e) {}
 </script>
 
+<!-- 목록에 없는 페이지(noindex: true)는 검색엔진 색인 제외 -->
+{% if page.noindex %}
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
+
 <!-- end custom head snippets -->
