@@ -7,6 +7,8 @@ permalink: /dataengineering/databricks-mv-full-recompute-interview-questions/
 sitemap: false
 search: false
 noindex: true
+hidden_category: interview
+excerpt_text: "MV와 Streaming Table 구분, 증분 갱신 조건, Full Recompute 원인과 점검 방법에 대한 면접 질문과 답변 포인트"
 
 author_profile: true
 sidebar_main: true
