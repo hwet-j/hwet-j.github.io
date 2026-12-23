@@ -22,7 +22,7 @@ last_modified_at: 2026-12-11
 
 # 0. 이 글을 읽기 전에
 
-- Delta의 삭제 벡터는 [Deletion Vectors](/dataengineering/term-deletion-vectors/), 행 식별(Row tracking)은 별도 용어 글을 먼저 보면 Iceberg v3의 deletion vector, row lineage가 쉽게 읽힙니다.
+- Delta의 삭제 벡터는 [Deletion Vectors](/dataengineering/term-deletion-vectors/), 행 식별은 [Row tracking](/dataengineering/term-row-tracking/) 글을 먼저 보면 Iceberg v3의 deletion vector, row lineage가 쉽게 읽힙니다.
 - Iceberg 공식 사이트(`iceberg.apache.org`)는 이 작업 환경에서 접근할 수 없어서, **Iceberg 스펙 자체는 확인하지 못했고** AWS·Databricks 문서가 설명하는 범위만 정리했습니다.
 
 # 1. 상황
