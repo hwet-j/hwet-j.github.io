@@ -34,7 +34,6 @@ last_modified_at: 2026-12-11
 
 - 일반 원리(비결정적 함수, REPLACE WHERE, ST full refresh)는 [MV와 Streaming Table 풀적재 대응 전략](/dataengineering/databricks-mv-st-full-recompute-avoidance/) 글에 있습니다. 이 글은 **현장에서 겪은 3가지 사례**와 점검 방법을 정리합니다.
 - 용어: [Materialized View](/dataengineering/term-materialized-view/), [MV 증분 갱신](/dataengineering/term-mv-incremental-refresh/), [Streaming Table](/dataengineering/term-streaming-table/), [ST full refresh](/dataengineering/term-streaming-table-full-refresh/)
-- 면접 질문 정리: [MV Full Recompute 면접 질문](/dataengineering/databricks-mv-full-recompute-interview-questions/)
 
 # 1. 상황
 
