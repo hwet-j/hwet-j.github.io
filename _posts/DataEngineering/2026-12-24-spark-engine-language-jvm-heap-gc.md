@@ -181,6 +181,23 @@ GC가 도는 동안 애플리케이션 스레드가 **잠시 멈추는 구간**�
 | 스레드 | 프로세스 안의 실행 흐름 |
 | 직렬화 | 객체를 전송·저장할 수 있는 바이트로 바꿈 |
 
+# 8. 용어 지도
+
+```
+코드 작성 ── PySpark / Spark Connect ──▶ 계획 최적화(Catalyst) ──▶ 실행(JVM, Photon)
+
+실행 구조 : Driver ─▶ Executor,  Job ─▶ Stage ─▶ Task
+데이터 이동: Shuffle ─ 직렬화 ─ Skew
+메모리    : heap ─ GC ─ Spill ─ OOM
+```
+
+| 묶음 | 용어 |
+|---|---|
+| 언어와 엔진 | [JVM](/dataengineering/term-jvm/), [PySpark와 Spark Connect](/dataengineering/term-pyspark-py4j-spark-connect/), [Catalyst와 Photon](/dataengineering/term-catalyst-photon/) |
+| 실행 구조 | [Driver와 Executor](/dataengineering/term-driver-executor/), [Job·Stage·Task](/dataengineering/term-job-stage-task/) |
+| 데이터 이동 | [Shuffle](/dataengineering/term-shuffle/), [직렬화](/dataengineering/term-serialization/), [Data Skew](/dataengineering/term-data-skew/) |
+| 메모리 | [JVM 메모리](/dataengineering/term-jvm-memory/), [GC](/dataengineering/term-garbage-collection/), [Spill](/dataengineering/term-spill/), [OOM](/dataengineering/term-oom/) |
+
 # 이 글의 근거
 
 직접 테스트한 내용이 아닙니다.
