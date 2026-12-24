@@ -14,7 +14,7 @@ sidebar_main: true
 
 ***
 
-{% assign items = site.pages | where: "hidden_category", "interview" | sort: "last_modified_at" | reverse %}
+{% assign items = site.pages | where: "hidden_category", "interview" | sort: "interview_order" %}
 {% for item in items %}
 <div class="list__item">
   <article class="archive__item">
