@@ -26,7 +26,7 @@ last_modified_at: 2026-12-23
 
 # 0. 이 글을 읽기 전에
 
-MV가 왜 소스의 "변경된 행"을 알 수 있는지 궁금할 때 보는 글입니다. 사례는 MV Full Recompute 사례 글(별도 정리)을 참고하세요.
+MV가 왜 소스의 "변경된 행"을 알 수 있는지 궁금할 때 보는 글입니다. 사례는 [MV Full Recompute 사례](/dataengineering/databricks-mv-full-recompute-cases/) 글을 참고하세요.
 
 # 1. 한 줄 정의
 

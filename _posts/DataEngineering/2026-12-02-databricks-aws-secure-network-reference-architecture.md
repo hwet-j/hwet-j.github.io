@@ -29,7 +29,7 @@ last_modified_at: 2026-12-02
 [Security overview](https://docs.databricks.com/aws/en/security/)
 {: .notice--warning}
 
-> 이 글은 **특정 업종이나 회사에 한정되지 않는 일반적인 Databricks on AWS 네트워크 구성도**를 **보안 통제 중심**으로 정리한 것입니다. 이름·ID·IP는 모두 **예시**(`<...>`)입니다.    
+> 이 글은 **특정 업종이나 회사에 한정되지 않는 일반적인 Databricks on AWS 네트워크 구성도**를 **보안 통제 중심**으로 정리한 것입니다.    
 > **공식 문서 대조**이며 **직접 구축·측정한 결과는 없습니다.** 구성도(ASCII)와 시나리오 흐름은 **공식 문서의 요소를 이어 붙인 설명용 해석**이고 그렇게 표시했습니다. 앞 글 [Databricks on AWS 구조 이해하기](/dataengineering/databricks-aws-architecture-network-basics/)의 개념을 알고 있다는 전제입니다. (11장 근거 표)
 
 # 1. 목적
