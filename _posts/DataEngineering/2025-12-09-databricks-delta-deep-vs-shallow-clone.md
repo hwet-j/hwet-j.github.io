@@ -16,7 +16,7 @@ date: 2025-12-09
 last_modified_at: 2026-11-20
 ---
 
-업무 중 직접 측정한 결과를 일반화해서 정리했습니다. 테이블명은 모두 **예시**(`tbl_01` ...)입니다.    
+업무 중 직접 측정한 결과를 일반화해서 정리했습니다.    
 공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
 [Clone a table on Databricks](https://docs.databricks.com/aws/en/delta/clone) ·
 [Shallow clone for Unity Catalog tables](https://docs.databricks.com/aws/en/delta/clone-unity-catalog) ·

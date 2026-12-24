@@ -16,7 +16,7 @@ date: 2026-01-07
 last_modified_at: 2026-11-30
 ---
 
-업무 중 정리한 설정 절차를 일반화해서 정리했습니다. 계정·버킷·리소스 이름은 모두 **예시**(`<...>` 자리표시자)입니다.    
+업무 중 정리한 설정 절차를 일반화해서 정리했습니다.    
 **AWS**는 공식 문서(Databricks on AWS)를, **Azure**는 Microsoft Learn 원문(Azure Databricks)을 직접 읽고 정리했습니다. (확인일: AWS 2026-11-20, Azure 원문 재확인 2026-11-30)    
 [Connect to cloud object storage using Unity Catalog](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations) ·
 [S3 storage credential & external location (manual)](https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/s3/s3-external-location-manual) ·

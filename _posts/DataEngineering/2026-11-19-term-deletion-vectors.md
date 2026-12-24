@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deletion-vectors/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-24
 ---
 
 용어 정리 글입니다.    
@@ -106,6 +106,22 @@ purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습�
 2. 그 purge가 끝난 시각 이후를 기준으로 **`VACUUM`** 을 실행해 이전 버전의 파일을 물리적으로 제거
 
 큰 테이블에서 purge 성능을 높이려면 `spark.databricks.delta.reorg.purgeMode`를 `rows`로 설정할 수 있습니다. (기본값 `all`은 모든 Parquet 파일 푸터를 스캔해서 느릴 수 있고, `rows`는 소프트 삭제된 행이 있는 파일만 처리)
+
+# 6-1. Delta Lake(오픈소스) 문서와의 대조 (2026-12-11 확인)
+
+[Delta Lake: Deletion vectors](https://docs.delta.io/latest/delta-deletion-vectors.html)와 대조한 내용입니다. 직접 테스트가 아니라 문서 비교입니다.
+
+| 항목 | Delta Lake 문서 | Databricks 문서와 비교 |
+|---|---|---|
+| 지원 시작 버전 | SCAN 2.3.0, DELETE 2.4.0, UPDATE 3.0.0, MERGE 3.1.0 | Databricks는 Runtime 기준으로 서술 (대응 관계는 확인 필요) |
+| 기본 활성화 | UPDATE와 MERGE는 3.1.0부터 활성화(지원)로 표시. 테이블 속성 `delta.enableDeletionVectors`는 명시적으로 설정 | Databricks: 워크스페이스 설정으로 신규 테이블 자동 활성화 가능 |
+| 프로토콜 업그레이드 | 켜면 업그레이드되어 지원하지 않는 클라이언트는 읽기 불가 | 같음 |
+| 기능 제거 | `DROP FEATURE`는 Delta Lake 4.0.0 이상 (3.0.0부터는 레거시 구현) | Databricks는 Runtime 16.4 LTS 이상 (레거시 14.3 LTS 이상) |
+| 물리 적용 | DV 없는 DML, `OPTIMIZE`, `REORG ... APPLY (PURGE)`. UPDATE·MERGE·OPTIMIZE는 해소를 보장하지 않음 | 같음. Databricks는 auto compaction도 언급 |
+| 물리 삭제 | purge 후 `VACUUM` | 같음 |
+
+- Databricks 문서에만 있는 내용: **파티션 테이블에서 MERGE는 건드린 파일이 작으면 DV 대신 파일을 재작성**할 수 있습니다. (임계값 비공개) 비파티션 테이블이나 리퀴드 클러스터링 테이블은 DV를 씁니다. 확인은 `DESCRIBE HISTORY`의 `numTargetDeletionVectorsAdded`로 합니다.
+- MV 증분 갱신과의 관계: MV 문서는 소스에 DV를 켜면 행 단위 변경이 적게 재작성되어 **변경분이 작게 유지**된다고 안내합니다. 짝이 되는 기능은 [Row tracking](/dataengineering/term-row-tracking/)입니다.
 
 # 7. 제약
 
