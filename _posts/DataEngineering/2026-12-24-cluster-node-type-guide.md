@@ -165,6 +165,14 @@ AWS와 다른 점이 두 가지입니다.
 
 싱글 노드는 한 대의 16 vCPU·64GiB를 **드라이버와 작업이 함께** 씁니다. 큰 작업에서 여유가 적은 이유입니다.
 
+# 8. 관련 용어
+
+| 묶음 | 용어 |
+|---|---|
+| 노드의 자원 | [vCPU와 코어](/dataengineering/term-vcpu-core/), [Instance store와 EBS](/dataengineering/term-instance-store-ebs/) |
+| 구매와 비용 | [Spot](/dataengineering/term-spot-instance/), [DBU](/dataengineering/term-dbu/), [Autoscaling](/dataengineering/term-autoscaling/) |
+| 자원이 모자랄 때 | [Spill](/dataengineering/term-spill/), [OOM](/dataengineering/term-oom/), [Data Skew](/dataengineering/term-data-skew/) |
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
