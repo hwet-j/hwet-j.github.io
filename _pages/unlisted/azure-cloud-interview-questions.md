@@ -8,7 +8,7 @@ sitemap: false
 search: false
 noindex: true
 hidden_category: interview
-interview_order: 18
+interview_order: 103
 excerpt_text: "Azure 리소스 계층, AWS와의 대응, Automation Runbook, Bicep, Databricks Private Link에 대한 면접 질문과 답변 포인트"
 
 author_profile: true
