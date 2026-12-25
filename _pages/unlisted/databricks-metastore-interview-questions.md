@@ -8,7 +8,7 @@ sitemap: false
 search: false
 noindex: true
 hidden_category: interview
-interview_order: 17
+interview_order: 102
 excerpt_text: "메타스토어, 카탈로그 계층, 관리형·외부 테이블, Hive metastore 관련 면접 질문과 답변 포인트"
 
 author_profile: true

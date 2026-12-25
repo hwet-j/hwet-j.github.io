@@ -118,4 +118,5 @@ SELECT * FROM SALES.ORDERS VERSION AS OF 11;   -- 새로 생긴 행
 
 ---
 
-이전: [Q14. Databricks CI/CD와 Declarative Automation Bundles](/dataengineering/interview-cicd-bundles/)
+이전: [Q14. Databricks CI/CD와 Declarative Automation Bundles](/dataengineering/interview-cicd-bundles/)    
+다음: [Q16. 데이터 파이프라인을 설계해 보세요](/dataengineering/interview-pipeline-design/)
