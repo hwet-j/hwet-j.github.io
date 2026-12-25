@@ -29,7 +29,7 @@ last_modified_at: 2026-12-23
 
 # 0. 이 글을 읽기 전에
 
-상세 설명은 [MV Full Recompute 사례](/dataengineering/databricks-mv-full-recompute-cases/) 글에 있습니다. 경험 부분은 직접 작성해야 합니다.
+상세 설명은 [MV Full Recompute 사례](/dataengineering/databricks-mv-full-recompute-cases/) 글에 있습니다.
 
 # 1. 질문과 답변 포인트
 
@@ -93,14 +93,6 @@ last_modified_at: 2026-12-23
 ## Q10. 증분을 위해 소스 테이블에 켜 두는 설정은?
 
 - Row tracking과 Deletion vectors를 권장합니다. 레거시 Change Data Feed는 켤 필요가 없다고 문서가 설명합니다.
-
-# 2. 경험 질문
-
-| 질문 | 답변 구성 |
-|---|---|
-| MV가 전체 재계산되던 문제를 해결한 경험은? | [본인 작성: 증상, 원인 확인 방법(이벤트 로그), 선택한 방안, 결과 수치] |
-| 방안 1~4 중 무엇을 골랐고 이유는? | [본인 작성: 소급 반영 요구, 도착 순서, 비용] |
-| 운영에서 증분 여부를 어떻게 모니터링하나? | [본인 작성] |
 
 # 이 글의 근거
 
