@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-auto-loader/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -69,7 +69,7 @@ df = (spark.readStream.format("cloudFiles")
 |---|---|
 | 스토리지 | Amazon S3(`s3://`), ADLS(`abfss://`), GCS(`gs://`), **Unity Catalog 볼륨**(`/Volumes/`), Azure Blob(`wasbs://`, 레거시 WASB 드라이버는 **deprecated**) |
 | 파일 형식 | JSON, CSV, XML, PARQUET, AVRO, ORC, TEXT, BINARYFILE (지원하는 **압축** 형식도 읽음) |
-| 베타 | 파일을 **FILE 참조**로 수집(문서·이미지 등) |
+| FILE 참조 | 문서·이미지 등을 `FILE` 타입 참조로 수집 (Databricks SQL, DBR 19 이상) |
 
 # 5. 새 파일을 어떻게 발견하나: 파일 감지 모드
 
@@ -84,7 +84,7 @@ Auto Loader에는 새 파일을 알아내는 방법이 두 가지 있습니다.
 - 모드를 **재시작 사이에 바꿔도 exactly-once가 유지**됩니다. 볼륨으로 이전해도 마찬가지입니다.
 - **파일 이벤트 기반 알림**의 지원 범위: S3·ADLS·GCS는 **DBR 14.3 LTS 이상**, Azure Blob Storage는 **미지원**.
 - ⚠️ **어떤 모드에서도 파일을 발견·처리하는 순서는 보장되지 않습니다.** 순서가 뒤바뀐 도착을 견디게 설계하세요.
-- 알림은 **최소 한 번** 전달되지만 파일이 **누락될 수 있어서**, `cloudFiles.backfillInterval`(예: `1 day`)로 **주기적 백필(비동기 디렉터리 리스팅)** 을 돌려 놓친 파일을 찾을 수 있습니다. 이 간격은 **기본값이 없고**, 디렉터리 리스팅과 파일 이벤트 없는 알림 모드에서는 **설정해야만** 백필이 돕니다.
+- 알림은 **최소 한 번** 전달되지만 파일이 **누락될 수 있어서**, `cloudFiles.backfillInterval`(예: `1 day`)로 **주기적 백필(비동기 디렉터리 리스팅)** 을 돌려 놓친 파일을 찾을 수 있습니다. 이 간격은 **기본값이 없고**, 디렉터리 리스팅과 파일 이벤트 없는 알림 모드에서는 **설정해야만** 백필이 돕니다. **file events 모드에서는 이 옵션을 지원하지 않습니다.** 스트림이 수집하는 동안 Databricks가 약 24시간마다 자동으로 백필합니다.
 
 # 6. 자주 쓰는 옵션
 

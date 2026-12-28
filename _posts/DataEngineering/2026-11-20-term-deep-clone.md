@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deep-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -70,7 +70,7 @@ DeltaTable.forName(spark, "main.demo.tbl_src").clone(target="main.demo.tbl_copy"
 
 ## 직접 측정에서 본 경향 (소규모)
 
-크기 50~450MB, 16개 테이블을 측정한 결과 **Deep 시간은 크기보다 파일 개수에 비례**했습니다. (R² 0.96 vs 0.03, 1회 측정, 이상치 2개 제외, 소규모 한정) 자세한 내용은 *Deep Clone vs Shallow Clone* 글을 참고하세요.
+크기 50~450MB, 16개 테이블을 측정한 결과 **Deep 시간은 크기보다 파일 개수에 비례**했습니다. (이상치 3개를 뺀 R² 0.97 vs 0.02, 전체로는 0.40 vs 0.06, 1회 측정, 이상치 2개 제외, 소규모 한정) 자세한 내용은 *Deep Clone vs Shallow Clone* 글을 참고하세요.
 
 # 5. 증분 동기화 (기존 타깃에 다시 CLONE)
 

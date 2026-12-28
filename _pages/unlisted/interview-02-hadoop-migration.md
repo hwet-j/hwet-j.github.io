@@ -65,7 +65,7 @@ last_modified_at: 2026-12-24
 
 ## 3-1. 데이터 옮기기
 
-- HDFS의 파일을 객체 스토리지로 복사합니다. 도구는 환경에 따라 DistCp나 클라우드 전송 서비스를 씁니다. (일반적인 방식, 확인 필요)
+- HDFS의 파일을 객체 스토리지로 복사합니다. 도구는 환경에 따라 DistCp(Amazon EMR은 S3DistCp)나 AWS DataSync 같은 클라우드 전송 서비스를 씁니다.
 - Parquet 테이블은 Delta로 바꿉니다. 제자리 변환은 `CONVERT TO DELTA`입니다.
 
 ```sql
@@ -109,7 +109,7 @@ CONVERT TO DELTA parquet.`s3://<bucket>/sales/orders` PARTITIONED BY (order_dt S
 
 **Q. 검증은 어떻게?** 건수, 숫자 컬럼 합계, 키 중복, 샘플 행 비교, 업무 리포트 결과 비교 순으로 합니다.
 
-**Q. 데이터가 수백 TB라 네트워크가 느리면?** 전용 회선이나 물리 전송 장비를 검토합니다. (일반적인 선택지, 확인 필요)
+**Q. 데이터가 수백 TB라 네트워크가 느리면?** 전용 회선과 온라인 전송 서비스(AWS DataSync는 HDFS 지원)를 먼저 검토합니다. 물리 전송 장비인 AWS Snowball Edge는 신규 고객에게 제공되지 않아, 필요하면 AWS Data Transfer Terminal이나 파트너 솔루션을 확인합니다.
 
 # 8. 스스로 점검
 

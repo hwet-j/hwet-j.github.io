@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-ssh-reverse-tunnel/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -89,7 +89,7 @@ OPTIONS (
 ```
 
 - **Classic 컴퓨트**: 프록시 hub VPC와 Databricks 워크스페이스 VPC 간 **peering이 활성**인지 확인 후, 로드 밸런서 프런트엔드 **사설 IP**로 연결.
-- **Serverless 컴퓨트**: 계정 콘솔에서 **NCC를 만들고 private endpoint rule**을 추가(서비스 리소스 ID 입력).
+- **Serverless 컴퓨트**: 계정 콘솔에서 **NCC를 만들고 private endpoint rule**을 추가(서비스 리소스 ID 입력). 연결의 호스트에는 **private endpoint 규칙에 적은 도메인 이름**을 넣습니다. UI의 **Test Connection은 동작하지 않으므로** 쿼리를 실행해 확인합니다.
 
 # 6. 이 방식이 맞는 경우
 

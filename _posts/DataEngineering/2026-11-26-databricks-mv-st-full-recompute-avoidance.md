@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-mv-st-full-recompute-avoidance/
 
 date: 2026-11-26
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26)    
@@ -42,7 +42,7 @@ last_modified_at: 2026-11-26
 
 | 구분 | 무엇 | 언제 생기나 | 영향 |
 |---|---|---|---|
-| **MV 전체 재계산(FULL_RECOMPUTE)** | 갱신 때 **증분이 불가능해** 쿼리를 처음부터 다시 계산 | 비결정적 함수, 서버리스 아님, 비용 모델 거부 등 | **오류 없이 조용히** 폴백. 비용·시간 증가 |
+| **MV 전체 재계산(COMPLETE_RECOMPUTE)** | 갱신 때 **증분이 불가능해** 쿼리를 처음부터 다시 계산 | 비결정적 함수, 서버리스 아님, 비용 모델 거부 등 | **오류 없이 조용히** 폴백. 비용·시간 증가 |
 | **ST full refresh** | **테이블을 비우고 체크포인트를 초기화**해 스트림을 처음부터 재처리 | **명시적으로** 실행하거나, 호환 안 되는 변경 후 필요 | 소스 보존 기간을 넘긴 데이터는 **복구 불가**일 수 있음 |
 
 - MV는 **"항상 올바른 결과"** 를 위해 필요하면 전체 재계산합니다. 반대로 **ST는 "처리한 행은 다시 안 본다"** 가 원칙이라 같은 조인도 거동이 다릅니다. (3·7장)
@@ -229,7 +229,7 @@ def daily_customer_revenue():
 | 조건이 **소스 테이블의 기본 컬럼**을 참조 | 집계·윈도우 결과 컬럼에 대한 조건은 푸시다운 불가 → `CANNOT_PUSH_PREDICATE` |
 | 조건이 **결정적** | `rand()` 등은 증분 비활성 → `REPLACE_WHERE_NOT_DETERMINISTIC` |
 | 윈도우 안에서 **외부 DML 없음** | 있으면 `EXTERNAL_CHANGE_IN_REPLACE_WINDOW` |
-| 조건 **확장 시** | 1회 전체 재계산 (`REPLACE_WHERE_BACKFILL` 등) |
+| 조건 **확장 시** | 1회 전체 재계산 (`STALE_TARGET_DATA_IN_WINDOW`) |
 | **조건 컬럼을 GROUP BY에 포함** | 안 넣으면 소스를 **전체 스캔** |
 | **조건 컬럼을 조인 키에 포함** | 안 넣으면 그 조인 테이블이 **매 갱신 전체 스캔** |
 

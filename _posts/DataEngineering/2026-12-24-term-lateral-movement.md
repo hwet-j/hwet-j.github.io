@@ -8,7 +8,7 @@ tags:
   - Ransomware
 toc: true
 toc_sticky: true
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 확인일: 2026-12-24    
@@ -42,5 +42,4 @@ last_modified_at: 2026-12-24
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
-| 도구·모드의 동작 | 공식 문서 | 위 링크 (직접 테스트 아님) |
 | 정의와 비교 | 일반적인 설명 | 단순화한 정리 |

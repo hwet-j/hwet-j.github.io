@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-mv-full-recompute-cases/
 
 date: 2026-07-09
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -56,7 +56,7 @@ Lakeflow 파이프라인(SDP)에서 Streaming Table(ST)을 Bronze, Materialized 
 | 적격성(Eligibility) | 쿼리 구조가 증분 갱신을 지원하는가 | `EXPLAIN CREATE MATERIALIZED VIEW` |
 | 선택(Choice) | 매 refresh마다 비용 모델이 증분과 전체 재계산 중 싼 쪽을 고름 | 이벤트 로그 `planning_information` |
 
-- 적격이어도 변경량이 크면 비용 모델이 `FULL_RECOMPUTE`를 고를 수 있습니다. 반대로 `EXPLAIN`에서 **증분 불가**로 나오면 AUTO 정책에서는 항상 전체 재계산입니다.
+- 적격이어도 변경량이 크면 비용 모델이 `COMPLETE_RECOMPUTE`를 고를 수 있습니다. 반대로 `EXPLAIN`에서 **증분 불가**로 나오면 AUTO 정책에서는 항상 전체 재계산입니다.
 - 서버리스가 아닌 컴퓨트에서는 증분 갱신 자체가 없고 매번 전체 재계산입니다. (공식 문서)
 
 # 3. 사례 1: Dimension이 바뀌는 LEFT OUTER JOIN
@@ -75,7 +75,7 @@ Source (Streaming Table) --LEFT OUTER JOIN--> MV (Silver) --> downstream tables
 
 ## 3-2. 원인에 대한 정리
 
-사용자 분석은 다음과 같습니다.
+제 분석은 다음과 같습니다.
 
 1. 오른쪽에 새 행이 들어오면, 이전에 NULL이던 왼쪽 행이 이제 매칭될 수 있다.
 2. 시스템이 기존 결과가 무효화될 수 있다고 본다.
@@ -96,7 +96,7 @@ Source (Streaming Table) --LEFT OUTER JOIN--> MV (Silver) --> downstream tables
 
 | 방안 | 방법 | 장점 | 단점 |
 |---|---|---|---|
-| 1. MV 유지, Dimension 갱신 주기 축소 | MERGE 주기 10분 → 1일 1회 | 구조 변경 없음 | 하루 1회 전체 재계산은 남음. 전체 재계산 144회/일 → 1회/일 (사용자 계산) |
+| 1. MV 유지, Dimension 갱신 주기 축소 | MERGE 주기 10분 → 1일 1회 | 구조 변경 없음 | 하루 1회 전체 재계산은 남음. 전체 재계산 144회/일 → 1회/일 (직접 계산) |
 | 2. Streaming Table로 전환 (Stream-Static Join) | `STREAM(source) LEFT JOIN dimension` | cascade 차단, 새 행만 처리 | 이미 처리된 행은 소급 갱신 안 됨 |
 | 3. Stream-Stream Join | 양쪽 STREAM | 소급 가능성 | 워터마크 기반 시간 범위 필수, Dimension lookup 패턴에는 부적합 |
 | 4. 하이브리드 | 메인은 ST, NULL 행만 주기적 보정 배치 | cascade 차단과 정합성 | 구조 복잡, 보정 로직 별도 관리 |
@@ -157,7 +157,7 @@ LIMIT 20;
 - `DROP` 후 `CREATE`도 문서에 직접 서술은 없고 같은 계열이라는 추정입니다. (확인 필요)
 - **Overwrite의 경우**: `INSERT OVERWRITE`, `replaceWhere`, 동적 파티션 Overwrite는 값이 같아도 행을 새 ID로 다시 써서 전부 변경분이 됩니다. 이때 **항상 전체 재계산을 한다는 서술은 문서에 없고**, 변경분이 커져서 비용 모델이 전체 재계산을 택하기 쉽다는 의미입니다. 반면 `CREATE OR REPLACE TABLE`은 문서가 "다음 refresh는 변경 행 수와 상관없이 전체 재계산(`QUERY_FINGERPRINT_CHANGED`)"이라고 명시합니다.
 - 정리하면 "전체 재계산 확정"보다는 **"변경분이 커져 비용 모델이 전체 재계산을 택할 가능성이 매우 높다"** 로 이해하는 편이 문서와 맞습니다.
-- Streaming Table이 Overwrite되는 소스를 읽을 때는 업데이트·삭제 커밋 때문에 스트림이 실패합니다(앞 글의 `skipChangeCommits` 설명 참조). 이 글에서 새로 확인한 내용은 아닙니다. (확인 필요)
+- Streaming Table이 Overwrite되는 소스를 읽을 때는 업데이트·삭제 커밋 때문에 스트림이 실패합니다(앞 글의 `skipChangeCommits` 설명 참조). (공식 문서)
 
 ## 4-3. 대응
 
@@ -199,14 +199,16 @@ WHEN NOT MATCHED BY SOURCE THEN DELETE   -- 소스가 전체 스냅샷일 때만
 ```
 
 - 공식 문서는 `hash`, `xxhash64`, `concat_ws`가 NULL을 건너뛰어 서로 다른 행이 같은 값이 될 수 있다고 경고합니다. 컬럼을 직접 null-safe 비교하거나 `sha2(to_json(struct(...)), 256)`을 쓰라고 안내합니다.
-- 소스가 전체 Overwrite라도 MERGE에서 **실제 바뀐 행만** 안정 테이블에 기록되므로 다운스트림이 증분 처리를 이어갑니다. (사용자 설계, 문서의 MERGE 권장과 일치)
+- 소스가 전체 Overwrite라도 MERGE에서 **실제 바뀐 행만** 안정 테이블에 기록되므로 다운스트림이 증분 처리를 이어갑니다. (제 설계, 문서의 MERGE 권장과 일치)
 
 ```sql
 -- Pipeline은 안정 테이블을 소스로 사용
-CREATE OR REFRESH STREAMING TABLE bronze_sales
-AS SELECT *, current_timestamp() AS ingested_at
-FROM STREAM(staging.sales_stable);
+CREATE OR REFRESH MATERIALIZED VIEW bronze_sales
+AS SELECT event_date, customer_id, amount
+FROM staging.sales_stable;
 ```
+
+- 안정 테이블은 MERGE로 행이 수정·삭제되므로 **Streaming Table의 일반 소스로는 쓸 수 없습니다.** 스트림은 수정·삭제 커밋을 만나면 실패합니다. Streaming Table을 유지해야 한다면 변경 데이터 피드를 켜고 AUTO CDC로 받습니다. `skipChangeCommits`는 실패를 막지만 수정된 내용이 전달되지 않습니다.
 
 ## 4-5. 단순화: ST를 빼고 MV-only
 
@@ -220,7 +222,7 @@ WHERE customer_id IS NOT NULL AND event_date IS NOT NULL;
 ```
 
 - 문서의 주의: 소스를 처리 후 삭제·아카이브하거나 이력이 없는 소스(Kafka, Auto Loader 수집)는 **MV가 아니라 Streaming Table** 대상입니다. MV는 전체 재계산에도 견디는 소스여야 합니다.
-- 파이프라인이 뷰를 참조하고 그 뷰의 원본 테이블이 Overwrite되면 같은 문제가 생기며, `STREAM()`은 뷰를 직접 읽을 수 없으므로 MERGE 격리를 씁니다. (뷰 직접 STREAM 불가는 확인 필요)
+- 파이프라인이 뷰를 참조하고 그 뷰의 원본 테이블이 Overwrite되면 같은 문제가 생기므로 MERGE 격리를 씁니다. Unity Catalog에 등록된 뷰는 DBR 14.3 LTS 이상에서 스트림으로 읽을 수 있지만(원본은 Delta, `SELECT`·`WHERE`·`UNION ALL`만 가능), 원본이 Overwrite되면 스트림이 실패하는 점은 같습니다.
 
 # 5. 사례 3: current_date()의 위치
 
@@ -297,7 +299,7 @@ Spark 마이그레이션 가이드에서 확인한 필터 관련 사실:
 
 ## 5-4. 워터마크 ST 조인 쿼리의 경우
 
-사용자 FAQ의 예(ST 두 개를 워터마크로 LEFT JOIN)는 **Streaming Table**이므로 MV 증분 갱신이 아니라 **ST의 체크포인트 기반 증분 처리**가 적용됩니다. `WHERE _partition_date >= '2026-04-01'`처럼 **문자열 리터럴 비교**는 결정적이라 문제가 없고, 이 ST 위에 MV 집계를 얹을 때 `current_date()` 위치만 주의하면 됩니다.
+예를 들어 워터마크로 조인하는 경우(ST 두 개를 워터마크로 LEFT JOIN)는 **Streaming Table**이므로 MV 증분 갱신이 아니라 **ST의 체크포인트 기반 증분 처리**가 적용됩니다. `WHERE _partition_date >= '2026-04-01'`처럼 **문자열 리터럴 비교**는 결정적이라 문제가 없고, 이 ST 위에 MV 집계를 얹을 때 `current_date()` 위치만 주의하면 됩니다.
 
 # 6. 증분 설계 패턴: ST → MV 체인
 
@@ -314,7 +316,7 @@ Source Delta table
 | Bronze (ST) | 체크포인트 | 마지막 offset 이후 새 데이터만 읽음 |
 | Silver (MV) | `ROW_BASED` | 추가·변경된 행만 반영 |
 | Gold 일별 (MV) | `GROUP_AGGREGATE` | 변경된 그룹만 부분 집계 후 병합 |
-| Gold Rolling (MV) | `ROW_BASED` 또는 `FULL_RECOMPUTE` | 비용 모델이 판단 |
+| Gold Rolling (MV) | `ROW_BASED` 또는 `COMPLETE_RECOMPUTE` | 비용 모델이 판단 |
 
 설계 원칙:
 
@@ -359,7 +361,7 @@ LIMIT 10;
 
 | 기법 | 증분 여부 |
 |---|---|
-| `FULL_RECOMPUTE` | 아님 |
+| `COMPLETE_RECOMPUTE` | 아님 |
 | `NO_OP` | 변경 없음, 갱신 안 함 |
 | `ROW_BASED`, `PARTITION_OVERWRITE`, `WINDOW_FUNCTION`, `APPEND_ONLY`, `GROUP_AGGREGATE`, `GENERIC_AGGREGATE` | 증분 |
 
@@ -399,8 +401,8 @@ AS SELECT ...;
 | 물리 적용 | OPTIMIZE, REORG ... APPLY (PURGE), DV 없는 DML이 파일을 재작성. UPDATE·MERGE·OPTIMIZE는 DV 해소를 보장하지 않음 | auto compaction도 재작성을 유발. 다 지우려면 PURGE 후 VACUUM | |
 
 - **MERGE가 항상 DV를 쓰는 것은 아닙니다.** Databricks 문서: 파티션 테이블에서 MERGE는 건드린 파일이 작으면 DV 대신 **파일을 다시 쓰는** 쪽을 고를 수 있습니다(임계값 비공개). 파일이 작으면 변경이 적어도 많이 재작성됩니다. 비파티션 테이블(리퀴드 클러스터링 포함)에서는 DV를 씁니다. 확인은 `DESCRIBE HISTORY`의 MERGE 행에서 `numTargetDeletionVectorsAdded`, `numTargetFilesRemoved`, `numTargetRowsCopied`를 비교합니다.
-- 사용자 샘플의 `ALTER TABLE prod.sales_log SET TBLPROPERTIES (delta.enableDeletionVectors = true, delta.enableRowTracking = true, ...)`는 일반 Delta 테이블에는 맞는 방법입니다. 다만 **Bronze ST나 중간 MV에는 `ALTER`로 DV를 켤 수 없고** CREATE 때 지정해야 합니다.
-- **Row tracking은 자동으로 켜지지 않습니다.** Delta 문서와 Databricks 문서 모두 Delta 테이블에서는 **명시적으로 켜야 한다**고 서술하고(Apache Iceberg v3 테이블만 기본 포함), 업무에서도 같았습니다. MV 문서도 **모든 MV 소스 테이블**에 켜도록 권장하므로, 소스가 다른 ST·MV라면 그 테이블에도 설정이 필요합니다. ST·MV에는 **CREATE 때 지정해도 되고, 생성 후에 적용하는 것도 가능**한 것으로 알고 있고, 업무에서도 그렇게 썼습니다. 다만 생성 후 적용하는 명령이 `ALTER`인지는 정확히 기억나지 않고, 문서에서도 확인하지 못했습니다. DV는 ST·MV에 `ALTER`가 안 된다고 문서에 명시돼 있어 둘이 다르다는 점에 주의합니다. (명령어는 확인 필요)
+- 제가 쓴 `ALTER TABLE prod.sales_log SET TBLPROPERTIES (delta.enableDeletionVectors = true, delta.enableRowTracking = true, ...)`는 일반 Delta 테이블에는 맞는 방법입니다. 다만 **Bronze ST나 중간 MV에는 `ALTER`로 DV를 켤 수 없고** CREATE 때 지정해야 합니다.
+- **Row tracking은 만든 방법에 따라 기본값이 다릅니다.** DBR 17.2 이상에서 새로 만든 Unity Catalog 관리형 Delta 테이블과 Unity Catalog 파이프라인이 만든 MV·ST에는 기본으로 켜집니다. 그 밖의 Delta 테이블(이전 런타임에서 만든 테이블, 외부 테이블 등)은 `delta.enableRowTracking = true`로 직접 켜야 하고, 제 업무 환경도 이 경우였습니다. 기존 관리형 테이블은 자동 업그레이드로 켜질 수도 있으니 `SHOW TBLPROPERTIES`로 확인합니다. MV 문서는 **모든 MV 소스 테이블**에 켜도록 권장합니다. ST·MV에는 **CREATE 때 지정해도 되고, 생성 후에 적용하는 것도 가능**한 것으로 알고 있고, 업무에서도 그렇게 썼습니다. 다만 생성 후 적용하는 명령이 `ALTER`인지는 정확히 기억나지 않고, 문서에서도 확인하지 못했습니다. DV는 ST·MV에 `ALTER`가 안 된다고 문서에 명시돼 있어 둘이 다르다는 점에 주의합니다. (명령어는 확인 필요)
 - 사례 1의 Dimension처럼 **MERGE로 갱신하는 테이블**은 row tracking으로 행 ID가 유지되어 변경분이 "변경된 행"으로 정확히 잡힙니다. 반대로 `INSERT OVERWRITE`는 같은 값이어도 전 행이 새 ID를 받습니다. (Delta 문서는 MERGE·UPDATE 때의 ID 유지만 서술)
 - 서버리스 파이프라인과 Runtime 요건: row tracking은 Runtime 14.0 이상, DV 쓰기 최적화는 14.3 LTS 이상입니다. 이 사례의 실제 런타임 버전은 기록이 없습니다.
 
@@ -442,14 +444,15 @@ AS SELECT ...;
 | stream-static 조인은 stateful 아님, stream-stream outer 조인은 워터마크·시간 조건 필요, Spark의 비결정적 필터 푸시다운 변경 | 공식 문서 | Spark Structured Streaming 가이드, SQL 마이그레이션 가이드 (직접 테스트 아님) |
 | WHERE 예외 규칙이 Spark가 아닌 MV 엔진의 규칙이라는 구분, 그 이유 설명 | 추정 | Spark 문서에는 해당 규칙이 없음 (확인 필요) |
 | Row tracking 행 ID 유지·버전·활성화 조건, 프로토콜·크기·Clone·CDF 제한, DV 동작·지원 버전·물리 적용·MERGE의 DV 선택 | 공식 문서 | Delta Lake 문서, Databricks 문서 (직접 테스트 아님) |
-| Row tracking은 Delta 테이블에서 자동으로 켜지지 않고 명시 설정 필요 | 공식 문서 + 직접 확인 | Delta·Databricks Row tracking 문서("must explicitly enable"), 직접 확인 (직접 테스트 아님) |
-| ST·MV에 row tracking은 CREATE 때 지정하거나 생성 후에도 적용 가능 | 업무 경험 | 생성 후 적용 명령, 환경, 런타임 버전은 기록 없음 (기록 권장) |
+| Row tracking 기본값(DBR 17.2 이상의 새 UC 관리형 테이블, UC 파이프라인의 MV·ST는 켜짐, 그 밖은 명시 설정) | 공식 문서 + 업무 경험 | Databricks Row tracking 문서 (직접 테스트 아님) |
+| ST·MV에 row tracking은 CREATE 때 지정하거나 생성 후에도 적용 가능 | 업무 경험 | 생성 후 적용 명령, 환경, 런타임 버전은 기록 없음 |
 | row tracking 제거 방식 차이(Delta OSS와 Databricks 문서) | 추정 | 확인하지 못함 (확인 필요) |
-| 사례 1의 구조, 증상, 수치(수십억 행, 10분, 약 300행, 144회/일), 4가지 방안 | 업무 경험 | 작업 중 관찰한 내용. 실측 로그와 런타임 버전은 기록 없음 (기록 권장) |
+| 사례 1의 구조, 증상, 수치(수십억 행, 10분, 약 300행, 144회/일), 4가지 방안 | 업무 경험 | 작업 중 관찰한 내용. 실측 로그와 런타임 버전은 기록 없음 |
 | 사례 1 원인이 "오른쪽 변경이면 항상 전체 재계산" | 추정 | 문서에 없음. 이벤트 로그로 확인 필요 |
 | 사례 2, 3의 증상과 설계 의견 | 업무 경험 | 재현 테스트 결과 기록 없음 |
 | 복제본의 행 ID 불일치(Clone은 별도 이력) | 공식 문서 | Databricks Row tracking 문서 (직접 테스트 아님) |
-| `DROP`+`CREATE`, Shallow Clone 재생성의 영향, 뷰 직접 STREAM 불가, 소스 Overwrite 시 ST 거동 | 추정 | 직접 확인하지 못함 (확인 필요) |
+| `DROP`+`CREATE`, Shallow Clone 재생성의 영향 | 추정 | 직접 확인하지 못함 (확인 필요) |
+| 뷰를 스트림으로 읽는 조건, 소스가 수정·삭제·Overwrite될 때 스트림 실패 | 공식 문서 | Unity Catalog 스트리밍, Delta 스트리밍 문서 (직접 테스트 아님) |
 | calendar MV의 `NO_OP` 동작, `operation` 표기 값 | 추정 | 확인하지 못함 (확인 필요) |
 
 # 12. 한 줄 정리

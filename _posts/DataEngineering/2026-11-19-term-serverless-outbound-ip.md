@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-serverless-outbound-ip/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -24,7 +24,7 @@ last_modified_at: 2026-11-19
 
 # 0. 이 글을 읽기 전에
 
-서버리스 컴퓨트로 **방화벽이 있는 외부 서버(SFTP, DB 등)** 에 접속하려면, 서버 쪽 방화벽이 **Databricks의 접속 IP를 허용**해야 합니다. 이 글은 그 IP를 **어디서 얻고, 어떻게 관리하는지**를 다룹니다. (AWS 문서 기준, 해당 기능은 문서에서 **Public Preview**로 표기)
+서버리스 컴퓨트로 **방화벽이 있는 외부 서버(SFTP, DB 등)** 에 접속하려면, 서버 쪽 방화벽이 **Databricks의 접속 IP를 허용**해야 합니다. 이 글은 그 IP를 **어디서 얻고, 어떻게 관리하는지**를 다룹니다. (AWS 문서 기준, 2026-11-23 **GA**)
 
 # 1. 한 줄 정의
 
@@ -87,7 +87,7 @@ last_modified_at: 2026-11-19
 # 8. 한 줄 정리
 
 - 서버리스가 외부 서버에 접속할 때 쓰는 **공인 IP 대역은 Databricks가 `ip-ranges.json`으로 게시**한다. (`service=Databricks`, `type=outbound`, 내 리전·플랫폼으로 필터 → `ipv4Prefixes`)
-- **IP는 바뀌므로 허용 목록을 자동으로 갱신**해야 한다. (게시 ≤30일 주기, 활성화 ≥60일 뒤)
+- **IP는 바뀌므로 허용 목록을 자동으로 갱신**해야 한다. (게시는 잦아야 30일에 한 번, 활성화는 빠르면 게시 60일 뒤)
 - 옛 **stable IP는 폐기**되었다.
 - **사설망 전용 연결**이 필요하면 IP 허용이 아니라 **Private Link**를 쓴다.
 

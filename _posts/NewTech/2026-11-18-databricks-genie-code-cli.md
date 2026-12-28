@@ -15,7 +15,7 @@ tech_status: GA
 permalink: /newtech/databricks-genie-code-cli/
 
 date: 2026-11-18
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 Databricks 공식 문서와 릴리스 노트를 확인해 정리했습니다. (확인일: 2026-12-11) 직접 테스트한 내용은 없습니다.    
@@ -32,7 +32,7 @@ Databricks 공식 문서와 릴리스 노트를 확인해 정리했습니다. (�
 | 한 줄 요약 | 로컬 터미널에서 실행하는 Databricks 전용 코딩 에이전트. 로컬 파일을 읽고 고치며 Databricks CLI로 데이터 탐색과 자산 배포를 수행 |
 | 상태 | **GA** (2026-11-18 릴리스 노트). 2026-10-06에 Beta로 공개됨 |
 | 버전·런타임·리전 | Unity Catalog 활성화, Partner-powered AI features(계정과 워크스페이스) 필요. 인증과 과금에 Databricks CLI 프로필 사용. macOS, Linux, Windows 지원. Designated Service이며 리전·Geo 설정에 따라 사용 불가 (일부 리전 제외: Azure West Central US, Qatar Central, AWS Jakarta, 정부 리전) |
-| 제공 주체·요금 | Databricks. Genie pay-as-you-go 요금. 사용자별 월 무료 사용량 공유. 구체 단가는 요금 페이지 참조 (이 글에서 확인하지 못함) |
+| 제공 주체·요금 | Databricks. Genie pay-as-you-go 요금. 사용자별 월 무료 사용량 공유. 사람 사용자마다 월 150 DBU 무료(US East 기준 $10.50) |
 | 확인일 | 2026-12-11 |
 
 # 2. 왜 나왔나
@@ -134,7 +134,8 @@ genie mcp add <server-name> --url <server-url> --bearer-token-env-var <env-var-n
 
 **청구**
 
-- 선택한 Databricks CLI 프로필의 Databricks 계정으로 청구되며, Genie Code와 같은 Genie pay-as-you-go 요금입니다. 사용자별 월 무료 사용량은 Genie 제품과 공유합니다.
+- 선택한 Databricks CLI 프로필의 Databricks 계정으로 청구되며, Genie Code와 같은 Genie pay-as-you-go 요금입니다. 사용자별 월 무료 사용량(150 DBU)은 Genie 제품과 공유합니다. Auto 같은 기본 모드가 아니라 **특정 모델을 직접 고르면** 그 모델 정가의 1.2배로 청구되고 무료 사용량도 적용되지 않습니다.
+- 인증은 `databricks auth login`으로 만든 **OAuth U2M 프로필만** 지원합니다. M2M과 개인 액세스 토큰(PAT)은 쓸 수 없어 무인 자동화에는 맞지 않습니다.
 - 예산은 다른 Genie 제품과 같은 Genie 예산으로 관리자가 관리합니다. 사용량은 `system.billing.usage`에서 `usage_metadata.genie.surface = 'GENIE_CODE_CLI'`로 조회합니다.
 - Genie One과 Genie Agents는 2027-01-31까지 사용자(사람) 사용이 무료입니다. 서비스 프린시펄(자동화용 계정)은 제외되어 청구됩니다. Genie Code CLI에는 해당하지 않습니다. 출처: Genie Code 문서(Azure Databricks) 상단 Note, 다른 클라우드 문서는 확인하지 못함(확인 필요).
 - Genie One 사용 중 Genie Code가 함께 동작하는 경우의 청구 방식은 문서에 없습니다(확인 필요). `system.billing.usage`의 `usage_metadata.genie.surface`로 직접 확인할 수 있습니다.
@@ -147,7 +148,7 @@ genie mcp add <server-name> --url <server-url> --bearer-token-env-var <env-var-n
 | 1 | GA 2026-11-18, Beta 2026-10-06 | 공식 블로그·릴리스 노트 | Azure Databricks 릴리스 노트 2026년 11월, 10월 |
 | 2 | 구성요소, 요구사항, 설치, 스킬, MCP, 지역 제약, 과금, FAQ | 공식 문서 | Genie Code CLI 문서 (직접 테스트 아님) |
 | 3 | Genie Code의 pay-as-you-go 시작일 | 공식 문서 | Genie Code 문서 |
-| 4 | 구체 요금, 무료 사용량 크기 | 확인 불가 | 이 글에서 확인하지 못함 |
+| 4 | 무료 사용량 150 DBU, 특정 모델 1.2배 | 공식 요금 페이지 | Genie 요금 페이지 (2026-12-28 확인) |
 | 4-1 | 호스팅 제공자(Azure OpenAI 또는 Databricks-hosted), 모델명 비공개 | 공식 문서 | Partner-powered AI features 문서 (Azure Databricks 기준, AWS 문서는 읽지 못함) |
 | 4-3 | Genie One·Agents 무료 기간(~2027-01-31), 청구·예산·시스템 테이블 | 공식 문서 | Genie Code, Genie Code CLI 문서 |
 | 4-4 | 요구사항, 지역 제약, Genie One·Agents 무료 기간 | 공식 문서 | 2026-12-24 재확인 |

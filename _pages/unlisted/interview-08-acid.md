@@ -74,12 +74,14 @@ table/
 | UPDATE·DELETE·MERGE 끼리 | 충돌할 수 있음 |
 | OPTIMIZE(압축)와 UPDATE·DELETE·MERGE | 충돌할 수 있음 |
 
-충돌을 줄이려면 조건에 **파티션·범위를 명시**해 서로 다른 파일을 건드리게 하고, 재시도를 둡니다.
+위 표는 오픈소스 Delta 기준입니다. Databricks에서 파티션이 없고 deletion vector가 켜진 테이블(DBR 14.3 LTS 이상)은 **행 단위로 충돌을 판단**합니다. 같은 행을 바꿀 때만 충돌하고, `OPTIMIZE`는 `ZORDER BY`를 쓸 때만 충돌할 수 있습니다.
+
+충돌을 줄이려면 작업마다 **건드리는 행 범위를 나누고** 재시도를 둡니다. 행 단위 판단을 쓸 수 없는 테이블은 파티션 조건을 명시합니다.
 
 # 5. 격리 수준
 
 - 읽기는 **snapshot isolation**: 시작 시점의 버전을 봅니다.
-- 쓰기는 기본 **WriteSerializable**입니다. 더 강한 `Serializable`로 바꿀 수도 있습니다. (확인 필요)
+- 쓰기는 기본 **WriteSerializable**입니다. 더 강한 격리가 필요하면 테이블 속성 `delta.isolationLevel`을 `Serializable`로 바꿉니다.
 
 # 6. 트랜잭션 범위
 

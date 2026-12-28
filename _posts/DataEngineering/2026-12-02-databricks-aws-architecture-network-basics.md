@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-aws-architecture-network-basics/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
@@ -108,7 +108,8 @@ Databricks와 AWS를 함께 쓰는 환경에서 일하는데, 다음 용어들�
 | ③ | Serverless compute plane → 내 리소스 | **Outbound** | 서버리스 egress 제어, NCC, 서버리스 PrivateLink(private endpoint) |
 
 - **주의**: "Inbound/Outbound"는 **누구 기준인지** 따라 헷갈립니다. 문서에서는 **"사용자 → Databricks = Inbound"**, **"서버리스 컴퓨트 → 내 스토리지 = Outbound"** 로 씁니다. 이 문서 용례를 기준으로 읽으세요.
-- ①의 사용자 접근 보안 기능은 **Enterprise 플랜**이 필요하다고 문서에 있습니다.
+- ①에서 IP access list와 프런트엔드 PrivateLink는 **Enterprise**, context-based ingress는 **Premium 이상**에서 씁니다.
+- 2026-12-17 이후 만든 계정은 상용 리전의 Enterprise에서 **네트워크 통제를 설정하지 않으면 API 접근이 기본으로 거부**됩니다. 기존 계정에는 2027-03-15부터 적용됩니다. (공식 문서)
 - 기본값: 사용자와 애플리케이션은 **어떤 IP에서든** Databricks에 접속할 수 있습니다. 그래서 IP access list 등으로 제한합니다.
 
 ## 4-1. 문서의 3단계 아키텍처
@@ -185,6 +186,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 | 8446–8451 | 향후 사용 예약 |
 
 - 클러스터 노드에는 **호스트 수준 방화벽**이 따로 있어, **같은 클러스터의 노드**와 VPC 안에서 오는 **소수의 필요한 포트**(예: REST API용 443) 외에는 **다른 클러스터·다른 워크스페이스에서 온 트래픽을 차단**합니다. VPC 밖(피어링 VPC, 트랜짓 게이트웨이, 온프레미스)에서 오는 트래픽에는 이 방화벽이 적용되지 않으므로 **내 SG와 route table로 제어**해야 합니다.
+- Databricks가 VPC를 대신 만들어 주는 방식은 **앞으로 폐지될 예정**이며 고객 관리형 VPC가 필수가 됩니다. 날짜는 문서에 없습니다. (공식 문서)
 
 # 7. 클러스터가 꼭 닿아야 하는 AWS 서비스: STS, S3, Kinesis, RDS
 
@@ -201,7 +203,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 
 - **AWS STS(Security Token Service)** 는 신뢰하는 사용자에게 **짧은 수명의 임시 보안 자격 증명**을 발급하는 서비스입니다. 몇 분에서 몇 시간까지만 유효하고 만료되면 AWS가 더 이상 인식하지 않습니다.
 - Databricks에서의 대표적 사용: **워크스페이스를 만들 때 내 AWS 계정에 cross-account IAM 역할을 만들고**, 신뢰 대상을 **Databricks의 AWS 계정**으로 두고 **External ID로 내 Databricks 계정 ID를 요구**합니다. 이 **credential configuration이 Databricks가 내 AWS 계정에 컴퓨트 리소스를 띄울 권한**을 줍니다. (역할을 **맡는(assume)** 과정에 STS가 쓰임은 AWS의 일반 동작에서 도출한 해석)
-- 클러스터 서브넷에서 STS에 닿아야 하는 구체적 이유는 이번에 읽은 Databricks 문서에 서술이 없습니다. (미확인)
+- 클러스터 서브넷에서 STS에 닿아야 하는 구체적 이유는 Databricks 문서에 서술이 없습니다. (미확인)
 - 외부 로케이션 글의 **self-assuming IAM 역할**, **external ID**도 같은 STS 기반 개념입니다. (관련: [External Location](/dataengineering/term-external-location/))
 
 # 8. PrivateLink: 공용 인터넷 없이 연결하기
@@ -216,7 +218,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 
 - 프런트엔드·백엔드 PrivateLink는 **고객 관리형 VPC가 필수**입니다. **서버리스 전용 워크스페이스와 서버리스 PrivateLink는 필요 없음**.
 - 만든 VPC endpoint는 Databricks 계정 콘솔에 **VPC endpoint registration으로 등록**해야 합니다. 등록 후 **수정 불가**(삭제 후 재등록).
-- **리전 불일치 주의**: endpoint 리전은 워크스페이스 리전과 같아야 하며, **검증은 워크스페이스 생성 시점에만** 이뤄집니다.
+- **리전 불일치 주의**: 백엔드 endpoint의 리전은 워크스페이스 리전과 같아야 합니다. 프런트엔드 General Access는 다른 리전에서도 됩니다. **검증은 워크스페이스를 만들 때와 PrivateLink 설정을 바꿀 때** 이뤄집니다.
 - 워크스페이스가 RUNNING이 된 뒤에도 **약 20분 후**에 클러스터를 만들라고 문서가 안내합니다.
 
 ## 8-1. 백엔드 PrivateLink에서 AWS 서비스 연결 방식 선택
@@ -243,7 +245,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 |---|---|---|
 | **Account console** | **계정 관리자**가 계정 수준 설정(워크스페이스, 사용자, 메타스토어, 네트워크, 크리덴셜 등)을 관리하는 곳. **Account API**로도 가능. 계정 ID는 계정 콘솔에서 확인 | 공식 문서 |
 | **SSO** | **로그인(인증)** 을 회사 IdP로 처리. **SAML 2.0 또는 OIDC** 지원. 대부분 계정은 **unified login**이 기본(하나의 SSO 설정이 계정과 모든 워크스페이스에 적용). 잠금 방지용 **긴급 접근 사용자 최대 20명**. **JIT 프로비저닝**으로 첫 로그인 시 사용자 자동 생성 가능 | 공식 문서 |
-| **SCIM** | IdP의 사용자·그룹을 Databricks에 **자동 생성·갱신·삭제(프로비저닝)** 하는 표준. **계정 수준 SCIM 권장**, 워크스페이스 수준은 레거시. 대안으로 **automatic identity management**(Entra ID 서비스 프린시펄과 중첩 그룹도 지원, SCIM은 미지원) | 공식 문서 |
+| **SCIM** | IdP의 사용자·그룹을 Databricks에 **자동 생성·갱신·삭제(프로비저닝)** 하는 표준. **계정 수준 SCIM 권장**, 워크스페이스 수준은 레거시. 대안으로 **automatic identity management**(Entra ID와 Okta 지원. 서비스 프린시펄과 중첩 그룹은 Entra ID만 지원하고 SCIM은 미지원) | 공식 문서 |
 | **Unity Catalog** | 데이터·AI 자산의 **통합 거버넌스 계층**. 접근 제어, 리니지, 감사 로그. **2023-11-08 이후 만든 워크스페이스는 자동 활성화** | 공식 문서 |
 | **Metastore** | UC에서 **계정에 만들고 워크스페이스에 연결**하는 최상위 컨테이너. **같은 리전**의 여러 워크스페이스에 연결 가능 | 공식 문서 |
 
@@ -265,7 +267,7 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 | SCIM, SSO, Account console, Unity Catalog | **공식 문서(Databricks)** | 각 페이지 |
 | VPC, Region/AZ, subnet, route table, IGW, NAT, SG, gateway endpoint, PrivateLink, EC2, STS 정의 | **공식 문서(AWS)** | AWS VPC·EC2·IAM 사용자 가이드 |
 | 그림(2장)과 노드=EC2 연결, STS assume 과정, SSO·SCIM 역할 요약, 그림의 번호 대응 | **해석** | 문서 요소를 이어 붙인 설명용. 정확한 내부 동작이 아님 |
-| 클러스터 서브넷의 STS 접근 이유 | **미확인** | 열람한 Databricks 문서에 용도 서술 없음 |
+| 클러스터 서브넷의 STS 접근 이유 | **미확인** | Databricks 문서에 용도 서술 없음 |
 | 공유 페이지의 구성(원천, 수집, 메달리온, 소비자, 에이전트) | **공식 아님(Databricks Industry Solutions 공개 샘플, 공식 문서 아님)** | 화면이 JS로 그려지는 페이지라서 **화면이 읽는 데이터 파일(`architectures/airlines.yaml`)을 직접 열람**해 구성을 확인함. **렌더링된 그림과 한국어 UI 문구는 직접 보지 못함** |
 | 13장의 "이 구조도 위에서 네트워크 개념이 어디에 나타나는가" | **해석** | 공식 문서의 연결 지점 구분(2·4장)을 공유 페이지 구성에 겹쳐 본 설명용 |
 | 직접 구축·테스트·측정 결과 | **없음** | 환경·버전: 기록해 두지 않았습니다 |
@@ -288,11 +290,11 @@ Databricks가 VPC를 만들어 주는 기본 방식 대신 **내가 VPC를 만�
 
 # 13. 참고한 레퍼런스 아키텍처 페이지 읽는 법
 
-## 13-1. 이 페이지는 무엇인가 (직접 열람한 내용)
+## 13-1. 이 페이지는 무엇인가 
 
 - 제목: **"Databricks Reference Architecture for Airlines on AWS"**. 설명: 항공사의 **예약·수익 관리, 네트워크·승무원 계획, 공항 턴어라운드·정비**를 다루는 구조.
 - 화면은 **업종(industry)·클라우드(cloud) 값에 따라 YAML 데이터 파일을 읽어 그리는 단일 페이지 앱**입니다. 이 글에서는 그 데이터(`airlines.yaml`)의 **구조**를 확인했습니다. (그림 자체는 보지 못함)
-- 성격: **업종 예시 데이터 플랫폼 구조도**입니다. VPC·서브넷·PrivateLink 같은 **네트워크 구성은 나오지 않습니다.** (열람한 데이터에 해당 항목이 없음) 그래서 이 글의 2~9장과 **보는 층이 다릅니다.**
+- 성격: **업종 예시 데이터 플랫폼 구조도**입니다. VPC·서브넷·PrivateLink 같은 **네트워크 구성은 나오지 않습니다.** (데이터에 해당 항목이 없음) 그래서 이 글의 2~9장과 **보는 층이 다릅니다.**
 - 이름에 나오는 **Amadeus, Sabre, AMOS 같은 제품명은 항공 업종의 원천 시스템 예시**이며 내 환경이 아닙니다.
 
 ## 13-2. 구조도의 칸과 의미

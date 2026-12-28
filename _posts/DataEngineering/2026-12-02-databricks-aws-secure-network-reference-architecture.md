@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-aws-secure-network-reference-architecture/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-02)    
@@ -109,10 +109,11 @@ last_modified_at: 2026-12-02
 |---|---|---|
 | **SSO + MFA** | SAML 2.0/OIDC(Entra ID, Okta, AWS IAM Identity Center 등), **다중 인증** 설정 가능 | 전 단계 |
 | **IP access list** | **허용·차단 IP/서브넷**으로 계정 콘솔·워크스페이스 접속을 제한. **기본은 모든 IP 허용**. 계정 콘솔은 UI/API, 워크스페이스는 REST API로 설정. **Enterprise 플랜** | Hardened~ |
-| **Context-based ingress** | **누구(ID) + 어떤 요청 + 어디서(소스)** 를 조합한 허용·거부 규칙. 계정 수준 구성. 워크스페이스 정책(GA)과 계정 정책(**Beta**). 거부 로그를 **UC 시스템 테이블**에 남김. **Enterprise 플랜** | Hardened~ |
+| **Context-based ingress** | **누구(ID) + 어떤 요청 + 어디서(소스)** 를 조합한 허용·거부 규칙. 계정 수준 구성. 워크스페이스 정책과 계정 정책 모두 **GA**. 거부 로그를 **UC 시스템 테이블**에 남김. **Premium 이상** (private access 규칙 등 일부는 Enterprise) | Hardened~ |
 | **프런트엔드(inbound) PrivateLink** | 사용자 트래픽을 **공용 인터넷 대신 VPC interface endpoint**로. 웹 앱, REST API, Apps, Databricks Connect API 대상. **Enterprise 플랜** | Isolated |
 
-- **IP access list와 context-based ingress는 함께 적용**됩니다. **둘 중 하나라도 막으면 거부**입니다.
+- **IP access list와 context-based ingress는 함께 적용**됩니다. **둘 중 하나라도 막으면 거부**입니다. Databricks는 IP access list에서 context-based ingress로 옮기는 것을 권장합니다.
+- 2026-12-17 이후 만든 계정은 상용 리전의 Enterprise에서 **네트워크 통제를 설정하지 않으면 API 접근이 기본으로 거부**됩니다. 기존 계정에는 2027-03-15부터 적용됩니다. (공식 문서)
 - **PrivateLink를 쓰면 IP access list는 공용 IP 요청에만** 적용됩니다. **PrivateLink로 들어오는 사설 IP는 IP access list로 막을 수 없고**, 특정 사설 IP를 막으려면 **AWS Network Firewall**을 쓰라고 문서가 안내합니다. PrivateLink 연결을 **등록된 endpoint로만** 제한하려면 **private access settings를 ENDPOINT 접근 수준**으로 바꿉니다.
 - 프런트엔드 PrivateLink 요건: **전송(transit) VPC에서 시작**하는 endpoint(클래식이면 보통 컴퓨트 VPC와 **별도 VPC**), 사내망에서는 **Direct Connect 또는 VPN**으로 그 VPC에 연결, 사내 주소 공간에서 endpoint로 **TCP 443 허용**, 클래식 워크스페이스는 **고객 관리형 VPC 필수**.
 
@@ -230,7 +231,7 @@ last_modified_at: 2026-12-02
 | 함정 | 설명 |
 |---|---|
 | IP access list로 PrivateLink를 막으려 함 | **사설 IP 트래픽에는 적용되지 않음**. AWS Network Firewall 또는 private access settings(ENDPOINT) |
-| endpoint 리전·DNS 오류 | 리전 불일치는 **워크스페이스 생성 시점에만 검증**. DNS가 공용으로 해석되면 **사설 연결이 아님** |
+| endpoint 리전·DNS 오류 | 리전 불일치는 **워크스페이스를 만들 때나 PrivateLink 설정을 바꿀 때만 검증**. DNS가 공용으로 해석되면 **사설 연결이 아님** |
 | 서브넷·network configuration 재사용 | **network configuration은 워크스페이스 간 재사용 불가**. 서브넷은 크기를 넉넉히 |
 | 관리형 VPC → 고객 관리형 전환 | **불가**(처음부터 지정) |
 | NACL에서 트래픽 deny | 워크스페이스 생성 때 **검증 실패** |
@@ -244,7 +245,7 @@ last_modified_at: 2026-12-02
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
 | 세 연결 지점, 3단계 아키텍처, 기능 매트릭스 | **공식 문서(Databricks)** | Network reference architecture overview (매트릭스는 페이지의 표를 직접 추출) |
-| Inbound 통제(IP access list, context-based ingress, 프런트엔드 PrivateLink, 요건, PrivateLink와의 관계, Enterprise 플랜) | **공식 문서(Databricks)** | Front-end networking, IP access lists, Context-based ingress, Inbound Private Link |
+| Inbound 통제(IP access list, context-based ingress, 프런트엔드 PrivateLink, 요건, PrivateLink와의 관계, 요금제) | **공식 문서(Databricks)** | Front-end networking, IP access lists, Context-based ingress, Inbound Private Link |
 | SCC, 고객 관리형 VPC 요건, SG 포트, 호스트 방화벽, egress 방화벽, STS·S3·Kinesis·RDS | **공식 문서(Databricks)** | Classic compute plane networking, Customer-managed VPC |
 | 백엔드 PrivateLink(endpoint 2개, Option 1/2, 검증, 등록, 20분) | **공식 문서(Databricks)** | Classic private connectivity, Manage VPC endpoint registrations |
 | 서버리스 egress 제어(모드, 허용 대상, dry-run, 적용 제품, 주의) | **공식 문서(Databricks)** | What is serverless egress control? |

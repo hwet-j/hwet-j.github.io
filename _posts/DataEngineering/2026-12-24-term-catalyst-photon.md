@@ -9,7 +9,7 @@ tags:
   - Performance
 toc: true
 toc_sticky: true
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 확인일: 2026-12-24    
@@ -37,7 +37,7 @@ SQL / DataFrame
 
 - 열 단위 batch로 처리합니다.
 - 지원하지 않는 연산은 Spark 실행으로 넘어갑니다.
-- UDF와 RDD API는 Photon의 이점을 받지 못합니다. (확인 필요)
+- UDF와 RDD API는 Photon의 이점을 받지 못합니다. (공식 문서)
 - 비용은 DBU 단가가 달라 작업 단위로 비교합니다.
 
 # 확인 방법

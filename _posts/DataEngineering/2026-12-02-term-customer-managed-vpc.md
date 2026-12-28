@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-customer-managed-vpc/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -22,7 +22,7 @@ last_modified_at: 2026-12-02
 {: .notice--warning}
 
 # 1. 한 줄 정의
-**고객 관리형 VPC**는 Databricks가 만들고 관리하는 기본 VPC 대신 **내 AWS 계정에 직접 만든 VPC**에 클래식 클러스터를 띄우는 방식입니다. **워크스페이스를 처음 만들 때** 지정해야 하고, 기존 Databricks 관리형 VPC 워크스페이스를 고객 관리형으로 바꿀 수는 없습니다. (고객 관리형 VPC끼리 이동은 가능)
+**고객 관리형 VPC**는 Databricks가 만들고 관리하는 기본 VPC 대신 **내 AWS 계정에 직접 만든 VPC**에 클래식 클러스터를 띄우는 방식입니다. **워크스페이스를 처음 만들 때** 지정해야 하고, 기존 Databricks 관리형 VPC 워크스페이스를 고객 관리형으로 바꿀 수는 없습니다. (고객 관리형 VPC끼리 이동은 가능) Databricks가 VPC를 만들어 주는 방식은 **앞으로 폐지될 예정**이라 새로 만들 때는 고객 관리형을 고릅니다. (공식 문서, 날짜는 미정)
 
 # 2. 왜 쓰나 (공식 문서)
 - **낮은 권한**: Databricks가 cross-account IAM 역할로 요구하는 권한이 줄어듦

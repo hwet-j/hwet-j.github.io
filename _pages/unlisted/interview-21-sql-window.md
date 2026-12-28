@@ -51,7 +51,7 @@ FROM SALES.ORDERS
 QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC, ingest_id DESC) = 1;
 ```
 
-`updated_at`이 같은 행이 있으면 실행할 때마다 다른 행이 남을 수 있습니다. **정렬 기준을 하나 더** 넣어 결과를 고정합니다. `QUALIFY`가 없는 DB는 서브쿼리로 감싸 `WHERE rn = 1`로 거릅니다.
+`updated_at`이 같은 행이 있으면 실행할 때마다 다른 행이 남을 수 있습니다. **정렬 기준을 하나 더** 넣어 결과를 고정합니다. `QUALIFY`가 없는 DB(오픈소스 Spark는 4.2 미만)는 서브쿼리로 감싸 `WHERE rn = 1`로 거릅니다.
 
 ## 2-2. 부서별 상위 3명
 
@@ -123,7 +123,7 @@ GROUP BY user_id, grp;
 | 함정 | 설명 |
 |---|---|
 | `NOT IN`과 NULL | 목록에 NULL이 있으면 결과가 0건. `NOT EXISTS`를 씀 |
-| LEFT JOIN 뒤 `WHERE` | 오른쪽 컬럼 조건을 `WHERE`에 쓰면 INNER JOIN처럼 됨. `ON`에 적음 |
+| LEFT JOIN 뒤 `WHERE` | 오른쪽 컬럼에 값 조건을 `WHERE`로 걸면 짝이 없는 행이 빠져 INNER JOIN처럼 됨. `ON`에 적음. 짝이 없는 행을 찾는 `IS NULL`은 `WHERE`에 씀 |
 | 조인 후 합계가 커짐 | 상대 테이블의 키가 중복. 먼저 집계한 뒤 조인 |
 | `count(컬럼)` | NULL을 세지 않음 |
 

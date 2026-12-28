@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-amazon-rds-vs-aurora/
 
 date: 2026-12-09
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-28
 ---
 
 공식 문서(AWS, Databricks)를 참고하여 정리하였습니다. (확인일: 2026-12-09) 직접 테스트한 내용은 없습니다.    
@@ -38,7 +38,7 @@ last_modified_at: 2026-12-09
 | 스토리지 | DB 인스턴스에 붙는 스토리지 | **클러스터 볼륨**: 한 리전의 **3개 AZ에 데이터 복사본**을 두는 공유 분산 스토리지, 자동 확장, 최대 256TiB (공식 문서) |
 | 구성 단위 | DB 인스턴스(읽기 복제본 선택) | **DB 클러스터**(writer 인스턴스 + 선택적 reader) |
 | 성능 | — | 문서상 "유사 하드웨어에서 stock MySQL 대비 최대 6배 처리량" (**벤더 주장**) |
-| 바이너리 로그 켜기 | **자동 백업 보존 기간을 0보다 크게** 하면 켜짐 | (이 글에서는 확인하지 않음) |
+| 바이너리 로그 켜기 | **자동 백업 보존 기간을 0보다 크게** 하면 켜짐 | 클러스터 파라미터 `binlog_format`을 `ROW` 등으로 바꾸고 재부팅 (기본 `OFF`) |
 
 - 요금과 성능 우열은 **워크로드마다 다르고 이 글에서 비교하지 않았습니다.**
 
@@ -83,7 +83,7 @@ last_modified_at: 2026-12-09
 | 7 | 배치 CDC에서 보존 시간이 짧으면 full refresh가 필요해진다 | **공식 문서 + 추정** | Databricks 문서: binlog가 purge되면 full refresh. RDS 기본 0시간과의 조합은 해석 |
 
 # 6. 관련 용어
-AWS DMS · MySQL binlog · Change Data Capture
+[AWS DMS](/dataengineering/term-aws-dms/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [Change Data Capture](/dataengineering/term-change-data-capture/)
 
 ## 🔗 참고
 - [Amazon RDS란?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html)

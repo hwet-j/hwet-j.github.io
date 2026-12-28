@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-mv-incremental-refresh/
 
 date: 2026-11-25
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -64,7 +64,7 @@ SELECT timestamp, message
 FROM event_log(TABLE(<catalog>.<schema>.<mv_name>))
 WHERE event_type = 'planning_information' ORDER BY timestamp DESC;
 ```
-- 갱신 기법: FULL_RECOMPUTE / NO_OP / ROW_BASED, PARTITION_OVERWRITE, WINDOW_FUNCTION, APPEND_ONLY, GROUP_AGGREGATE, GENERIC_AGGREGATE
+- 갱신 기법: COMPLETE_RECOMPUTE / NO_OP / ROW_BASED, PARTITION_OVERWRITE, WINDOW_FUNCTION, APPEND_ONLY, GROUP_AGGREGATE, GENERIC_AGGREGATE
 - `REFRESH POLICY INCREMENTAL STRICT`: 증분이 불가능하면 **실패**시킴.
 
 # 6. 한 줄 정리

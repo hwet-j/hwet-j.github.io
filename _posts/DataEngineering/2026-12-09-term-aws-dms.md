@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-dms/
 
 date: 2026-12-09
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-28
 ---
 
 공식 문서(AWS)를 참고하여 정리하였습니다. (확인일: 2026-12-09) 직접 테스트한 내용은 없습니다.    
@@ -49,7 +49,7 @@ last_modified_at: 2026-12-09
 |---|---|
 | 로그 형식 | `binlog_format=ROW` (STATEMENT/MIXED는 타깃에 불일치를 만들 수 있다고 안내) |
 | 행 이미지 | `binlog_row_image=FULL` |
-| 로그 보존 | `binlog_expire_logs_seconds` 등을 **86400초(1일) 이상** 권장 |
+| 로그 보존 | 직접 운영하는 MySQL은 `binlog_expire_logs_seconds`를 **86400초(1일) 이상** 권장. **RDS·Aurora**는 `mysql.rds_set_configuration('binlog retention hours', 24)` 이상으로 설정 |
 | 권한 | CDC 태스크는 `REPLICATION CLIENT`, `REPLICATION SLAVE` 필요 (전체 적재만이면 불필요) |
 | 읽기 복제본 소스 | `log_slave_updates=TRUE` 필요, 일부 조건에서 **데이터 누락 가능성**이 문서에 경고됨 |
 
@@ -60,7 +60,7 @@ last_modified_at: 2026-12-09
 - 기본은 **CSV**이고 **Parquet**도 선택할 수 있습니다. 버킷은 **복제 인스턴스와 같은 리전**이어야 합니다.
 - CDC 파일의 **첫 필드에 `I`(INSERT), `U`(UPDATE), `D`(DELETE)** 가 들어갑니다. 이 컬럼이 있어야 Databricks에서 **삭제를 반영**할 수 있습니다.
 - **`CdcInsertsOnly=true`** 면 INSERT만 기록해 U/D 정보가 없어집니다. 삭제 반영이 필요하면 쓰지 마세요.
-- 여러 테이블을 옮길 때 **원래 트랜잭션 순서는 테이블 단위 파티셔닝 때문에 보존되지 않습니다.** 순서가 중요하면 **`TimestampColumnName`** 으로 소스 커밋 시각을 각 행에 넣어 하류에서 순서를 복원합니다.
+- **Parquet 출력**에서는 여러 테이블의 **원래 트랜잭션 순서가 보존되지 않습니다.** 순서가 중요하면 **`TimestampColumnName`** 으로 소스 커밋 시각을 각 행에 넣어 하류에서 복원합니다. **CSV**는 `PreserveTransactions=true`와 `CdcPath`로 순서를 보존할 수 있습니다.
 
 ```
 MySQL ─binlog→ DMS(CDC) ─→ S3: orders/2026/12/09/LOAD..., 2026...csv (I/U/D 첫 컬럼)
@@ -88,7 +88,7 @@ MySQL ─binlog→ DMS(CDC) ─→ S3: orders/2026/12/09/LOAD..., 2026...csv (I/
 | 6 | Databricks 파일 도착 트리거와 연결하는 구성도, 지연 합산 | **추정(설계 정리)** | 위 공식 문서들을 조합한 해석. 직접 구성·측정 안 함 |
 
 # 8. 관련 용어
-Change Data Capture(CDC) · MySQL binlog · Lakeflow Connect · AUTO CDC / SCD
+[Change Data Capture(CDC)](/dataengineering/term-change-data-capture/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [Lakeflow Connect](/dataengineering/term-lakeflow-connect/), [SCD Type 1/2](/dataengineering/term-scd-type-1-2/)
 
 ## 🔗 참고
 - [What is AWS Database Migration Service?](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html)

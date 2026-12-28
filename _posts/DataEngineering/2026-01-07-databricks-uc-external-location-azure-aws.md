@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-uc-external-location-azure-aws/
 
 date: 2026-01-07
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 업무 중 정리한 설정 절차를 일반화해서 정리했습니다.    
@@ -94,7 +94,7 @@ last_modified_at: 2026-11-30
 
 전체 순서: **[Azure 인프라 설정] → [권한 부여] → [Databricks 연결]**
 
-> 이 장은 **Microsoft Learn 원문**(ADLS Gen2 external location, managed identities, Manage external locations; 2026-11 갱신본)을 근거로 합니다. 처음 정리 때 검색 요약으로 썼던 내용 중 **원문과 달랐던 부분은 아래에서 정정**했습니다.
+> 이 장은 **Microsoft Learn 원문**(ADLS Gen2 external location, managed identities, Manage external locations; 2026-11 갱신본)을 근거로 합니다.
 {: .notice--info}
 
 **사전 요건 (원문)**
@@ -117,7 +117,7 @@ last_modified_at: 2026-11-30
 
 ## 4-2. Access Connector 만들기
 
-1. 리소스 그룹에서 **Access Connector for Azure Databricks** 생성 (Portal에서 **+ Create** → "Access Connector for Azure Databricks" 검색). **Region은 연결할 스토리지 계정과 같은 리전**이어야 한다고 원문이 안내합니다. 성능을 위해 **Access Connector, 워크스페이스, 메타스토어, 스토리지를 모두 같은 리전**에 두라는 권장도 있습니다. ("워크스페이스와 같은 리전"이라는 처음 정리를 **스토리지 계정 기준**으로 정정)
+1. 리소스 그룹에서 **Access Connector for Azure Databricks** 생성 (Portal에서 **+ Create** → "Access Connector for Azure Databricks" 검색). **Region은 연결할 스토리지 계정과 같은 리전**이어야 한다고 원문이 안내합니다. 성능을 위해 **Access Connector, 워크스페이스, 메타스토어, 스토리지를 모두 같은 리전**에 두라는 권장도 있습니다.
 2. Access Connector는 **Managed Identity를 Databricks 계정에 연결**해 주는 **Azure 1st-party 리소스**이며, **시스템 할당 MI, 사용자 할당 MI(여러 개), 또는 둘 다**를 가질 수 있습니다. **Managed Identity 탭에서 시스템 할당은 Status를 On**으로 합니다.
 3. 나중에 쓸 **Access Connector의 리소스 ID**를 메모합니다. 형식: `/subscriptions/<구독ID>/resourceGroups/<리소스그룹>/providers/Microsoft.Databricks/accessConnectors/<커넥터이름>`
 4. 보안 참고(원문): 스토리지 계정의 **"신뢰할 수 있는 서비스 허용"이 켜져 있으면 같은 테넌트의 어떤 Access Connector든 그 스토리지 계정에 접근**할 수 있습니다.
@@ -152,7 +152,7 @@ Storage Account의 **Access control (IAM) → Add role assignment**에서, 멤�
    - **Access connector ID**: 만든 Access Connector의 **리소스 ID**
    - (선택) **user-assigned managed identity**를 쓰면 그 ID 입력
    - **Comment**: 어디에 쓰는 credential인지 알 수 있게 입력
-4. credential을 만드는 사용자는 **메타스토어의 `CREATE STORAGE CREDENTIAL` 권한**이 필요합니다. (**계정 관리자·메타스토어 관리자는 기본 보유**, UC가 자동 활성화된 워크스페이스는 워크스페이스 관리자도 보유) "비관리자는 Access Connector에 대한 Contributor 역할이 필요"라는 처음 정리는 **이번에 읽은 원문에서 확인되지 않아 삭제**했습니다.
+4. credential을 만드는 사용자는 **메타스토어의 `CREATE STORAGE CREDENTIAL` 권한**이 필요합니다. (**계정 관리자·메타스토어 관리자는 기본 보유**, UC가 자동 활성화된 워크스페이스는 워크스페이스 관리자도 보유)
 5. (선택) **Limit to read-only use**로 읽기 전용 지정, **워크스페이스 바인딩**으로 사용 워크스페이스를 제한할 수 있습니다.
 
 ## 4-5. External Location 만들기
@@ -180,7 +180,7 @@ AWS는 두 가지 방법이 있습니다. **Databricks는 자동 설정을 대�
 | 항목 | 내용 |
 |---|---|
 | 하는 일 | AWS 계정에 **최소 권한 IAM 역할과 신뢰 정책을 만들고**, Databricks에 **Storage Credential과 External Location**을 만들어 줌. **Auto Loader와 File Events가 자동으로 켜짐** |
-| 필요 권한 | **워크스페이스 관리자 또는 메타스토어 관리자** 중 하나 |
+| 필요 권한 | 워크스페이스 관리자, 메타스토어 관리자, 워크스페이스에 접근할 수 있는 계정 관리자 중 하나이거나, `CREATE STORAGE CREDENTIAL`과 `CREATE EXTERNAL LOCATION` 권한을 모두 가진 사용자 |
 | 방식 | **AWS IAM 임시 위임(temporary delegation)** 을 사용. 모든 자동 작업은 **CloudTrail에 기록**되고, 설정이 끝나면 **위임이 자동 만료**되어 Databricks가 계정에 상시 접근 권한을 유지하지 않음 |
 | 사전 조건 | S3 버킷이 이미 존재, 버킷 이름에 **점(.) 금지**, 경로는 **ASCII만**, 버킷에 **S3 ACL 없음**, **다른 메타스토어에 등록된 경로와 겹치지 않기** |
 
@@ -298,6 +298,8 @@ WITH (STORAGE CREDENTIAL `<storage-credential-name>`)
 COMMENT '<comment-string>';
 ```
 
+파일 이벤트를 쓰려면 IAM 역할에 **SNS·SQS와 버킷 알림 설정 권한**이 담긴 파일 이벤트용 정책을 따로 붙여야 합니다. 붙이지 않으면 위치마다 파일 이벤트를 수동으로 설정해야 합니다. (공식 문서)
+
 - 이름에 하이픈 같은 **특수문자가 있으면 백틱**으로 감쌉니다.
 - 특정 워크스페이스에서만 쓰게 하려면 **External Location을 워크스페이스에 바인딩**(isolation)할 수 있습니다.
 
@@ -343,7 +345,7 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 스토리지 권한 | **Storage Blob Data Contributor** (IAM 역할 할당) | **IAM 정책**(S3 액션 + 필요 시 KMS) |
 | Credential 유형 | `Azure Managed Identity` + Access connector ID | `AWS IAM Role` + Role ARN → **External ID 복사 → 신뢰 정책 수정** |
 | 파일 이벤트 | Storage Queue + Event Grid (역할: Queue Data Contributor, Account Contributor, **EventGrid EventSubscription Contributor는 리소스 그룹 범위**) | **SNS 토픽(`csms-*`) + SQS 큐** |
-| 자동 설정 | 파일 이벤트 자동 설정은 **Automatic**(위 두 역할이 있을 때). Access Connector와 역할 부여는 Portal에서 **수동** | **CloudFormation 기반 자동 설정(권장)** |
+| 자동 설정 | 파일 이벤트 자동 설정은 **Automatic**(위 두 역할이 있을 때). Access Connector와 역할 부여는 Portal에서 **수동** | **AWS IAM 임시 위임 기반 자동 설정(권장)** |
 | 검증 | **`dbutils.fs.ls`/`spark.read`로 파일 읽기** (원문의 검증 방법) | **Validate Configuration** + **Self Assume Role** 검사 |
 
 # 8. 자주 만나는 문제
@@ -381,7 +383,7 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 4 | `WRITE FILES`는 `READ FILES`가 필요 | **공식 문서(AWS)** | Manage external locations |
 | 5 | Azure의 Access Connector, 역할(Blob/Queue/Account/EventGrid)과 범위, 파일 이벤트(Automatic/Provided), 사전 요건(HNS 필수, WORM 불가, ASCII, 신뢰 서비스 허용) | **공식 문서(Azure, 원문 확인 2026-11-30)** | Microsoft Learn: ADLS Gen2 external location, managed identities, Manage external locations (2026-11 갱신본) |
 | 6 | Access Connector의 리전 | **공식 문서(Azure, 원문 확인)** | **스토리지 계정과 같은 리전**이 요건, 모든 구성요소를 같은 리전에 두는 것은 성능 권장 |
-| 6-1 | "비관리자는 Access Connector Contributor 필요"라는 내용 | **원문에서 확인하지 못함** | credential 생성 요건은 `CREATE STORAGE CREDENTIAL` 권한 |
+| 6-1 | credential을 만들 때 필요한 권한 | **공식 문서(Azure, 원문 확인)** | 메타스토어의 `CREATE STORAGE CREDENTIAL` |
 | 7 | 마운트는 "보안이 취약하다" | **문서에 없는 표현** | 문서의 표현은 deprecated, UC 비호환 |
 | 8 | 코드·설정 예시 | **예시** | 직접 실행해 검증하지 않음 (**직접 테스트 결과 없음**) |
 

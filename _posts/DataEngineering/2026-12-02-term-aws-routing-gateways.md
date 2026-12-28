@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-routing-gateways/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -36,7 +36,7 @@ last_modified_at: 2026-12-02
 private subnet (클러스터)  ──route 0.0.0.0/0──▶  NAT gateway (public subnet)
 NAT gateway               ──route 0.0.0.0/0──▶  Internet gateway ──▶ 인터넷
 ```
-- **public NAT gateway는 public subnet에 만들고 Elastic IP가 필요**, 트래픽은 IGW로 보냅니다. (AWS 문서)
+- **zonal(기존 방식) public NAT gateway는 public subnet에 만들고 Elastic IP가 필요**하며, 트래픽은 IGW로 보냅니다. **regional NAT gateway**는 public subnet 없이 VPC 단위로 만들고 여러 AZ로 확장됩니다. (AWS 문서)
 - `0.0.0.0/0`은 "모든 목적지"(quad-zero)입니다. Databricks 문서는 워크스페이스 서브넷의 `0.0.0.0/0`이 **NAT gateway 또는 프록시 장비**를 향해야 한다고 요구합니다.
 
 # 3. "Gateway" 세 가지 비교

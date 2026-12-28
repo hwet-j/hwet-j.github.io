@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-jdbc-read-partition/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -98,13 +98,13 @@ df = (spark.read.format("jdbc")
       .load())
 ```
 
-Spark가 **구간을 자동으로 계산**합니다. 위 예에서는 `(1000 − 1) / 4 ≈ 250`씩 끊어 대략 이런 조건이 만들어집니다. (개념 설명이며 세부 조건식은 Spark 내부 구현에 따릅니다)
+Spark가 **구간을 자동으로 계산**합니다. 위 예에서는 약 250씩 끊어 이런 조건이 만들어집니다. (Spark 4.0 기준이며 경계값은 버전에 따라 조금 다를 수 있습니다)
 
 ```
-파티션 1:  order_seq < 251      (NULL 포함)
-파티션 2:  order_seq >= 251 AND order_seq < 501
-파티션 3:  order_seq >= 501 AND order_seq < 751
-파티션 4:  order_seq >= 751
+파티션 1:  order_seq < 252      (NULL 포함)
+파티션 2:  order_seq >= 252 AND order_seq < 501
+파티션 3:  order_seq >= 501 AND order_seq < 750
+파티션 4:  order_seq >= 750
 ```
 
 - 네 옵션(`partitionColumn`, `lowerBound`, `upperBound`, `numPartitions`)은 **모두 함께** 지정해야 합니다.

@@ -70,7 +70,7 @@ df.withColumn("grade",
     when(col("amount") >= 1000000, "VIP").otherwise("NORMAL"))
 ```
 
-(amount가 NULL이면 위 UDF는 NULL, 이 코드는 `NORMAL`입니다. 동작이 같은지 확인해야 합니다.)
+(amount가 NULL이면 위 UDF는 NULL, 이 코드는 `NORMAL`입니다. 아래 SQL UDF와 pandas UDF 예시도 마찬가지입니다. NULL을 유지하려면 조건을 따로 넣습니다.)
 
 ## ② SQL UDF
 
@@ -102,7 +102,7 @@ Apache Arrow로 데이터를 **묶음 단위**로 옮기고 pandas 연산을 합
 def f(x): ...
 ```
 
-또는 `spark.sql.execution.pythonUDF.arrow.enabled=true`. 실행은 행 단위지만 데이터 전송이 Arrow라 직렬화가 효율적입니다.
+또는 `spark.sql.execution.pythonUDF.arrow.enabled=true`. 실행은 행 단위지만 데이터 전송이 Arrow라 직렬화가 효율적입니다. 오픈소스 Spark 4.2부터는 이 설정이 **기본으로 켜져** 있습니다.
 
 # 4. 비교
 
@@ -123,7 +123,7 @@ def f(x): ...
 
 **Q. Scala UDF는?** JVM 안에서 돌아 Python 전송 비용은 없지만 옵티마이저가 내부를 모르는 점은 같습니다. (일반적인 설명)
 
-**Q. UDF 성능을 어떻게 확인?** `explain()`에서 `BatchEvalPython`(행 단위)이나 `ArrowEvalPython`(Arrow) 노드를 보고, 실행 시간을 비교합니다.
+**Q. UDF 성능을 어떻게 확인?** `explain()`에서 `BatchEvalPython`(행 단위)이나 `ArrowEvalPython`(Arrow) 노드를 보고, 실행 시간을 비교합니다. Spark 4.2부터는 일반 Python UDF도 `ArrowEvalPython`으로 보이므로 이 노드만으로 pandas UDF인지 구분할 수 없습니다.
 
 # 7. 스스로 점검
 

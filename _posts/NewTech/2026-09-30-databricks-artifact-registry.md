@@ -11,11 +11,11 @@ toc: true
 toc_sticky: true
 published: true
 tech_vendor: Databricks
-tech_status: 상태 미표기
+tech_status: GA
 permalink: /newtech/databricks-artifact-registry/
 
 date: 2026-09-30
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-28
 ---
 
 Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10, AWS 문서 기준, 문서 최종 수정 2026-11-24) 직접 테스트한 내용은 없습니다.    
@@ -29,11 +29,11 @@ Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10
 | 항목 | 내용 |
 |---|---|
 | 한 줄 요약 | Docker 이미지를 Unity Catalog의 관리 대상 자산으로 저장하고, UC 권한으로 게시·조회·사용을 통제하는 레지스트리 |
-| 상태 | 문서에 Beta/Preview 표기가 보이지 않음 (확인 필요: 릴리스 상태를 문서에서 찾지 못했다) |
+| 상태 | **GA** (2026-11-23, 릴리스 노트) |
 | 리전 | 워크스페이스와 UC 메타스토어가 같은 리전이어야 하며, 문서가 나열한 14개 리전에서만 사용 (ap-northeast-1/2, ap-south-1, ap-southeast-1/2, ca-central-1, eu-central-1, eu-west-1/2/3, sa-east-1, us-east-1/2, us-west-2) |
 | 요금 | 현재 이 기능 사용에 대한 요금은 부과하지 않으며, 요금은 변경될 수 있고 과금 전에 안내한다고 문서에 명시 |
 | CLI 요구 | Databricks CLI 1.26.0 이상, Docker CLI |
-| 확인일 | 2026-12-10 |
+| 확인일 | 2026-12-28 |
 
 # 2. 왜 나왔나 (해결하려는 문제)
 
@@ -132,9 +132,9 @@ databricks software-artifacts list-software-artifacts \
 | 3 | 최소 권한 표, CLI 1.26.0 이상, 인증 방법 | 공식 문서 | Get started |
 | 4 | 현재 사용 요금 없음, 변경 가능 | 공식 문서 | 개요·Get started의 note |
 | 5 | 9월 30일 시점에 Catalog UI에서 안 보였다 | 사용해 본 경험 | 그때 화면에서는 그랬지만 지금 문서와는 다름 (확인 필요) |
-| 6 | 릴리스 상태 | 확인 못함 | 문서에서 Beta/GA 표기를 찾지 못함 (확인 필요) |
+| 6 | GA 2026-11-23 | 공식 문서 | Databricks 플랫폼 릴리스 노트 |
 | 7 | ECR 등 외부 레지스트리 사용이 기존 방식 | 추정(일반 지식) | 문서 근거 아님 (확인 필요) |
 
 # 11. 한 줄 정리
 
-Artifact Registry는 Docker 이미지를 UC 권한 아래 두는 기능이며, Databricks 워크로드에서만 쓸 수 있고 외부 pull은 안 된다. 토큰 1시간·삭제는 CLI·릴리스 상태 미표기를 확인하고 쓴다.
+Artifact Registry는 Docker 이미지를 UC 권한 아래 두는 기능이며, Databricks 워크로드에서만 쓸 수 있고 외부 pull은 안 된다. 토큰 1시간·삭제는 CLI로만 된다는 점을 확인하고 쓴다.

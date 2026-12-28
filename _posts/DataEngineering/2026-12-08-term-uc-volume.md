@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-uc-volume/
 
 date: 2026-12-08
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -50,7 +50,7 @@ last_modified_at: 2026-12-10
 
 - **볼륨의 파일을 UC 테이블로 등록할 수는 없다.** 볼륨은 경로 기반 접근용이고, 표 데이터는 테이블을 쓴다.
 - 문서는 모든 비표 데이터의 접근 통제에 볼륨 사용을 권장한다.
-- `FILE` 타입과 개인용 `My Files` 볼륨은 Beta다.
+- 개인용 `My Files` 볼륨은 Beta다. `FILE` 타입은 Databricks SQL과 DBR 19 이상에서 쓴다.
 
 # 5. 이 글의 근거
 

@@ -49,7 +49,7 @@ Jobs Timeline → 가장 긴 stage → skew·spill 확인 → I/O 문제인지 �
 |---|---|---|
 | Summary Metrics의 Max가 75th percentile보다 50% 이상 큼 | **skew**(쏠림) | 아래 3절 |
 | Spill 수치가 있음 | 실행 메모리 부족 | 파티션을 늘림, 읽는 컬럼·행 축소, 메모리 큰 노드 |
-| 태스크가 1개뿐인 stage | 나눠 처리하지 못함 | 압축 파일 하나, 단일 연결 JDBC, 전체 정렬 |
+| 태스크가 1개뿐인 stage | 나눠 처리하지 못함 | gzip 파일 하나, 단일 연결 JDBC, `PARTITION BY` 없는 윈도우 함수, `repartition(1)` |
 | 태스크가 아주 많고 각각 짧음 | 작은 파일 | 파일 합치기(`OPTIMIZE`) |
 | GC 시간이 김 | 메모리 압박 | 캐시 정리, 큰 객체·UDF 확인 |
 

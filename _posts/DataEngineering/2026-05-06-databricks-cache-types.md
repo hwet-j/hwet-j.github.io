@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-cache-types/
 
 date: 2026-05-06
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 업무 중 정리한 내용을 일반화해서 정리했습니다.    
@@ -72,7 +72,7 @@ Databricks를 쓰다 보면 이런 일이 생깁니다.
    └─────────────────────────────────────────▶ ④ 원격 클라우드 스토리지 (S3 등)
 ```
 
-- 위층 캐시가 **적중하면 아래층은 아예 건드리지 않습니다.** 대시보드 캐시나 remote result cache 적중은 SQL 웨어하우스를 **시작하지 않을 수도** 있습니다. (대시보드 캐시 문서: "캐시에서 결과를 제공해도 웨어하우스가 시작되지 않는다")
+- 위층 캐시가 **적중하면 아래층은 아예 건드리지 않습니다.** **AI/BI 대시보드 캐시**가 적중하면 SQL 웨어하우스를 시작하지 않습니다. **remote result cache**는 웨어하우스를 재시작해도 남아 있지만, 읽으려면 **실행 중인 웨어하우스가 필요**합니다. (공식 문서)
 - 맨 아래 **Disk cache**는 쿼리가 **실제로 실행될 때** 원격 스토리지 읽기를 줄이는 역할입니다.
 
 # 4. Disk cache
@@ -98,10 +98,12 @@ Databricks를 쓰다 보면 이런 일이 생깁니다.
 - 직접 조정하려면 클러스터 생성 시 Spark 설정을 지정합니다.
 
 ```ini
-spark.databricks.io.cache.maxDiskUsage 50g          # 노드당 캐시 데이터용 디스크 (byte 단위 값도 가능)
-spark.databricks.io.cache.maxMetaDataCache 1g       # 노드당 캐시 메타데이터용 디스크
-spark.databricks.io.cache.compression.enabled false # 캐시 데이터를 압축 저장할지
+spark.databricks.io.cache.maxDiskUsage 50g
+spark.databricks.io.cache.maxMetaDataCache 1g
+spark.databricks.io.cache.compression.enabled false
 ```
+
+위에서부터 노드당 캐시 데이터용 디스크, 노드당 캐시 메타데이터용 디스크, 캐시 데이터를 압축 저장할지입니다. Spark 설정 칸에는 한 줄에 키와 값 한 쌍만 넣습니다.
 
 ## 4-4. 켜고 끄고 확인하기
 
@@ -213,15 +215,15 @@ SET use_cached_result = false;   -- 세션 단위. 시스템 기본값은 TRUE
 | 항목 | 공식 문서 기준 내용 |
 |---|---|
 | Disk cache 저장 방식 | **자동으로 저장**한다고만 하고 "백그라운드" 표현은 확인 못 함 |
-| Disk cache 용량 관리와 무효화 | 그건 **일관성(무효화)** 설명. **용량**은 **로컬 SSD의 최대 절반**, **LRU 제거**, `maxDiskUsage` 등 설정 |
+| Disk cache 용량 관리와 무효화 | **용량**은 로컬 SSD의 **최대 절반**까지 쓰고 **LRU**로 제거. 데이터가 바뀌었을 때의 **무효화**와는 별개 |
 | Result cache 적용 범위 | **SQL 웨어하우스**를 통한 쿼리에 적용되는 캐시 |
 | Local result cache 수명 | **클러스터 수명 또는 캐시가 찰 때까지**, 그리고 **24시간** 수명 |
 | Remote result cache 저장 위치 | 문서는 **"워크스페이스 시스템 데이터로 영속화"** 라고 표현. **서버리스 전용**, **워크스페이스의 모든 웨어하우스가 공유** |
-| 캐시 적중 조건 | 이 표현을 문서에서 확인하지 못함. "쿼리를 검사한다"까지만 기술 |
+| 캐시 적중 조건 | 문서에는 "쿼리를 검사한다"까지만 나옴 |
 | 비결정적 함수와 쿼리 결과 캐시 | 문서에는 `current_timestamp()` 등이 **쿼리 결과 캐시를 무효화**한다고 나옴. **`rand()`는 직접 언급을 못 찾음** |
 | UI cache 적용 범위와 기간 | **Databricks SQL UI cache**(SQL 편집기·**레거시 SQL 대시보드**)만 7일. **AI/BI 대시보드는 별도의 24시간 캐시** |
 | UI cache의 성격 | **사용자별 쿼리 결과 캐시**이며, **테이블이 갱신되면 무효화** |
-| `CACHE TABLE` 주의점 | 맞음. 추가로 **워커 해제 시 소실**, **서버리스에서 `CACHE TABLE` 미지원** |
+| `CACHE TABLE` 주의점 | 워커가 해제되면 **사라지고**, 서버리스에서는 **지원하지 않음** |
 
 # 9. 상황별 진단
 

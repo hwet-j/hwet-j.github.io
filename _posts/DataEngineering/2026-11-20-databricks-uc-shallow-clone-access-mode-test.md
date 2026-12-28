@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-uc-shallow-clone-access-mode-test/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 직접 테스트한 결과를 일반화해서 정리했습니다.    
@@ -27,6 +27,8 @@ last_modified_at: 2026-11-20
 # 1. 상황
 
 운영 테이블을 Unity Catalog의 **Shallow clone**으로 복제해서 테스트용으로 변경(UPDATE 등)하려고 합니다. 그런데 컴퓨트의 **접근 모드**가 **Standard**인지 **Dedicated**인지에 따라 **소스 테이블에 필요한 권한이 달라진다**는 문서 내용이 있어서, 실제 환경에서 두 모드를 모두 테스트했습니다.
+
+Unity Catalog의 Shallow clone은 **Public Preview**입니다. (2026-12-28 확인)
 
 # 2. 한눈에 보는 결론
 

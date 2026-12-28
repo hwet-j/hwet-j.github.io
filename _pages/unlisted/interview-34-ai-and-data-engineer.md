@@ -70,7 +70,7 @@ last_modified_at: 2026-12-25
 
 | 준비 | 이유 |
 |---|---|
-| 대상 테이블을 적게 | 200개보다 잘 정리한 10개가 정확함 |
+| 대상 테이블을 적게 | Databricks 문서는 Genie Agent 하나에 5개 이하를 권장 |
 | 테이블·컬럼 설명 | `st_cd = 3`의 뜻을 AI는 모름 |
 | 지표 정의 | [온톨로지와 시맨틱 레이어](/dataengineering/interview-ontology/) |
 | 검증한 예시 쿼리 | 회사 방식의 조인을 알려 줌 |

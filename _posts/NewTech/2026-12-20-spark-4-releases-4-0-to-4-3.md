@@ -15,7 +15,7 @@ tech_status: GA
 permalink: /newtech/spark-4-releases-4-0-to-4-3/
 
 date: 2026-12-20
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-28
 ---
 
 Apache Spark 공식 릴리스 노트와 SQL 마이그레이션 가이드를 확인해 정리했습니다. (확인일: 2026-12-20) 직접 테스트한 내용은 없습니다.    
@@ -84,7 +84,7 @@ Apache Spark 공식 릴리스 노트와 SQL 마이그레이션 가이드를 확�
 - **Change Data Capture**: SQL `CHANGES` 절과 DataFrame·PySpark·Connect API로 배치와 스트리밍에서 행 단위 변경을 읽고, Declarative Pipelines의 **Auto CDC(SCD Type 1 upsert)**가 들어왔습니다.
 - **Arrow 최적화 Python UDF와 Arrow 기반 PySpark IPC가 기본값**이 되었습니다.
 - Data Source V2: **트랜잭션 관리**(여러 작업을 원자적으로 커밋), INSERT 스키마 진화, 파티션 통계 필터링.
-- SQL: `SET PATH`와 `CURRENT_PATH()`로 경로 기반 이름 해석, **Metric view**(`CREATE VIEW ... WITH METRICS`), `QUALIFY`, `NEAREST BY` top-K 조인, `INSERT INTO ... REPLACE ON/USING`.
+- SQL: `SET PATH`와 `CURRENT_PATH()`로 경로 기반 이름 해석(기본 꺼짐, `spark.sql.path.enabled`), **Metric view**(`CREATE VIEW ... WITH METRICS`), `QUALIFY`, `NEAREST BY` top-K 조인, `INSERT INTO ... REPLACE ON/USING`.
 - Streaming: 스트리밍 소스·싱크에 **이름을 붙여** 소스를 추가·삭제·재정렬해도 체크포인트가 깨지지 않게 함, 상태 저장소 체크섬과 자동 스냅샷 복구, 스트림-스트림 non-outer 조인의 Update 모드 지원.
 - Web UI 현대화(다크 모드, SQL 플랜 검색·확대), **Java 25**에서 빌드·실행, Kubernetes 이종 executor 관리.
 
@@ -94,7 +94,7 @@ Apache Spark 공식 릴리스 노트와 SQL 마이그레이션 가이드를 확�
 - **Auto CDC의 SCD Type 2**: Python, SQL, Spark Connect에서 레코드 변경 이력을 `__START_AT`/`__END_AT` 버전 행으로 보존합니다. 대상 테이블은 DSv2 행 단위 연산을 지원하는 카탈로그(예: Apache Iceberg)에 있어야 합니다.
 - **작은 데이터 빠르게**: 셔플 없는 단일 태스크 실행, Arrow 네이티브 Dataset 캐시(둘 다 opt-in).
 - Spark Connect: 세션·작업을 조회하는 REST 엔드포인트, operation ID, 더 완성된 JDBC 드라이버.
-- SQL: `JSON_TABLE`, VARIANT 변환 함수(`variant_set`, `variant_insert`, `variant_delete` 등), ANSI `UNNEST`, **`ASOF JOIN`**, 테이블 이름 뒤 `@` 구문 시간 여행, **나노초 정밀도 타임스탬프(preview)**.
+- SQL: `JSON_TABLE`, VARIANT 변환 함수(`variant_set`, `variant_insert`, `variant_delete` 등), ANSI `UNNEST`, **`ASOF JOIN`**(기본 꺼짐, `spark.sql.join.asofJoin.enabled`), 테이블 이름 뒤 `@` 구문 시간 여행, **나노초 정밀도 타임스탬프**(preview, 기본 꺼짐, `spark.sql.timestampNanosTypes.enabled`).
 - Python 3.10 지원 종료, NumPy 최소 1.23.2.
 
 # 6. 흐름으로 보면
@@ -112,6 +112,7 @@ Apache Spark 공식 릴리스 노트와 SQL 마이그레이션 가이드를 확�
 
 - **4.0**: ANSI 모드 기본, 테이블 기본 제공자(Hive 대신 `spark.sql.sources.default`), JDK 17, Scala 2.13. 오류와 `NULL` 동작이 달라질 수 있으니 기존 쿼리를 먼저 점검합니다.
 - **4.1**: Parquet 리더가 요청한 struct 필드가 파일에 모두 없을 때 더 이상 struct 전체를 null로 간주하지 않습니다. Thrift Server의 `ORDINAL_POSITION`이 1부터 시작합니다.
+- **4.2**: `NATURAL JOIN`의 컬럼 이름 비교가 `spark.sql.caseSensitive`를 따릅니다. `GROUPING SETS(())`는 입력이 비어 있어도 한 행을 돌려줍니다.
 - **4.3**: map 타입 인자를 쓰는 `DISTINCT` 집계가 키 순서를 정규화합니다. 길이 0인 Parquet 파일은 스키마 추론에서 건너뜁니다. `Dataset.observe` 지표가 마지막 성공 시도 값만 포함합니다.
 - Databricks Runtime에 포함된 Spark 버전과 기능 노출 시점은 이 글에서 확인하지 못했습니다. (확인 필요)
 
@@ -121,7 +122,8 @@ Apache Spark 공식 릴리스 노트와 SQL 마이그레이션 가이드를 확�
 |---|---|---|
 | 4.0~4.3의 기능 목록, 릴리스 규모, 기본값 변경 | 공식 문서 | Apache Spark 릴리스 노트 4.0.0, 4.1.0, 4.2.0, 4.3.0 (직접 테스트 아님) |
 | 릴리스 일자, 유지보수 릴리스 | 공식 문서 | Spark News 페이지 |
-| 업그레이드 시 동작 변경 | 공식 문서 | SQL 마이그레이션 가이드 (`4.0`, `4.1`, `4.3` 절) |
+| 업그레이드 시 동작 변경 | 공식 문서 | SQL 마이그레이션 가이드 (`4.0`, `4.1`, `4.2`, `4.3` 절) |
+| 기본으로 꺼져 있는 기능 | 공식 소스 코드 | Spark 4.3.0 `SQLConf.scala`의 기본값 (직접 테스트 아님) |
 | 릴리스 노트에 없는 세부 기능, 성능 수치 | 확인 못함 | 하이라이트 위주로 정리했고 전체 변경은 JIRA 참고 (확인 필요) |
 | Databricks Runtime 등 배포판의 지원 시점 | 확인 못함 | 이 글에서 조사하지 않음 (확인 필요) |
 

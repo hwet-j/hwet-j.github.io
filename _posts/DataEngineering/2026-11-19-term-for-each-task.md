@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-for-each-task/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 {% raw %}
@@ -137,7 +137,7 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 
 - 다운스트림 task는 **For each task를 의존성**으로 지정할 수 있습니다.
 - **nested task를 직접 의존성으로 지정할 수는 없습니다.**
-- 대신 nested task가 각 반복에서 설정한 **task value를 "반복 인덱스 순서의 하나의 리스트"로 읽을 수 있습니다.** → 청크별 성공/건수를 모아서 집계하는 데 유용합니다.
+- 대신 nested task가 각 반복에서 설정한 **task value를 "반복 인덱스 순서의 하나의 리스트"로 읽을 수 있습니다.** → 청크별 성공/건수를 모아서 집계하는 데 유용합니다. 이 기능은 **Beta**이고, 클래식 컴퓨트는 DBR 15.4 LTS 이상, 서버리스의 `dbutils.jobs.taskValues.get`은 환경 버전 5 이상이 필요합니다. 키는 For each가 아니라 **nested task의 이름**으로 지정합니다.
 - 입력을 만들어 주는 업스트림 task가 **비활성화(disabled)** 되어 있으면 For each가 실패합니다.
 
 # 8. 실행과 모니터링
@@ -151,12 +151,12 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 |---|---|
 | 청크가 수십 개 이하, 노트북 하나로 충분 | 노트북 내 **스레드 병렬**이 단순 |
 | 청크별 **개별 재시도·알림·이력**이 필요 | **For each** |
-| 실패한 청크만 사람이 확인 후 **다시 실행**하고 싶음 | For each + **Repair run** (멱등한 쓰기 필수) |
+| 실패한 청크만 골라 **다시 실행**하고 싶음 | Repair run은 반복 하나만 고를 수 없음. 반복별 **retry**를 설정하거나, 실패한 청크만 입력으로 주어 새로 실행 (멱등한 쓰기 필수) |
 | 입력 목록이 매우 큼 | 입력 제한(5,000자/48 KB/10,000자) 확인, lookup 방식 고려 |
 
 # 10. 확인이 더 필요한 부분
 
-- 반복 중 일부가 실패했을 때 **For each task 전체의 상태**가 어떻게 되는지, **Repair 시 실패한 반복만** 다시 실행되는지 아니면 For each 전체가 다시 실행되는지는 이번에 공식 문서에서 확인하지 못했습니다. 상세는 공식 문서의 "Run and monitor a job with a For each task" 등을 확인하세요.
+- **Repair run으로 For each의 개별 반복만 다시 실행할 수는 없습니다.** (공식 문서) 일부 반복이 실패했을 때 For each task 전체의 상태는 문서에서 확인하지 못했습니다. (확인 필요)
 - 어느 쪽이든 안전하도록 **각 반복을 멱등하게(replaceWhere)** 만들어 두면 전체가 다시 실행돼도 문제가 없습니다.
 
 # 11. 한 줄 정리
@@ -172,4 +172,5 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 ## 🔗 참고
 - [Use a For each task to run another task in a loop](https://docs.databricks.com/aws/en/jobs/tasks/for-each)
 - [Troubleshoot and repair job failures](https://docs.databricks.com/aws/en/jobs/repair-job-failures)
+
 {% endraw %}

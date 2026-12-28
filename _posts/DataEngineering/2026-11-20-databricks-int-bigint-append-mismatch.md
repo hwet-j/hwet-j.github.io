@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-int-bigint-append-mismatch/
 
 date: 2026-11-20
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-28
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
@@ -136,7 +136,7 @@ spark.sql(f"DROP TABLE IF EXISTS {tbl}")     # 정리
 - 자동으로 타입을 넓히려면 **스키마 진화가 켜져 있고, 대상 테이블에 type widening이 켜져 있고, 소스 타입이 더 넓고, 그 변경이 지원**되어야 합니다.
 - **type widening이 꺼져 있으면 스키마 진화는 대상 컬럼 타입에 맞게 downcast를 시도**합니다.
 - **지원되는 변경은 넓히는 방향뿐**입니다(`INT → BIGINT`, `FLOAT → DOUBLE`, `DECIMAL` 정밀도 확대 등). **`BIGINT → INT`로 좁히는 변경은 목록에 없습니다.** 그래서 한 번 BIGINT로 바꾸면 되돌릴 수 없다는 판단이 맞습니다.
-- 켜면 **DBR 15.4 LTS 이상**에서 사용하고, **reader/writer 프로토콜이 올라가며**, 켜진 테이블은 **DBR 15.4 LTS 이상에서만 읽을 수 있고**, 비-Databricks 소비자에게 Delta Sharing으로 공유할 수 없습니다. (→ Type widening, Delta 프로토콜 글)
+- 켜면 **DBR 15.4 LTS 이상**에서 사용하고, **reader/writer 프로토콜이 올라가며**, 켜진 테이블은 **DBR 15.4 LTS 이상에서만 읽을 수 있고**, Delta Sharing(OpenSharing) 공유는 **DBR 16.1 이상**끼리, 오픈소스 수신자는 **OpenSharing Spark 커넥터 3.3 이상**에서 지원합니다. (→ Type widening, Delta 프로토콜 글)
 
 ## 조합별 정리
 

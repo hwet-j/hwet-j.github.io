@@ -13,11 +13,11 @@ published: true
 permalink: /dataengineering/databricks-sftp-network-source-ip/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
-공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-19) Azure/GCP는 구성 방식이 다르며 확인하지 못했습니다.    
+공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-19) 7장은 **Classic 컴퓨트 + AWS** 조건의 구체 점검입니다. Azure/GCP는 구성 방식이 다르며 확인하지 못했습니다.    
 [SFTP 수집](https://docs.databricks.com/aws/en/ingestion/sftp) ·
 [Classic 네트워킹](https://docs.databricks.com/aws/en/security/network/classic/) ·
 [Serverless 네트워킹](https://docs.databricks.com/aws/en/security/network/serverless-network-security/) ·
@@ -30,7 +30,7 @@ last_modified_at: 2026-11-19
 
 # 1. 상황
 
-한쪽 조직(Source)의 **파일 서버**에 있는 파일을, 다른 조직(Target)의 **Databricks**가 SFTP로 가져오려는 구성입니다. Source 쪽 **외부망 인바운드는 차단될 예정**이라서, 두 조직 사이에 **임시 전용 구간** 을 두는 상황입니다.
+한쪽 조직(Source)의 **파일 서버**에 있는 파일을, 다른 조직(Target)의 **Databricks**가 SFTP로 가져오려는 구성입니다. Source 쪽 **외부망 인바운드는 차단될 예정**이라서, 두 조직 사이에 **임시 전용 구간**을 두는 상황입니다.
 
 ```
  [Databricks (Target 쪽 클라우드)]

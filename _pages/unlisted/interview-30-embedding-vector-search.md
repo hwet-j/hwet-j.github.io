@@ -88,6 +88,8 @@ results = index.similarity_search(
 )
 ```
 
+storage-optimized 엔드포인트에서는 `filters="allowed_group = 'cs_team'"`처럼 문자열로 씁니다.
+
 # 5. 권한은 직접 챙겨야 한다
 
 Databricks AI Search 문서는 **행·컬럼 단위 권한을 지원하지 않는다**고 밝히고, 필터로 애플리케이션에서 구현하라고 안내합니다. 원본 테이블에 행 필터가 있어도 인덱스가 알아서 지켜 주지 않습니다.

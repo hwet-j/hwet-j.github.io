@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-mysql-binlog/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -45,7 +45,7 @@ CALL mysql.rds_set_configuration('binlog retention hours', 168);   -- 보존 7�
 - binlog는 **`binlog_format` DB 클러스터 파라미터**(`ROW`/`STATEMENT`/`MIXED`)로 켜고, **기본값은 `OFF`**입니다. `OFF`로 두면 `log-bin`도 자동으로 `OFF`가 됩니다.
 - **기본 파라미터 그룹은 수정할 수 없어**, 커스텀 클러스터 파라미터 그룹을 만들어 연결해야 합니다. **`OFF`에서 다른 값으로 바꿀 때 클러스터 재부팅**이 필요합니다.
 - `binlog_row_image`도 **수정 가능한 클러스터 파라미터**입니다.
-- Aurora MySQL은 **binlog 파일에 직접 접근할 수 없고**, 보존은 `mysql.rds_set_configuration('binlog retention hours', N)`로 정합니다. **기본 24시간, 최대 2160시간(90일)** (Aurora MySQL 2.11.0 이상, 3).
+- Aurora MySQL은 **binlog 파일에 직접 접근할 수 없고**, 보존은 `mysql.rds_set_configuration('binlog retention hours', N)`로 정합니다. 설정하지 않으면(`NULL`) 보통 하루 안에 정리되고, **최대 2160시간(90일)** (Aurora MySQL 2.11.0 이상, 3).
 - AWS는 일반 복제용으로 `MIXED`를 권장하지만, Databricks 커넥터와 DMS CDC는 **`ROW`** 가 필요합니다. DMS는 추가로 `binlog_row_image=FULL`을 요구합니다.
 
 # 4. 확인 SQL

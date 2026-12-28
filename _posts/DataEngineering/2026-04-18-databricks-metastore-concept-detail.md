@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-metastore-concept-detail/
 
 date: 2026-04-18
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -106,7 +106,7 @@ Metastore > Catalog > Schema > Table / View
 | 외부 테이블 삭제 시 데이터 파일 유지 | 공식 문서 | 외부 테이블 문서 (직접 테스트 아님) |
 | 관리형은 기본·권장, UC가 저장·최적화 책임, 삭제 후 복구 기간(기본 7일) 뒤 파일 삭제 | 공식 문서 | 관리형 테이블 문서 (직접 테스트 아님) |
 | 메타스토어가 저장하는 정보 목록, 도서관 비유, 실무 점검 항목 | 내가 아는 내용 | 일반적인 설명이며 공식 문서와는 일부만 대조함 |
-| Hive 이름 체계 | 추정 | 이번에 확인하지 못함 (확인 필요) |
+| Hive 이름 체계 | 공식 문서 | Unity Catalog 워크스페이스에서는 `hive_metastore.schema.table`로 접근 |
 
 # 한 줄 정리
 

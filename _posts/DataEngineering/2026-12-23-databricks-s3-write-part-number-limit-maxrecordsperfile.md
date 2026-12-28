@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-s3-write-part-number-limit-maxrecordsperfile/
 
 date: 2026-12-23
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-28
 ---
 
 공식 문서와 Databricks KB를 확인해 정리했습니다. (확인일: 2026-12-23) 해결 자체는 제가 직접 적용했지만, 그 밖의 대안은 직접 테스트하지 않았습니다.    
@@ -74,7 +74,7 @@ SQLSTATE: 58030
 | `Suppressed ... invalid state: COLUMN` | 첫 에러 뒤에 정리(abort)하다 난 **후속 에러**. 메시지에도 "이전에 던져진 에러 때문일 것"이라고 적혀 있음 |
 | 가장 아래 `partNumber must be between 1 and 10000 ..., but is 10001` | **진짜 원인**. S3 멀티파트 업로드의 파트 번호가 10,001번째가 됨 |
 
-스택에서 `S3ABlockOutputStream.uploadCurrentBlock`, `ParquetFileWriter.writeColumnChunk`가 보이는 것으로 볼 때, 하나의 Parquet 파일을 S3에 스트리밍으로 쓰다가 파트 수가 한도를 넘은 것입니다. 파일 이름이 `part-00000`인 것은 그 태스크의 첫 번째 파일이라는 뜻입니다.
+스택에서 `S3ABlockOutputStream.uploadCurrentBlock`, `ParquetFileWriter.writeColumnChunk`가 보이는 것으로 볼 때, 하나의 Parquet 파일을 S3에 스트리밍으로 쓰다가 파트 수가 한도를 넘은 것입니다. 파일 이름의 `part-00000`은 **0번 태스크**가 쓴 파일, `c000`은 그 태스크가 쓴 **첫 번째 파일**이라는 뜻입니다.
 
 # 3. 원인
 
@@ -266,7 +266,7 @@ df.repartition(200).write.mode("append").saveAsTable("SALES.ORDERS_DOC")
 | 디스크 | 셔플은 중간 파일을 로컬 디스크에 많이 만들고(`spark.local.dir`), 오래 유지되면 디스크를 많이 쓸 수 있습니다. 전체 데이터를 셔플하면 워커 로컬 디스크 여유도 확인해야 합니다 | Spark RDD 가이드 |
 
 - 그래서 `n`을 너무 **작게** 잡으면 파티션 하나가 커져서 익스큐터 OOM이나 spill이 늘고, 파일도 다시 커집니다. 한 행이 큰 BLOB 컬럼은 행 하나도 메모리에 올려야 해서 더 민감합니다.
-- 컬럼을 지정한 `repartition(col)`은 해시로 나누므로 값이 쏠리면 특정 파티션이 커집니다. 파일 크기를 맞추는 용도라면 컬럼 없이 `repartition(n)`(라운드로빈 성격)이 쏠림 측면에서 낫다고 알려져 있지만, 이 글에서는 문서로 확인하지 못했습니다. (확인 필요)
+- 컬럼을 지정한 `repartition(col)`은 해시로 나누므로 값이 쏠리면 특정 파티션이 커집니다. 파일 크기를 맞추는 용도라면 컬럼 없이 `repartition(n)`을 쓰는 편이 낫습니다. 실행 계획에 `RoundRobinPartitioning(n)`으로 나오며 행을 고르게 나눕니다.
 - **셔플 자체를 피하는 쪽**이 더 안전할 수 있습니다. 읽는 쪽(JDBC `numPartitions`)에서 처음부터 태스크당 데이터를 작게 나누고, 쓰는 쪽은 `maxRecordsPerFile`로 파일 상한을 두는 방식입니다. 이 경우 전체 데이터를 다시 섞지 않습니다.
 - `n` 값은 설명용 숫자가 아니라, 전체 용량 ÷ 목표 파티션 크기에서 출발해 Spark UI의 셔플 읽기·spill 지표로 확인하면서 조정하는 것이 안전합니다.
 

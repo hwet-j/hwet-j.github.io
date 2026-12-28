@@ -45,6 +45,7 @@ broadcast  : 작은 표를 복사 → 큰 표는 제자리에서 조회
 | 설정 | 기본값 | 뜻 |
 |---|---|---|
 | `spark.sql.autoBroadcastJoinThreshold` | 10MB | 이보다 작다고 추정되면 자동 broadcast. `-1`이면 끔 |
+| `spark.databricks.adaptive.autoBroadcastJoinThreshold` | 30MB | Databricks에서 AQE가 **실행 중에** broadcast로 바꾸는 기준 |
 | `spark.sql.broadcastTimeout` | 300초 | broadcast 대기 시간 |
 
 ```python

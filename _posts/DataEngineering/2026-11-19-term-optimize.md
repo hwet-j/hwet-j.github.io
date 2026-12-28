@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-optimize/
 
 date: 2026-11-19
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -46,7 +46,7 @@ last_modified_at: 2026-12-10
 
 # 4. 주의점
 
-- 비트패킹 최적화는 멱등이라고 문서가 밝힌다. (자세한 조건은 공식 문서 참고)
+- bin-packing(작은 파일 병합)은 멱등이다. 같은 데이터에 두 번 실행하면 두 번째는 효과가 없다고 문서가 밝힌다.
 - 새 테이블은 ZORDER나 파티션보다 Liquid Clustering부터 검토한다.
 
 # 5. 이 글의 근거

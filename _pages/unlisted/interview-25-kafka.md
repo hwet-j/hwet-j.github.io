@@ -73,7 +73,7 @@ Kafka 안에서 읽고 쓰는 것은 트랜잭션으로 exactly-once가 가능�
 |---|---|
 | `acks=all` | 복제본까지 저장된 뒤 성공으로 봄 |
 | `enable.idempotence=true` | 재시도로 생기는 중복을 막음. Kafka 3.0부터 기본값 |
-| `min.insync.replicas` | 최소 몇 벌이 저장돼야 성공인지 (확인 필요) |
+| `min.insync.replicas` | `acks=all`일 때 쓰기가 성공하는 데 필요한, 리더를 포함한 동기화 복제본의 최소 수 |
 
 이 멱등성은 **전송 재시도**의 중복만 막습니다. 애플리케이션이 같은 주문을 두 번 보내면 두 건입니다.
 

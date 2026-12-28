@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-streaming-table-full-refresh/
 
 date: 2026-11-26
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -44,7 +44,7 @@ last_modified_at: 2026-11-26
 
 | 구분 | 예 |
 |---|---|
-| 스키마 | 컬럼 이름 변경, 타입 축소·호환 불가 변경, 컬럼 하드 삭제 |
+| 스키마 | 컬럼 이름 변경(column mapping을 켜지 않은 경우), 타입 축소·호환 불가 변경, 컬럼 하드 삭제 |
 | 레이아웃 | 레거시 파티셔닝 → 클러스터링 |
 | 소스 | 읽는 소스 변경, 소스 테이블 DROP 후 재생성 |
 | 상태 연산 | 집계 키/함수, 조인, 중복 제거 변경 |

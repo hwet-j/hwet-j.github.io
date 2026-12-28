@@ -85,14 +85,20 @@ watermark보다 늦게 온 데이터는 집계에서 **버려질 수 있습니�
 소스가 재전송하면 중복이 생깁니다. 키 기준 `dropDuplicatesWithinWatermark`, 또는 `foreachBatch`에서 `MERGE`로 멱등하게 씁니다.
 
 ```python
+from pyspark.sql import Window, functions as F
+
 def upsert(batch_df, batch_id):
-    batch_df.dropDuplicates(["order_id"]).createOrReplaceTempView("u")
+    # 같은 키가 한 배치에 여러 번 오면 가장 최신 변경만 남긴다
+    w = Window.partitionBy("order_id").orderBy(F.col("updated_at").desc())
+    (batch_df.withColumn("rn", F.row_number().over(w))
+        .filter("rn = 1").drop("rn").createOrReplaceTempView("u"))
     batch_df.sparkSession.sql("""
       MERGE INTO main.sales.orders t USING u ON t.order_id = u.order_id
-      WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *""")
+      WHEN MATCHED AND u.updated_at > t.updated_at THEN UPDATE SET *
+      WHEN NOT MATCHED THEN INSERT *""")
 ```
 
-`foreachBatch`는 재시도될 수 있으므로 **같은 배치가 두 번 와도 결과가 같게** 써야 합니다.
+`foreachBatch`는 재시도될 수 있으므로 **같은 배치가 두 번 와도 결과가 같게** 써야 합니다. `updated_at` 비교를 넣으면 늦게 도착한 옛 변경이 최신 값을 덮지 않습니다.
 
 ## 4-3. 출력 모드
 

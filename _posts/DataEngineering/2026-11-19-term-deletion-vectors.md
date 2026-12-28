@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deletion-vectors/
 
 date: 2026-11-19
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -67,7 +67,7 @@ Row-level concurrency의 **필수 조건**이 deletion vectors입니다. 변경�
 | **읽기** | Databricks Runtime **12.2 LTS 이상** |
 | Photon 있는 DBR | MERGE/UPDATE/DELETE를 12.2 LTS 이상에서 지원 |
 | Photon 없는 DBR | DELETE 12.2 LTS+, UPDATE 14.1+, MERGE 14.3 LTS+ |
-| Delta 테이블 기본값 | **명시적으로 활성화**해야 함 (워크스페이스 설정으로 신규 테이블에 자동 활성화될 수 있고, 기본 설정은 리전별로 다름) |
+| Delta 테이블 기본값 | 신규 테이블은 **워크스페이스 설정(Auto-Enable Deletion Vectors)에 따라 다름.** 기본값은 리전별로 다르고, 테이블 속성으로 직접 켤 수도 있음 |
 
 - **프로토콜 업그레이드 경고**: deletion vectors를 켜면 테이블 프로토콜이 업그레이드되어, **deletion vectors를 지원하지 않는 클라이언트는 이 테이블을 읽을 수 없게 됩니다.** 외부 엔진(다른 Spark, 다른 도구)이 읽는 테이블이라면 사전에 호환성을 확인하세요.
 - DBR 16.4 LTS 이상에서는 deletion vectors **테이블 기능을 제거(drop)** 해서 다른 클라이언트와 호환시킬 수 있습니다. (DBR 14.3 LTS 이상에서는 레거시 방식으로 가능)
@@ -103,11 +103,11 @@ deletion vectors는 행을 **논리적으로** 가릴 뿐이라, 물리 파일�
 purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습니다.** 완전히 지우려면:
 
 1. `REORG TABLE ... APPLY (PURGE)` 실행
-2. 그 purge가 끝난 시각 이후를 기준으로 **`VACUUM`** 을 실행해 이전 버전의 파일을 물리적으로 제거
+2. purge가 끝난 뒤 **VACUUM 보존 기간(기본 7일)이 지나면** `VACUUM`을 실행해 이전 버전의 파일을 물리적으로 제거
 
 큰 테이블에서 purge 성능을 높이려면 `spark.databricks.delta.reorg.purgeMode`를 `rows`로 설정할 수 있습니다. (기본값 `all`은 모든 Parquet 파일 푸터를 스캔해서 느릴 수 있고, `rows`는 소프트 삭제된 행이 있는 파일만 처리)
 
-# 6-1. Delta Lake(오픈소스) 문서와의 대조 (2026-12-11 확인)
+# 6-1. Delta Lake(오픈소스) 문서와의 대조
 
 [Delta Lake: Deletion vectors](https://docs.delta.io/latest/delta-deletion-vectors.html)와 대조한 내용입니다. 직접 테스트가 아니라 문서 비교입니다.
 

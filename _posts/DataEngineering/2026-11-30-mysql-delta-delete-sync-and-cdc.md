@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/mysql-delta-delete-sync-and-cdc/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
@@ -144,7 +144,7 @@ WHEN NOT MATCHED BY SOURCE AND t.created_at >= current_date() - INTERVAL 2 YEAR 
 MERGE INTO sales_dw.orders t USING src s ON t.order_id = s.order_id
 WHEN MATCHED AND s.is_deleted = 'Y' THEN DELETE
 WHEN MATCHED THEN UPDATE SET *
-WHEN NOT MATCHED AND s.is_deleted <> 'Y' THEN INSERT *
+WHEN NOT MATCHED AND NOT (s.is_deleted <=> 'Y') THEN INSERT *  -- is_deleted가 NULL인 새 행도 들어가게 <=> 사용
 ```
 - **원천 시스템 변경**(플래그 도입, `updated_at` 갱신 보장)이 필요하고, 이미 물리 삭제된 과거 행에는 효과가 없습니다.
 
@@ -156,9 +156,9 @@ JDBC로 **전체 스냅샷**을 읽는 구조라면, Databricks의 **AUTO CDC FR
 |---|---|---|
 | 기본 동작 | 키가 타깃에 없으면 **삽입**, 있으면 **값이 바뀐 경우에만 갱신**, **타깃에는 있고 소스에는 없는 키는 삭제** | **공식 문서(원문 확인)** |
 | 스냅샷 공급 | `source`는 테이블/뷰 이름 또는 **(스냅샷 DataFrame, 버전)을 돌려주는 Python 함수**. SQL은 `FROM SNAPSHOT (...)` + 선택적 **`WITH VERSION (...)`** | **공식 문서(원문 확인)** |
-| 제약 | **expectations 정의 불가** | **공식 문서(원문 확인)** |
+| 제약 | **AUTO CDC 플로우와 같은 타깃을 공유할 때** 스냅샷 플로우에 expectations 정의 불가 | **공식 문서(원문 확인)** |
 | 조합 | **SCD Type 1 타깃**에서는 정기 스냅샷 + 그 사이의 저지연 CDC 피드를 **함께** 쓸 수 있음 (트리거 파이프라인 조건) | **공식 문서(원문 확인)** |
-| 한계 | **스냅샷 사이의 중간 변경은 알 수 없음** (A→B→C가 A→C로 보임) | 검색 요약. **열람한 페이지에서 해당 문구를 찾지 못함** → 구조상의 해석(추정)으로 취급 |
+| 한계 | **스냅샷 사이의 중간 변경은 알 수 없음** (A→B→C가 A→C로 보임) | **공식 문서** |
 | 위험 | 스냅샷이 **아직 로딩 중**일 때 비교하면 **잘못된 삭제** 가능 | 구조상의 해석(추정). 삭제 규칙이 "소스에 없는 키 삭제"인 점에서 도출 |
 
 - 대용량이면 매번 전체 스냅샷 비용이 크므로 5-1(PK만 조회)이 가볍습니다. (추정)
@@ -184,14 +184,14 @@ JDBC/Lakehouse Federation 기반의 **커서(시간 컬럼) 증분** 커넥터�
 
 | 도구 | 테이블 지정 | Delta 반영 |
 |---|---|---|
-| **Databricks Lakeflow Connect (Integrated CDC 파이프라인)** | 파이프라인 정의에서 `source_schema`, `source_table` 지정 | 커넥터가 적용. 기능 표에서 **SCD type 2 지원이 확인됨** |
+| **Databricks Lakeflow Connect (Integrated CDC 파이프라인)** | 파이프라인 정의에서 `source_schema`, `source_table` 지정 | 커넥터가 적용. **SCD Type 1(기본)과 Type 2** 지원 |
 | **AWS DMS → S3** | table mapping의 selection rule | CDC 파일의 **`Op`(I/U/D)** 를 **AUTO CDC 또는 `MERGE`** 로 반영 |
 
 Databricks 문서 현황:
 - MySQL 적재는 **Integrated CDC 파이프라인**(추출과 적용을 한 파이프라인에서)을 안내합니다.
 - **gateway 기반 아키텍처는 Public Preview이며 신규 고객에게 제공되지 않습니다.**
-- Integrated CDC 파이프라인 자체의 **GA/Beta 표기는 열람한 페이지에 없습니다.** → 워크스페이스에서 사용 가능한지, 출시 상태를 **직접 확인**해야 합니다.
-- **행 단위 DELETE가 어떻게 반영되는지는 열람한 페이지에 서술이 없습니다.** 삭제 반영이 목적이면 **도입 전에 반드시 확인**해야 합니다. (미확인)
+- **Integrated CDC 파이프라인은 2026-10-15에 GA**가 되었습니다. 기본은 예약(triggered) 실행이고 연속 모드는 Beta입니다.
+- binlog에서 **INSERT·UPDATE·DELETE**를 모두 가져와 설정한 SCD 유형으로 반영합니다. 기본값은 **SCD_TYPE_1**(최신 상태만 유지)이고 **SCD_TYPE_2**(이력 유지)를 고를 수 있습니다. (공식 문서, 직접 테스트 아님)
 
 DMS를 쓸 때의 주의 (AWS DMS 문서 **원문 확인**, 2026-11-30):
 - 기본값(`CdcInsertsOnly=false`)에서 CSV/Parquet CDC 레코드의 **첫 필드에 `I`/`U`/`D`** 가 들어갑니다.
@@ -239,7 +239,7 @@ WHERE Variable_name IN ('log_bin', 'binlog_format', 'binlog_row_image');
 
 -- 2) 지금 binlog를 읽고 있는 접속 (PROCESS 권한 필요)
 SELECT id, user, host, command, time, state
-FROM information_schema.processlist
+FROM performance_schema.processlist  -- 5.7이나 performance_schema가 꺼진 환경은 information_schema.processlist
 WHERE command LIKE 'Binlog Dump%';
 ```
 
@@ -253,7 +253,7 @@ WHERE command LIKE 'Binlog Dump%';
 - AWS 문서는 일반 복제용으로 `MIXED`를 권장하지만, **Databricks 커넥터와 DMS CDC는 `ROW`가 필요**합니다.
 - **`binlog_row_image`는 Aurora에서 수정 가능한 클러스터 파라미터**로 나열됩니다. (원문 확인)
 - 재부팅 후 **실제 반영 여부**(`SHOW GLOBAL VARIABLES`)를 반드시 재확인하세요. (재확인 권고)
-- Aurora MySQL은 **binlog 파일에 직접 접근할 수 없다**고 문서에 적혀 있습니다. `SHOW BINARY LOGS` 같은 명령의 동작은 **MySQL 매뉴얼이 접속 차단(403)으로 열리지 않아 확인하지 못했습니다.** (일반 지식)
+- Aurora MySQL은 **binlog 파일에 직접 접근할 수 없다**고 문서에 적혀 있습니다. `SHOW BINARY LOGS`는 서버의 로그 파일 목록을 보여 주며 `REPLICATION CLIENT` 권한이 필요합니다. (MySQL 매뉴얼)
 
 # 8. CDC 적용 전 확인 사항 (보완 체크리스트)
 
@@ -264,7 +264,7 @@ WHERE command LIKE 'Binlog Dump%';
   ```sql
   CALL mysql.rds_set_configuration('binlog retention hours', 168);
   ```
-  - Aurora MySQL 문서: 설정하지 않으면 **기본 24시간**, 최대 **2160시간(90일)** (Aurora MySQL 2.11.0 이상, 3). 최대보다 큰 값은 최대로 적용됩니다.
+  - Aurora MySQL 문서: 설정하지 않으면 기본값은 `NULL`이고 **보통 하루 안에 정리**됩니다(보장된 보존 시간이 아님). CDC에는 반드시 값을 지정합니다. 최대 **2160시간(90일)** (Aurora MySQL 2.11.0 이상, 3). 최대보다 큰 값은 최대로 적용됩니다.
 - [ ] **복제 계정 권한**:
   - `REPLICATION SLAVE`, `REPLICATION CLIENT` (전체 `*.*`)
   - 대상 테이블 `SELECT`
@@ -280,14 +280,14 @@ WHERE command LIKE 'Binlog Dump%';
 
 | 항목 | 확인된 내용 |
 |---|---|
-| Lakeflow Connect의 MySQL 반영 방식 | MySQL 페이지 기능 표에서 확인된 것은 **SCD type 2 지원**. Type 1은 열람한 페이지에서 확인하지 못함 (확인 필요) |
-| Lakeflow Connect의 삭제 처리 | 행 단위 DELETE 처리 방식이 열람한 페이지에 서술 없음. 도입 전 확인 필요 |
+| Lakeflow Connect의 MySQL 반영 방식 | `scd_type` 기본값은 **SCD_TYPE_1**, 이력이 필요하면 SCD_TYPE_2 |
+| Lakeflow Connect의 삭제 처리 | binlog에서 DELETE를 읽어 반영 |
 | query-based와 SCD Type 2 | SCD2 자체는 **지원**. **물리 삭제 동기화(Beta)와 SCD2 조합**이 불가 |
 | query-based 설정 | `primary_keys`, API 설정이 필요. **논리 삭제는 `deletion_condition`(API)** 으로 가능 |
 | 복제 권한 | `REPLICATION SLAVE/CLIENT` 외에 **대상 테이블 `SELECT`, `mysql.user`의 `SELECT(plugin,user)`** 필요, **`mysql_native_password` 미지원** |
 | Aurora 요건 | reader 불가, writer + binlog. **RDS Proxy 미지원, MariaDB 미지원, 최소 버전 있음**. RDS는 read replica 가능 |
 | binlog 보존 | 7일 권장, 최소 24시간, 설정 명령은 `rds_set_configuration` |
-| 파라미터 변경 후 재부팅 | Aurora는 binlog `OFF`에서 다른 값으로 바꿀 때 재부팅 필요(AWS 문서, 검색 확인). 파라미터별 필요 여부는 개별 확인 |
+| 파라미터 변경 후 재부팅 | Aurora는 binlog `OFF`에서 다른 값으로 바꿀 때 재부팅 필요(AWS 문서). 파라미터별 필요 여부는 개별 확인 |
 | 삭제 반영 방안 | 스냅샷 비교(**AUTO CDC FROM SNAPSHOT**)도 선택지 (5-3) |
 | 1일 고정 증분 | job 실패 시 누락 가능. 개선 코드와 **트랜잭션 지연 위험** 참고 |
 | DMS `Op` 컬럼(I/U/D) | **`CdcInsertsOnly`/`CdcInsertsAndUpdates`는 삭제가 누락**되고, **`TimestampColumnName`을 순서(sequence) 후보로** 쓸 수 있음 |
@@ -314,18 +314,19 @@ WHERE command LIKE 'Binlog Dump%';
 | `MERGE ... WHEN NOT MATCHED BY SOURCE` 문법과 조건 | **공식 문서(원문 확인)** | Databricks MERGE INTO 페이지: 조건은 **타깃 컬럼만** 참조, 동작은 `DELETE`/`UPDATE`, 여러 절은 순서대로 평가되며 **마지막 절을 제외하고 조건 필요**. 버전은 페이지의 "Databricks Runtime 12.2 LTS or above" 표기(이미지 대체 텍스트) |
 | AUTO CDC의 SCD 1/2, `apply_as_deletes`, `sequence_by` 조건 | **공식 문서** | Databricks AUTO CDC 페이지 |
 | AUTO CDC FROM SNAPSHOT의 삭제 도출, `WITH VERSION`, expectations 불가, CDC 피드와 조합 | **공식 문서(원문 확인)** | Databricks `create_auto_cdc_from_snapshot_flow`, AUTO CDC 페이지 |
-| 스냅샷 사이 중간 변경 유실, 로딩 중 스냅샷의 오삭제 위험 | **추정** | 열람한 페이지에서 직접 서술을 찾지 못함. 삭제 규칙에서 도출한 해석 |
-| DMS `Op`(I/U/D), `CdcInsertsOnly`/`CdcInsertsAndUpdates`, `TimestampColumnName`(CDC=커밋 시각, full load=전송 시각), binlog 저장 위치 제한, read replica 유실 경고, 권한, binlog 요건 | **공식 문서(원문 확인)** | AWS DMS 사용자 가이드의 S3 타깃, MySQL 소스 페이지 (2026-11-30 열람) |
+| 스냅샷 사이 중간 변경 유실 | **공식 문서** | Databricks CDC 개요 페이지 |
+| 로딩 중 스냅샷의 오삭제 위험 | **추정** | 삭제 규칙에서 도출한 해석 |
+| DMS `Op`(I/U/D), `CdcInsertsOnly`/`CdcInsertsAndUpdates`, `TimestampColumnName`(CDC=커밋 시각, full load=전송 시각), binlog 저장 위치 제한, read replica 유실 경고, 권한, binlog 요건 | **공식 문서(원문 확인)** | AWS DMS 사용자 가이드의 S3 타깃, MySQL 소스 페이지 (2026-11-30 확인) |
 | `CdcInserts*`가 DELETE를 기록하지 않는다는 점 | **공식 문서 서술에서 도출** | 두 설정의 서술(INSERT만 / INSERT+UPDATE만)에서 도출한 해석 |
-| Aurora `binlog_format` 클러스터 파라미터(기본 OFF), `OFF`→변경 시 재부팅, `binlog_row_image` 수정 가능, binlog 보존 기본 24시간·최대 90일 | **공식 문서(원문 확인)** | AWS Aurora 사용자 가이드 binlog 복제 설정, 파라미터 레퍼런스 페이지 |
-| `SHOW GLOBAL VARIABLES`, processlist `Binlog Dump`, `SHOW BINARY LOGS` | **일반 지식(공식 확인 안 함)** | MySQL 매뉴얼(dev.mysql.com)이 접속 차단(403)으로 열리지 않아 확인하지 못함 |
+| Aurora `binlog_format` 클러스터 파라미터(기본 OFF), `OFF`→변경 시 재부팅, `binlog_row_image` 수정 가능, binlog 보존 기본값(NULL)·최대 90일 | **공식 문서(원문 확인)** | AWS Aurora 사용자 가이드 binlog 복제 설정, 파라미터 레퍼런스 페이지 |
+| `SHOW BINARY LOGS`, processlist와 `Binlog Dump` | **공식 문서** | MySQL 8.4 매뉴얼 (직접 테스트 아님) |
 | 5-1의 안전장치(임계치), 범위 제한 조건, 대형 테이블 비교 방식, 커밋 지연 위험 | **추정(설계 제안)** | 문서 규칙을 조합한 설계 |
 | 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: 기록해 두지 않았습니다 |
 
 # 12. 한 줄 정리
 
 - **시간 컬럼 JDBC 증분은 물리 삭제를 반영하지 못한다.** 삭제만 필요하면 **증분 `MERGE` 후 PK 전체 비교**(안전장치 포함)가 변경 범위가 가장 작다.
-- **로그 기반 CDC는 가능**하지만 **Aurora writer 접속, binlog ROW/FULL, 7일 보존, 복제 권한, 수집 도구**가 필요하다. Lakeflow Connect의 **행 삭제 반영 방식과 출시 상태는 도입 전에 직접 확인**한다.
+- **로그 기반 CDC는 가능**하지만 **Aurora writer 접속, binlog ROW/FULL, 7일 보존, 복제 권한, 수집 도구**가 필요하다. Lakeflow Connect의 MySQL Integrated CDC는 **GA이고 행 삭제도 반영**한다.
 
 # 관련 용어
 [CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [SCD Type 1/2](/dataengineering/term-scd-type-1-2/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/), [Staging 후 전환 패턴](/dataengineering/term-staging-swap-pattern/)

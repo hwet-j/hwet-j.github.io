@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-scd-type-1-2/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -102,7 +102,7 @@ dp.create_auto_cdc_flow(
 | 순서 어긋남 | **`sequence_by`** 로 처리. 정렬 가능한 타입이어야 하고 **NULL 불가**. 여러 기준은 `STRUCT(...)`로 묶음 |
 | 일부 컬럼만 이력 제외 | `track_history_except_column_list` (SQL: `TRACK HISTORY ON * EXCEPT (...)`)에 적은 컬럼은 **새 버전을 만들지 않고 현재 행을 덮어씀** |
 | 삭제 | `apply_as_deletes` (SQL: `APPLY AS DELETE WHEN`). Type 1은 키가 사라지고, Type 2는 `__END_AT`이 채워짐 |
-| 전체 비우기 | `apply_as_truncates` (bitemporal 타깃은 미지원) |
+| 전체 비우기 | `apply_as_truncates` (**SCD Type 1만 지원**. Type 2와 bitemporal은 미지원) |
 
 - `AUTO CDC`는 기존 `APPLY CHANGES`를 대체하는 이름이며 **문법이 같습니다.**
 
@@ -113,11 +113,11 @@ dp.create_auto_cdc_flow(
 | "Type 2면 삭제도 행이 지워진다" | **지워지지 않고 `__END_AT`이 닫힘** |
 | "SCD는 Databricks 기능이다" | **모델링 개념**. AUTO CDC가 이를 **구현하는 옵션**을 제공 |
 | "Type 1이 항상 단순해서 좋다" | 이력이 필요해지면 **되돌릴 수 없음** (이미 덮어쓴 값은 복구 불가) |
-| "Lakeflow MySQL 커넥터도 Type 1/2 다 된다" | 열람한 페이지의 기능 표에서 확인된 것은 **Type 2**. **Type 1은 확인 못 함** (본문 글 참고) |
+| "Lakeflow MySQL 커넥터는 Type 2만 된다" | **둘 다 지원**. `scd_type` 기본값은 `SCD_TYPE_1` |
 
 # 6. 그 밖의 Type (참고, 공식 문서 아님)
 
-- 일반 데이터 모델링에는 Type 0(고정), Type 3(이전 값 컬럼 1개 보관), Type 6(혼합) 등도 있으나, 이번에 Databricks 문서로 확인한 것은 **Type 1/2뿐**입니다.
+- 일반 데이터 모델링에는 Type 0(고정), Type 3(이전 값 컬럼 1개 보관), Type 6(혼합) 등도 있으나, Databricks 문서가 다루는 것은 **Type 1/2**입니다.
 
 # 7. 한 줄 정리
 - **Type 1 = 덮어쓰기(이력 없음), Type 2 = 행 추가로 이력 보존(`__END_AT IS NULL`이 현재 행).** AUTO CDC의 `stored_as_scd_type`으로 선택한다.

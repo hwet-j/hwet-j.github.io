@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/spark-streaming-join-watermark-incremental/
 
 date: 2026-11-25
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-25, 원문 재확인: 2026-11-30)    
@@ -91,10 +91,10 @@ counts = (events
 ## 3-5. 워터마크가 "먹지 않는" 흔한 실수 (공식 문서의 조건)
 
 ```python
-# (X) 집계 컬럼과 워터마크 컬럼이 다름 - 상태가 정리되지 않음
+# (X) 집계 컬럼과 워터마크 컬럼이 다름 - Append 모드에서는 오류, 그 밖의 모드에서는 상태가 정리되지 않음
 df.withWatermark("time", "1 min").groupBy("time2").count()
 
-# (X) 워터마크를 집계 '뒤'에 선언 - 무시됨
+# (X) 워터마크를 집계 '뒤'에 선언 - Append 모드에서는 오류
 df.groupBy("time").count().withWatermark("time", "1 min")
 
 # (O) 같은 컬럼, 집계 '앞'에서 선언
@@ -203,14 +203,14 @@ joined = orders.join(
 | Left Semi | 오른쪽 워터마크 + 시간 제약 | 왼쪽 워터마크 |
 
 - **Outer join은 워터마크가 필수**입니다. 이유: NULL 결과를 만들려면 **"이 행은 앞으로도 매칭되지 않는다"** 는 것을 엔진이 알아야 하기 때문입니다.
-- 스트림-스트림 조인은 **Append 모드만** 지원합니다.
+- 스트림-스트림 조인은 마이크로배치에서 **Append 모드만** 지원합니다. (Databricks 실시간 모드는 Update 모드만 쓰므로 조건이 다릅니다)
 - 조인 전후에 `mapGroupsWithState`/`flatMapGroupsWithState`는 쓸 수 없습니다.
 
 ## 5-4. Outer join 결과가 "늦게" 나오는 이유
 
 - Outer NULL 행은 **워터마크 지연 + 시간 범위**만큼 기다린 뒤에야 나옵니다.
 - 워터마크는 **마이크로배치가 끝날 때** 전진하고, **다음 배치**가 그 값으로 상태를 정리하고 outer 결과를 냅니다.
-- 마이크로배치는 **새 데이터가 있을 때만** 트리거되므로, 한쪽 스트림에 **데이터가 한동안 안 들어오면 outer 결과가 더 늦어집니다.**
+- 워터마크는 **새 데이터가 들어와야 전진**하므로, 한쪽 스트림에 **데이터가 한동안 안 들어오면 outer 결과가 더 늦어집니다.** 전진한 뒤에는 데이터 없는 배치가 한 번 더 돌아 상태를 정리합니다(`spark.sql.streaming.noDataMicroBatches.enabled` 기본 `true`).
 
 ## 5-5. 매칭을 못 찾아 타겟이 갱신되지 않는 경우 (스트림-스트림 Outer)
 
@@ -238,7 +238,7 @@ joined = orders.join(
 ## 5-6. 운영 제약
 
 - **RocksDB 상태 저장소 + changelog 체크포인팅** 권장.
-- **셔플 파티션 수는 체크포인트 생성 시점에 고정**됩니다. 바꿔도 기존 체크포인트에는 적용되지 않습니다.
+- 셔플 파티션 수는 **체크포인트를 만들 때 정해지고**, `spark.sql.shuffle.partitions`를 바꿔도 기존 체크포인트에는 적용되지 않습니다. 단, **DBR 18 LTS 이상에서 RocksDB 상태 저장소**를 쓰면 `spark.sql.streaming.stateStore.partitions`를 바꾸고 재시작해 상태를 유지한 채 조정할 수 있습니다.
 - 상태 관리 방식(state store)을 바꾸려면 **새 체크포인트 위치**가 필요합니다.
 - Spark 문서("Recovery Semantics after Changes in a Streaming Query")에 따르면 스트림-스트림 조인은 **스키마나 동등 조인 컬럼 변경이 허용되지 않고, 조인 유형(outer ↔ inner) 변경도 허용되지 않으며, 그 밖의 조인 조건 변경은 결과가 정의되지 않습니다.** 허용되지 않는 변경은 재시작한 쿼리가 **예측하기 어려운 오류로 실패할 가능성**이 큽니다. 집계의 그룹 키·집계 함수, 중복 제거 컬럼의 개수·타입 변경도 마찬가지입니다. (원문 확인, 2026-11-30)
 
@@ -249,7 +249,7 @@ joined = orders.join(
 | 연산 | 상태 |
 |---|---|
 | `limit` / `take(n)` | 스트리밍 Dataset에서 미지원 |
-| `distinct` | 미지원 (워터마크와 `dropDuplicates`/`dropDuplicatesWithinWatermark`로 중복 제거) |
+| `distinct` | Spark 문서는 미지원으로 적지만 **Databricks 문서는 지원**. 상태가 무한히 커지지 않게 워터마크와 함께 사용. 대안은 `dropDuplicates`/`dropDuplicatesWithinWatermark` |
 | 정렬 | **집계 이후 + Complete 모드**에서만 |
 | 일부 outer join | 4·5장의 지원 표 참고 |
 | 상태 연산 여러 개 연쇄 | **Update/Complete 모드에서 미지원**. Append에서도 `mapGroupsWithState` 뒤 다른 상태 연산 미지원. → 상태 연산 하나당 쿼리 하나로 분리 |
@@ -280,7 +280,8 @@ joined = orders.join(
 | WHERE, HAVING | O | HAVING은 **더 느린 집계 기법** 사용 |
 | INNER / LEFT / RIGHT / FULL OUTER JOIN | O | Row tracking 필요 |
 | LEFT SEMI | O (조건부) | **조인 조건이 동등(=)만** 일 때. **비동등 조건이면 전체 재계산** |
-| LEFT ANTI, EXISTS/NOT EXISTS, IN/NOT IN | O | |
+| LEFT ANTI, NOT EXISTS, NOT IN | O | |
+| LEFT SEMI, EXISTS, IN | O (조건부) | 조인 조건이 **동등(=)만**일 때. 비동등이면 전체 재계산 |
 | 윈도우 함수 (OVER) | O (조건부) | **PARTITION BY 컬럼을 명시**해야 증분화 |
 | 재귀 CTE (`WITH RECURSIVE`) | **X** | 전체 재계산 |
 | 기대조건(expectation) | 대체로 O | **expectation이 든 뷰를 읽거나, DROP expectation + NOT NULL 컬럼**이면 예외 |
@@ -325,7 +326,7 @@ FROM SALES.ORDERS;
 | 집계 | **불가** | 위와 같음 |
 | `rand()`, `uuid()` 등 | **불가** | 문서는 "그 밖의 비결정적 함수는 미지원"이라고만 서술. **개별 함수명·WHERE 내 동작은 문서에 없음** → 미지원으로 간주 |
 
-- 문서가 제시하는 **롤링 윈도우 대안**: `REPLACE WHERE` 플로우 (`FLOW REPLACE WHERE order_dt >= date_add(current_date(), -7)`). (링크 페이지는 이번에 열람하지 않음)
+- 문서가 제시하는 **롤링 윈도우 대안**: `REPLACE WHERE` 플로우 (`FLOW REPLACE WHERE order_dt >= date_add(current_date(), -7)`).
 - 해결 방향 (추정): SELECT에서 쓰던 `current_date()`는 **조회하는 쪽(뷰 위의 쿼리)** 으로 옮기고, MV에는 **날짜 컬럼 원본**을 담는다.
 
 ## 7-5. 증분이 되고 있는지 확인
@@ -338,7 +339,7 @@ ORDER BY timestamp DESC;
 ```
 
 - 메시지 예: "Flow ... has been planned to be executed as ROW_BASED."
-- 갱신 기법: **FULL_RECOMPUTE**(증분 아님) / **NO_OP**(변경 없음) / 증분(**ROW_BASED, PARTITION_OVERWRITE, WINDOW_FUNCTION, APPEND_ONLY, GROUP_AGGREGATE, GENERIC_AGGREGATE** 중 하나)
+- 갱신 기법: **COMPLETE_RECOMPUTE**(증분 아님) / **NO_OP**(변경 없음) / 증분(**ROW_BASED, PARTITION_OVERWRITE, WINDOW_FUNCTION, APPEND_ONLY, GROUP_AGGREGATE, GENERIC_AGGREGATE** 중 하나)
 - 이유는 `incrementalization_issues`(예: `PLAN_NOT_INCREMENTALIZABLE`, `INCREMENTAL_PLAN_REJECTED_BY_COST_MODEL`)에 나옵니다.
 - 생성 전에는 `EXPLAIN CREATE MATERIALIZED VIEW`로 **증분 가능 여부**를 볼 수 있습니다.
 - 갱신 정책(`REFRESH POLICY`): `AUTO`(기본, 폴백 허용) / `INCREMENTAL` / **`INCREMENTAL STRICT`(증분 불가면 실패)** / `FULL`. 전체 재계산 폴백을 **오류로 잡고 싶으면 STRICT**를 씁니다.
@@ -361,7 +362,7 @@ LEFT JOIN SALES.CUSTOMERS c
   ON o.customer_id = c.customer_id AND c.grade = 'GOLD';
 ```
 
-- 또한 **필터 푸시다운은 조인을 넘지 않습니다.** 한쪽 필터가 다른 쪽 변경분을 줄여 주지 않으므로, 증분 성능을 위해 **각 입력에 직접 필터**를 거는 것이 낫습니다.
+- 옵티마이저가 조인 아래로 내린 필터는 변경분에도 적용되지만, **조인 조건에서 반대쪽 필터를 추론하지는 않습니다.** 한쪽에만 건 필터는 다른 쪽 변경분을 줄이지 못하므로 **각 입력에 직접 필터**를 거는 것이 낫습니다.
 - 범위 조인(`BETWEEN`, `<`, `>`)은 증분 성능에 위험 요소입니다. (설계 권고 수준, 하드 제한 아님)
 
 # 9. "매칭을 못 찾아 타겟이 안 바뀐다" — 엔진별 비교
@@ -382,7 +383,7 @@ LEFT JOIN SALES.CUSTOMERS c
 | 스트림-정적 조인 stateless, 조인 유형 표 | **공식 문서** | Spark Guide의 지원 표 |
 | 스트림-정적: 정적 최신 버전, 비결정적, 재계산 없음, triggered/continuous | **공식 문서** | Databricks "Work with joins", "Transform data with pipelines" |
 | 스트림-스트림 조인 요구사항·outer 지연·Append 전용 | **공식 문서** | Spark Guide, Databricks stateful-processing |
-| MV 증분 지원 표, 비결정적 함수 SELECT vs WHERE, outer join ON 규칙, 폴백·정책 | **공식 문서** | Databricks Incremental refresh 페이지 (2026-11-24 갱신본 열람) |
+| MV 증분 지원 표, 비결정적 함수 SELECT vs WHERE, outer join ON 규칙, 폴백·정책 | **공식 문서** | Databricks Incremental refresh 페이지 (2026-11-24 갱신본) |
 | rand/uuid의 개별 동작, WHERE 내 동작 | **문서에 없음** | "그 밖의 비결정적 함수는 미지원"까지만 확인 → 미지원 간주 |
 | 조인 유형 변경이 체크포인트에서 불가 | **공식 문서(원문 확인)** | Spark Structured Streaming Guide의 "Recovery Semantics after Changes in a Streaming Query": stream-stream join의 스키마·동등 조인 컬럼·조인 유형 변경은 허용되지 않음 |
 | 4-4, 5-5의 "NULL이 영구히 남는다"는 시나리오와 대응 선택지 | **추정** | 공식 문서의 서술(재계산 없음, Append, 임계값 초과 데이터 보장 없음)을 결합한 해석. **직접 테스트 아님** |

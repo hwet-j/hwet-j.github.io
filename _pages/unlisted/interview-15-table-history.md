@@ -75,6 +75,7 @@ RESTORE TABLE SALES.ORDERS TO VERSION AS OF 12;
 | `delta.deletedFileRetentionDuration` | 7일 | 삭제된 데이터 파일 보존 |
 
 - history에 30일 전 기록이 보여도 **데이터 파일이 VACUUM으로 지워졌으면 읽을 수 없습니다.**
+- DBR 18.0 이상(Unity Catalog 관리형 테이블은 12.2 LTS 이상)에서는 파일이 남아 있어도 `delta.deletedFileRetentionDuration`(기본 7일)보다 **오래된 버전은 조회가 차단**됩니다.
 - 문서는 설정을 늘리지 않았다면 time travel은 **최근 7일** 범위로 쓰라고 합니다.
 - Unity Catalog 관리형 테이블은 predictive optimization이 VACUUM을 자동 실행할 수 있습니다.
 - history는 **장기 백업이 아닙니다.** 장기 보관은 deep clone이나 별도 백업을 씁니다.
@@ -102,7 +103,7 @@ SELECT * FROM SALES.ORDERS VERSION AS OF 11;   -- 새로 생긴 행
 
 **Q. 쿼리 실행 이력과 다른가?** 다릅니다. 테이블 history는 테이블 변경 기록이고, 쿼리 이력은 Query History 화면에서 봅니다.
 
-**Q. 보존 기간을 늘리면?** 저장 비용이 늘어납니다. 두 설정을 함께 늘려야 합니다.
+**Q. 보존 기간을 늘리면?** 저장 비용이 늘어납니다. 30일까지는 `delta.deletedFileRetentionDuration`만 늘리면 되고, 30일을 넘기려면 `delta.logRetentionDuration`도 함께 늘립니다. DBR 18.0부터는 로그 보존 기간이 파일 보존 기간보다 짧을 수 없습니다.
 
 # 8. 스스로 점검
 

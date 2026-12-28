@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-network-inbound-outbound/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 레퍼런스 글입니다.    
@@ -36,7 +36,8 @@ Databricks 네트워크는 **세 연결 지점**으로 나뉘며 **각각 독립
 
 # 3. 주의
 - **방향 용어는 문서 용례를 기준**으로 읽습니다. ①은 "사용자에서 Databricks로 들어옴", ③은 "서버리스에서 내 쪽으로 나감"입니다.
-- 사용자 접근 보안 기능은 **Enterprise 플랜**이 필요합니다.
+- IP access list와 프런트엔드 PrivateLink는 **Enterprise**, context-based ingress는 **Premium 이상**에서 씁니다.
+- 2026-12-17 이후 만든 계정은 상용 리전의 Enterprise에서 **네트워크 통제를 설정하지 않으면 API 접근이 기본으로 거부**됩니다. 기존 계정에는 2027-03-15부터 적용됩니다. (공식 문서)
 - 기본적으로 사용자는 **어떤 IP에서든** 접속할 수 있습니다.
 
 # 4. 한 줄 정리

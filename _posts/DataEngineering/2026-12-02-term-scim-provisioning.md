@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-scim-provisioning/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -31,7 +31,7 @@ last_modified_at: 2026-12-02
 | 수단 | IdP의 **SCIM 프로비저닝 커넥터** 또는 **SCIM API** 직접 호출 |
 | 권장 수준 | **계정 수준 SCIM**으로 모든 사용자를 생성·수정·삭제. 워크스페이스 할당은 Databricks에서 관리 (워크스페이스는 **identity federation** 활성 필요) |
 | 레거시 | **워크스페이스 수준 SCIM**(Public Preview). 계정 수준으로 마이그레이션 권장 |
-| 대안 | **Automatic identity management**: Entra ID 서비스 프린시펄과 중첩 그룹도 동기화(SCIM은 미지원) |
+| 대안 | **Automatic identity management**: Entra ID와 Okta 지원. 서비스 프린시펄과 중첩 그룹은 Entra ID만 동기화(SCIM은 미지원) |
 | 확장 | 계정 SCIM 2.1로 title, department, costCenter 같은 속성을 프로비저닝(**Beta**) |
 
 # 3. SSO와의 차이 (해석)

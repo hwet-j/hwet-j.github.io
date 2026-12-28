@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-stream-stream-join/
 
 date: 2026-11-25
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -51,10 +51,10 @@ orders.withWatermark("order_dt", "2 hours").join(
 
 # 4. 알아둘 동작
 
-- **Append 모드만** 지원. 조인 전후에 `mapGroupsWithState`/`flatMapGroupsWithState` 사용 불가.
+- 마이크로배치에서는 **Append 모드만** 지원. 조인 전후에 `mapGroupsWithState`/`flatMapGroupsWithState` 사용 불가.
 - Outer NULL 행은 **워터마크 지연 + 시간 범위**가 지난 뒤에야 기록되고, **한쪽 스트림에 데이터가 안 오면 더 늦어짐**.
 - 기록된 NULL 행은 **나중에 매칭이 와도 엔진이 고치지 않음.** 임계값 초과 지연분은 **버려질 수 있음**.
-- 셔플 파티션 수는 **체크포인트 생성 시점에 고정**. 상태 저장소 방식 변경은 **새 체크포인트** 필요.
+- 셔플 파티션 수는 **체크포인트를 만들 때 정해지고**, `spark.sql.shuffle.partitions`를 바꿔도 기존 체크포인트에는 적용되지 않습니다. 단, **DBR 18 LTS 이상에서 RocksDB 상태 저장소**를 쓰면 `spark.sql.streaming.stateStore.partitions`를 바꾸고 재시작해 상태를 유지한 채 조정할 수 있습니다. 상태 저장소 방식 변경은 **새 체크포인트** 필요.
 - 권장: **RocksDB + changelog checkpointing**.
 
 # 5. 자주 헷갈리는 점

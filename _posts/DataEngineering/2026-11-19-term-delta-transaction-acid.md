@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-transaction-acid/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -126,7 +126,7 @@ BEGIN ATOMIC
 END;
 ```
 
-> 여러 **테이블**에 걸친 트랜잭션은 참여하는 테이블에 catalog commits가 활성화되어 있어야 하는 등 조건이 있습니다. 상세 조건은 공식 문서의 Transactions 페이지를 확인하세요.
+> 여러 문장이나 여러 테이블을 묶으려면 쓰는 테이블이 모두 **Unity Catalog 관리형 테이블이고 catalog commits가 켜져** 있어야 합니다. `BEGIN ATOMIC`은 SQL 웨어하우스, 서버리스, DBR 18.0 이상에서 씁니다.
 {: .notice--info}
 
 - 한 문장 안에서 "삭제 + 삽입"을 원자적으로 하는 가장 간단한 방법은 **`replaceWhere`** 입니다. (→ replaceWhere 용어 글)

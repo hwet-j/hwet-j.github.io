@@ -15,7 +15,7 @@ tech_status: GA
 permalink: /newtech/amazon-redshift-iceberg-time-travel/
 
 date: 2026-12-11
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-28
 ---
 
 AWS 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-20) 직접 테스트한 내용은 없습니다.    
@@ -29,7 +29,7 @@ AWS 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-20) 직�
 | 한 줄 요약 | Redshift SQL에서 `AS OF TIMESTAMP`로 Iceberg 테이블의 과거 스냅샷을 읽는다 |
 | 상태 | 공식 문서가 일반 기능으로 설명 (Preview 표기는 확인하지 못함). 정식 발표 일자는 확인하지 못함 (확인 필요) |
 | 대상 | AWS Glue Data Catalog의 Iceberg 테이블(Iceberg 구체화 뷰 포함) |
-| 기준 | timestamp만 가능 (스냅샷 ID 지정 구문은 문서에 없음) |
+| 기준 | timestamp만 가능 (스냅샷 ID 지정은 **지원하지 않는다**고 문서에 명시) |
 | 요금 | 확인하지 못함 |
 | 확인일 | 2026-12-20 |
 
@@ -69,7 +69,7 @@ AS OF TIMESTAMP (CURRENT_TIMESTAMP - INTERVAL '1 day');
 | 항목 | Redshift | Athena | Spark 4.3 |
 |---|---|---|---|
 | 시점 지정 | `AS OF TIMESTAMP` | `FOR TIMESTAMP AS OF` | 테이블 이름에 `@` 구문 (릴리스 노트 기준) |
-| 스냅샷 ID 지정 | 문서에 없음 | `FOR VERSION AS OF <snapshot id>` | 확인하지 못함 |
+| 스냅샷 ID 지정 | 지원하지 않음 | `FOR VERSION AS OF <snapshot id>` | 확인하지 못함 |
 | 타임존 | 없으면 세션 타임존 | 없으면 UTC로 간주 | 확인하지 못함 |
 | 주요 제약 | 복합 타입 컬럼 스키마 불가, Lake Formation 관리·데이터 공유 불가 | 문서 참고 | 문서 참고 |
 
@@ -101,7 +101,7 @@ Athena 열은 공식 문서 첫 부분과 예제로 확인했고, Spark 열은 4
 
 # 9. 성숙도와 로드맵
 
-- 공식 문서에서 Preview 표기는 확인하지 못했지만, 정식 발표(GA) 일자는 확인하지 못했습니다. (확인 필요)
+- 타임 트래블은 Redshift **Patch 207** 릴리스 노트에 추가됐고, 문서에 Preview 표기는 없습니다. 클러스터 버전이 그보다 낮으면 쓸 수 없으니 버전을 먼저 확인합니다.
 - 문서의 제약(복합 타입, Lake Formation 등)이 이후 완화될 수 있는지는 공개된 로드맵을 확인하지 못했습니다.
 
 # 10. 이 글의 근거

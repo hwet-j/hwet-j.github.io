@@ -9,7 +9,7 @@ tags:
   - Spark Connect
 toc: true
 toc_sticky: true
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 확인일: 2026-12-24    
@@ -31,7 +31,7 @@ last_modified_at: 2026-12-24
 
 - Spark Connect에서는 RDD처럼 지원하지 않는 API가 있습니다.
 - 분석이 실행 시점까지 미뤄져, 컬럼 이름 오류 등이 늦게 드러날 수 있습니다.
-- Databricks의 serverless와 standard access mode는 Spark Connect 기반입니다. (확인 필요)
+- Databricks의 serverless와 standard access mode는 Spark Connect 기반입니다. standard는 Python DBR 14.3 이상, Scala DBR 13.3 이상이 해당합니다. (공식 문서)
 
 관련 사례: [createDataFrame과 드라이버 OOM](/dataengineering/databricks-driver-oom-spark-connect-createdataframe/)
 

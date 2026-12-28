@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-uc-table-privileges/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -44,7 +44,7 @@ Unity Catalog의 권한은 **카탈로그 > 스키마 > 테이블**의 계층에
 | **`SELECT`** | 테이블·뷰 등 | 객체를 **조회** | 부모 카탈로그 `USE CATALOG` + 부모 스키마 `USE SCHEMA` |
 | **`MODIFY`** | 테이블 | 테이블 데이터를 **INSERT, UPDATE, DELETE** | **`SELECT`**, `USE SCHEMA`, `USE CATALOG` |
 | **`CREATE TABLE`** | 스키마·카탈로그 | 테이블 생성 | `USE SCHEMA` 등 |
-| **`ALL PRIVILEGES`** | 객체 | 그 객체와 **하위 객체**에 대해 **해당 유형에 적용되는 모든 권한**을 의미. 개별 권한을 하나씩 부여하는 것은 아님. **`MANAGE`는 포함되지 않음** | — |
+| **`ALL PRIVILEGES`** | 객체 | 그 객체와 **하위 객체**에 대해 **해당 유형에 적용되는 모든 권한**을 의미. 개별 권한을 하나씩 부여하는 것은 아님. **`MANAGE`, `EXTERNAL USE SCHEMA`, `EXTERNAL USE LOCATION`, `READ METADATA`는 포함되지 않음** | — |
 
 - `USE CATALOG`은 **카탈로그 소유자의 통제 경계**이기도 합니다. 테이블 소유자가 어떤 사용자에게 `SELECT`를 줘도, 그 사용자에게 **부모 카탈로그의 `USE CATALOG`가 없으면** 테이블에 접근할 수 없습니다. 이 권한은 카탈로그 소유자나 `MANAGE`를 가진 사용자만 부여할 수 있습니다.
 - 모든 사용자는 기본적으로 `main` 카탈로그에 대한 `USE CATALOG`를 가집니다.
@@ -83,7 +83,7 @@ REVOKE MODIFY ON TABLE main.demo.tbl_src FROM `dev_team`;
 |---|---|
 | "테이블 `SELECT`만 있으면 읽을 수 있다" | **`USE CATALOG`, `USE SCHEMA`도 필요** |
 | "`MODIFY`만 있으면 수정된다" | **`SELECT`, `USE SCHEMA`, `USE CATALOG`도 필요** |
-| "`ALL PRIVILEGES`는 모든 걸 준다" | **`MANAGE`는 포함되지 않음** |
+| "`ALL PRIVILEGES`는 모든 걸 준다" | **`MANAGE` 등 일부 권한은 포함되지 않음** |
 | "`USE CATALOG`는 카탈로그 접근을 준다" | **접근 자체는 주지 않는** 사용 권한 |
 
 # 7. 한 줄 정리

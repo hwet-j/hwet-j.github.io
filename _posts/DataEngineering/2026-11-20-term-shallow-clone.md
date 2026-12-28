@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-shallow-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -69,7 +69,7 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 |---|---|
 | 상태 | **Public Preview** |
 | 런타임 | 관리형 **DBR 13.3 LTS+**, 외부 **DBR 14.3 LTS+** |
-| 대상 | **관리형→관리형**, **외부→외부**. **Delta 테이블만** |
+| 대상 | **관리형→관리형**, **외부→외부**. Delta 테이블, 그리고 Hive metastore federation의 외부 Iceberg·UC 외부 Parquet(타깃은 `LOCATION`을 지정한 외부 Delta 테이블) |
 | 권한 독립 | 클론 소유자가 소스와 **별개로 접근 권한을 통제** |
 | 제약 | 기존 shallow clone을 `CREATE OR REPLACE`로 **덮어쓸 수 없음**, **중첩 shallow clone 불가**, **OpenSharing 공유 불가** |
 

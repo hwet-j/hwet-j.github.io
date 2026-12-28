@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-type-widening/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -40,15 +40,16 @@ last_modified_at: 2026-11-20
 
 | 원래 타입 | 넓힐 수 있는 타입 |
 |---|---|
-| BYTE | SHORT, INT, BIGINT |
-| SHORT | INT, BIGINT |
-| **INT** | **BIGINT** |
+| BYTE | SHORT, INT, BIGINT, DECIMAL, DOUBLE |
+| SHORT | INT, BIGINT, DECIMAL, DOUBLE |
+| **INT** | **BIGINT**, DECIMAL, DOUBLE |
+| BIGINT | DECIMAL |
 | FLOAT | DOUBLE |
 | DECIMAL | 정밀도·스케일이 더 큰 DECIMAL |
 | DATE | TIMESTAMP_NTZ |
 | VOID | 모든 타입 |
 
-- **DBR 15.4.3 이상**에서는 BYTE/SHORT/INT/BIGINT → **DECIMAL**, BYTE/SHORT/INT → **DOUBLE**로의 변경은 **불가**합니다.
+- 정수 타입을 DECIMAL로 넓힐 때 최소 크기는 BYTE·SHORT·INT가 `decimal(10,0)`, BIGINT가 `decimal(20,0)`입니다.
 - 최상위 컬럼뿐 아니라 **struct, map, array 안의 필드**도 지원합니다.
 - DECIMAL: 전체 정밀도는 **시작 정밀도 이상**이어야 하고, 스케일을 늘리면 정밀도도 그만큼 늘려야 합니다. 예: `decimal(10,1)`에 소수 두 자리를 더하려면 최소 `decimal(12,3)`.
 - VOID → 임의 타입은 type widening을 켜지 않아도 되고, DBR 18.2 이상에서 사용 가능합니다.
@@ -145,7 +146,7 @@ ALTER TABLE main.l0.job_hist DROP FEATURE 'typeWidening' [TRUNCATE HISTORY];
 | "type widening을 켜면 INT/BIGINT 불일치 쓰기 오류가 사라진다" | 방향이 다름. **테이블이 더 넓은 경우는 해당 없음** |
 | "켜는 건 부작용이 없다" | **프로토콜이 올라가** DBR 15.4 LTS 미만에서 읽지 못함 |
 | "false로 끄면 원래대로 돌아간다" | 이전 변경·프로토콜은 그대로. 제거는 `DROP FEATURE` |
-| "모든 숫자 타입 변환이 가능" | INT→DECIMAL, INT→DOUBLE 등은 DBR 15.4.3+에서 불가 |
+| "모든 숫자 타입 변환이 가능" | 지원 표에 있는 방향만 가능. 예: BIGINT→DOUBLE은 지원 대상이 아님 |
 
 # 11. 한 줄 정리
 

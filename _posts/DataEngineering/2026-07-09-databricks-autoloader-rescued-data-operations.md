@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-autoloader-rescued-data-operations/
 
 date: 2026-07-09
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 업무에서 정한 운영 방안을 일반화해서 정리했습니다.    
@@ -117,6 +117,7 @@ df = (spark.readStream.format("cloudFiles")
       .option("cloudFiles.format", "json")
       .option("cloudFiles.schemaLocation", "/Volumes/main/landing/_schemas/events")
       .option("cloudFiles.schemaEvolutionMode", "rescue")
+      .option("cloudFiles.inferColumnTypes", "true")
       .load("s3://example-bucket/landing/events/"))
 
 # 가공된 원천 로그: addNewColumns (기본값). Jobs 에서 자동 재시작 구성
@@ -126,6 +127,8 @@ df = (spark.readStream.format("cloudFiles")
       .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
       .load("s3://example-bucket/landing/metrics/"))
 ```
+
+Auto Loader는 JSON의 모든 컬럼을 기본으로 **STRING으로 추론**합니다. 타입 불일치까지 `_rescued_data`로 걸러내려면 `cloudFiles.inferColumnTypes`를 켜거나 `cloudFiles.schemaHints`로 타입을 정해야 합니다.
 
 # 5. 발생 여부 모니터링
 
@@ -179,7 +182,7 @@ WHERE row_hash = 'a1b2c3d4';
 주의할 점
 - 행 단위로 수동 보정하는 방식이라 **건수가 많아지면 비현실적**입니다. 많으면 `MERGE`로 보정 테이블과 합치는 방법이 있습니다.
 - **bronze는 "원본 그대로"** 를 보존하는 계층입니다(medallion 문서: bronze = raw data ingestion). 값을 고치면 **원천과 달라져서** 파일을 재적재할 때 다시 덮어쓰이거나 이력 추적이 어려워질 수 있습니다. 수정 내용과 사유를 **로그로 남기세요.**
-- **`UPDATE`/`DELETE`로 bronze가 바뀌면, bronze를 스트림으로 읽는 다운스트림이 영향을 받을 수 있습니다.** (Delta 스트리밍 소스는 기본적으로 업데이트/삭제 커밋을 지원하지 않는 것으로 알려져 있음. 이 글에서는 문서를 확인하지 못했으므로 **직접 확인 필요**)
+- **`UPDATE`/`DELETE`로 bronze가 바뀌면, bronze를 스트림으로 읽는 다운스트림이 실패합니다.** Delta 스트리밍 소스는 기본적으로 업데이트·삭제 커밋을 처리하지 않습니다. `skipChangeCommits`로 건너뛰거나 변경 데이터 피드를 씁니다. (공식 문서)
 - 동시에 적재 Job이 같은 파일 집합을 쓰고 있으면 **쓰기 충돌**이 날 수 있습니다. (→ Row-level concurrency 글)
 
 ## 6-2. 방안 2 — 원천 파일을 고쳐서 재업로드 (특정 파일)
@@ -300,7 +303,7 @@ silver_df = standardize_columns(fix_rescued_json(bronze_df))
 
 | # | 주장 | 근거 유형 | 근거 내용 |
 |---|---|---|---|
-| 1 | 로그 유형별 운영 방침(사전 인지 가능 → `rescue`, 어려움 → `addNewColumns`)과 후속 처리 3가지 | **사용자 정의 운영 정책** | 직접 테스트·측정 결과는 포함되어 있지 않음 |
+| 1 | 로그 유형별 운영 방침(사전 인지 가능 → `rescue`, 어려움 → `addNewColumns`)과 후속 처리 3가지 | **직접 정한 운영 정책** | 직접 테스트·측정 결과는 포함되어 있지 않음 |
 | 2 | `_rescued_data`의 정의와 발생 원인 3가지(+빈 struct) | **공식 문서** | Auto Loader schema inference and evolution, JSON 읽기 문서 |
 | 3 | 스키마 진화 모드 5가지와 동작 | **공식 문서** | 같은 문서의 모드 표 |
 | 4 | `addSchema`는 유효한 값이 아니다 | **공식 문서** | 모드 목록에 없음 |
@@ -309,7 +312,7 @@ silver_df = standardize_columns(fix_rescued_json(bronze_df))
 | 7 | 같은 경로 파일은 재처리되지 않는다 | **공식 문서** | Auto Loader FAQ |
 | 8 | `schemaHints`로 시작 시점에 없는 컬럼을 추가할 수 있다 | **공식 문서** | schema inference 문서 |
 | 9 | `rescue` 모드에서 `ADD COLUMNS`만으로는 읽기 스키마가 바뀌지 않는다 | **추정** | 문서에 직접 설명 없음. **직접 테스트 필요** |
-| 10 | UPDATE/DELETE가 bronze 스트림 다운스트림에 영향을 준다 | **일반 지식(문서 미확인)** | 직접 확인 필요 |
+| 10 | UPDATE/DELETE가 bronze 스트림 다운스트림에 영향을 준다 | **공식 문서** | Delta Lake 스트리밍 문서 (직접 테스트 아님) |
 | 11 | 위 SQL·Python 코드 | **예시** | 실행해서 검증하지 않음 |
 
 - 이 주제는 **직접 테스트 결과가 없어서** 포트폴리오 자료는 만들지 않았습니다. (필요한 정보는 `portfolio/README.md`의 보류 표 참고)

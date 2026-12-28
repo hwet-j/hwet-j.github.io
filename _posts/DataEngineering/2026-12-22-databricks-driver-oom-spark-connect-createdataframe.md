@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-driver-oom-spark-connect-createdataframe/
 
 date: 2026-12-22
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-28
 ---
 
 공식 문서, Databricks KB, Apache Spark 소스를 확인해 정리했습니다. (확인일: 2026-12-22) 원인 일부는 직접 확인하지 못한 추정이며, 해당 부분에 따로 표시했습니다.    
@@ -58,6 +58,8 @@ Apache Spark의 Python Connect 클라이언트 소스(`pyspark/sql/connect/sessi
 1. `createDataFrame`은 로컬 데이터를 Arrow 테이블로 만든다.
 2. Arrow 테이블 크기가 `spark.sql.session.localRelationCacheThreshold` 이상이면 서버에 **캐시용 청크로 업로드**(`ChunkedCachedLocalRelation`)하고, 미만이면 요청에 직접 담는다(`LocalRelation`).
 3. 캐시 경로에는 전체 크기 상한(`spark.sql.session.localRelationSizeLimit`, 내부 설정, 기본 3GiB)이 있고, 넘으면 `LOCAL_RELATION_SIZE_LIMIT_EXCEEDED`로 실패한다.
+
+청크로 나눈 업로드와 크기 상한은 **Spark 4.1.0부터**입니다. Spark 3.5.x와 4.0.0은 나누지 않고 `CachedLocalRelation` 하나로 올리며 이 상한 설정이 없습니다. (소스 코드 기준)
 
 임계값 기본값은 Spark 버전에 따라 다릅니다.
 
@@ -122,7 +124,7 @@ for start, end in ranges:
     path = f"/Volumes/main/staging/landing/orders/{start}_{end}.json"
     with open(path, "w") as f:                  # 로컬 데이터를 서버로 보내지 않음
         for row in data:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            f.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
     del data
     gc.collect()                                # 다음 응답과 동시에 상주하지 않게
 

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-liquid-clustering/
 
 date: 2026-11-19
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -135,7 +135,7 @@ ALTER TABLE main.l0.orders CLUSTER BY NONE;
 
 - 기본 동작은 **이미 쓰여 있던 데이터에는 클러스터링을 적용하지 않습니다.**
 - 켠 뒤에 **`OPTIMIZE`를 실행**해야 점진적으로 클러스터링됩니다.
-- 이전 데이터까지 **강제로 재클러스터링**하려면 `OPTIMIZE <table> FULL` 또는 `OPTIMIZE <table> FULL WHERE <조건>`을 씁니다.
+- 이전 데이터까지 **강제로 재클러스터링**하려면 `OPTIMIZE <table> FULL` 또는 `OPTIMIZE <table> FULL WHERE <조건>`을 씁니다. `FULL`은 DBR 16.0 이상, `FULL WHERE`는 DBR 18.1 이상입니다.
 - 클러스터링 키를 **바꾼 경우**에도 변경의 효과를 보려면 `OPTIMIZE`를 실행해야 합니다.
 - 공식 문서는 가능하면 **플랫폼이 모든 레이아웃·최적화 작업을 관리**하게 두라고 권장하며(예: Unity Catalog 관리형 테이블의 predictive optimization), 자동 키 선택은 `CLUSTER BY AUTO`로 사용할 수 있다고 안내합니다. (자동 liquid clustering은 Unity Catalog 관리형 테이블에서만 가능)
 
@@ -238,7 +238,7 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
 외부 도구가 이 테이블을 읽는가? → 프로토콜(writer 7 / reader 3) 호환성 확인 필수
 ```
 
-## 10-1. 적용 기준 체크리스트 (2026-12-22 문서 기준 보강)
+## 10-1. 적용 기준 체크리스트
 
 | 질문 | 기준 | 선택 |
 |---|---|---|

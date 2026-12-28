@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-repair-run/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -38,7 +38,7 @@ Job: [A 추출 ✅ 2시간] → [B 변환 ❌ 실패] → [C 적재 (B 때문에
 [Repair run]           B + C 만 실행        → A 는 건너뜀 ✅
 ```
 
-공식 문서: "성공한 task와 그에 의존하는 성공 task는 다시 실행되지 않으므로, 실패한 Job 실행에서 복구하는 데 필요한 **시간과 자원을 줄인다.**"
+공식 문서도 일부 task만 repair하면 실패한 Job 실행을 복구하는 데 드는 **시간과 자원을 줄일 수 있다**고 설명합니다.
 
 # 3. 사용 순서 (UI 기준)
 
@@ -74,6 +74,8 @@ Job: [A 추출 ✅ 2시간] → [B 변환 ❌ 실패] → [C 적재 (B 때문에
 - Repair 전에 **Job/task 설정을 바꿀 수 있고**, 재실행되는 task는 **바뀐 현재 설정**으로 돌아갑니다. (예: 노트북 경로, 클러스터 설정을 고치고 repair)
 - Repair는 task의 **실행 상태**로 판단하며, **비활성(disabled) 상태가 기준이 아닙니다.** 비활성 task를 강제로 실행하려면 repair 요청의 `rerun_tasks`에 포함해야 합니다.
 - **task가 2개 이상인 Job에서만** 지원됩니다. 단일 task Job은 **Run now**로 다시 실행합니다.
+- Repair 전에 **task를 추가·삭제하거나 의존성을 바꾸면 안 됩니다.** 원래 실행과 task 그래프가 같아야 합니다.
+- Job이 아직 실행 중이어도 **끝난 task는 repair할 수 있고**, 성공한 task도 고를 수 있습니다.
 
 # 5. ⚠️ 가장 중요한 주의: 멱등성은 보장되지 않는다
 
@@ -106,7 +108,7 @@ df.write.mode("append").saveAsTable("main.l0.orders")
 | **Repair run** | 실패한 task + 의존 task만 | 멀티 task Job에서 중간 실패 |
 | **Run now** | Job을 **처음부터** | 단일 task Job, 또는 전체 재실행이 필요 |
 | task의 **자동 재시도**(`max_retries`) | 실패한 task를 **자동으로** 즉시/대기 후 다시 | 일시적 오류 |
-| **continuous Job의 자동 재시도** | Job 전체를 지수 백오프로 | 연속 실행 Job (재시도 정책은 사용 불가) |
+| **continuous Job의 자동 재시도** | Job 전체를 지수 백오프로 | 연속 실행 Job (task 재시도는 **Task retry mode**로 설정. 기본값 On failure) |
 
 - continuous Job에서는 연속 실패가 임계값을 넘으면 **지수 백오프**로 재시도하고, 상태 창에 연속 실패 횟수·정상 구간·다음 재시도까지의 시간이 표시됩니다. **Restart run**으로 활성 실행을 취소하고 재시도 기간을 초기화한 뒤 새로 시작할 수 있습니다.
 
@@ -125,8 +127,8 @@ databricks jobs repair-run <RUN_ID> --rerun-all-failed-tasks
 
 청크를 For each task로 처리했을 때, 반복 중 일부가 실패하면 repair로 복구하게 됩니다.
 
-- repair가 **실패한 반복만** 다시 실행하는지, For each 전체를 다시 실행하는지는 이번에 공식 문서에서 명확히 확인하지 못했습니다. 상세 동작은 문서를 확인하세요.
-- **어느 쪽이든 안전하도록 각 반복의 쓰기를 멱등(`replaceWhere`)** 으로 만들어 두는 것이 정답입니다.
+- 공식 문서는 **For each의 개별 반복은 repair할 수 없다**고 밝힙니다.
+- 그래서 성공했던 반복이 다시 실행돼도 안전하도록 **각 반복의 쓰기를 멱등(`replaceWhere`)** 으로 만들어 두는 것이 정답입니다.
 
 # 9. 자주 하는 오해
 

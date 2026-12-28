@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-row-tracking/
 
 date: 2026-07-09
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -54,12 +54,12 @@ ALTER TABLE SALES.ORDERS SET TBLPROPERTIES (delta.enableRowTracking = true);
 
 | 주의 | 내용 |
 |---|---|
-| 프로토콜 | 켜면 **writer protocol 7**을 쓰고 되돌릴 수 없음. 해당 기능을 모르는 클라이언트는 쓰기 불가 |
+| 프로토콜 | 켜면 **writer protocol 7**을 쓰고, 속성을 false로 바꿔도 내려가지 않음. 해당 기능을 모르는 클라이언트는 쓰기 불가 |
 | 기존 테이블에 켜기 | 기존 모든 행에 ID와 버전을 부여하느라 **새 버전이 여러 개 생기고 오래 걸릴 수 있음** |
 | 연속 쓰기 중 켜기 | ALTER가 메타데이터를 바꿔 **동시 쓰기가 `MetadataChangedException`으로 실패**. 스트리밍 쓰기를 멈추고 켜야 함 (Databricks 문서) |
 | 저장 | 숨겨진 메타데이터 컬럼에 저장되어 **테이블 크기가 늘 수 있음**. INSERT만 한 경우 등은 로그 메타데이터로 추적 |
 | 복제 | Clone은 별도 이력이라 **원본과 행 ID가 일치하지 않음** |
-| 끄기 | 끄면 행이 건드려질 때마다 **새 ID와 버전**이 붙어 ID가 더는 믿을 수 없음. 기능 제거는 Delta OSS 문서는 "테이블 재생성 필요", Databricks 문서는 `DROP FEATURE` 안내 (차이는 확인 필요) |
+| 끄기 | 끄면 행이 건드려질 때마다 **새 ID와 버전**이 붙어 ID가 더는 믿을 수 없음. 기능 제거는 Databricks에서는 `DROP FEATURE`(DBR 16.3 이상)로 가능하고, 오픈소스 Delta는 테이블을 다시 만들어야 함 |
 | CDF | **Change data feed를 읽는 동안에는 row ID 메타 필드를 읽을 수 없음** |
 
 - 문서 비교: Delta 문서는 MERGE·UPDATE에서 행 ID가 유지된다고 설명하고, Databricks MV 문서는 `INSERT OVERWRITE`, `replaceWhere`, 동적 파티션 Overwrite는 **행을 새 ID로 다시 쓴다**고 설명합니다. Delta 문서의 Overwrite 서술은 확인하지 못했습니다. (MV 문서 근거)
@@ -91,7 +91,7 @@ ALTER TABLE SALES.ORDERS SET TBLPROPERTIES (delta.enableRowTracking = true);
 | 과거 Streaming Table 미지원 여부 | 확인하지 못함 | 공식 문서에서 해당 서술을 찾지 못함 (확인 필요) |
 | 연속 쓰기 중 ALTER 실패, Clone ID 불일치, DBR 14.0 이상 | 공식 문서 | Databricks 문서 (직접 테스트 아님) |
 | MV 증분 갱신에 필요, Overwrite는 새 ID | 공식 문서 | MV Incremental refresh 문서 |
-| 기능 제거 방법의 차이 | 확인 필요 | 두 문서 서술이 다름 |
+| 기능 제거 방법의 차이 | 공식 문서 | Databricks Drop table features 문서, Delta Lake 문서 |
 
 # 관련 용어
 [MV 증분 갱신](/dataengineering/term-mv-incremental-refresh/), [Deletion Vectors](/dataengineering/term-deletion-vectors/), [Delta 프로토콜](/dataengineering/term-delta-protocol/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-change-data-capture/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -31,7 +31,7 @@ last_modified_at: 2026-11-30
 | 방식 | 읽는 대상 | 삭제 감지 | 예 |
 |---|---|---|---|
 | **로그 기반** | DB의 **변경 로그**(MySQL binlog 등) | **가능** (이력을 읽음) | Lakeflow Connect Integrated CDC, AWS DMS, Debezium |
-| **쿼리 기반(시간 컬럼 증분)** | SQL로 **현재 남은 행** 조회 | **물리 삭제 불가** | JDBC 증분, Lakeflow query-based |
+| **쿼리 기반(시간 컬럼 증분)** | SQL로 **현재 남은 행** 조회 | **조회만으로는 물리 삭제 불가** (Lakeflow query-based는 키를 비교하는 물리 삭제 추적을 따로 제공) | JDBC 증분, Lakeflow query-based |
 | **스냅샷 비교** | 전체 스냅샷 두 개를 비교 | 가능(중간 변경은 유실) | AUTO CDC FROM SNAPSHOT |
 
 # 3. 타깃 반영 (Databricks AUTO CDC)

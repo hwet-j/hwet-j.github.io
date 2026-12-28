@@ -86,6 +86,8 @@ resources:
               catalog: ${var.catalog}
 ```
 
+`src/ingest.py`의 첫 줄에는 `# Databricks notebook source`가 있어야 노트북으로 인식됩니다. 일반 Python 파일이면 `spark_python_task`를 씁니다.
+
 (컴퓨트 설정은 생략했습니다. 직접 실행해 보지 않은 예시입니다.)
 
 # 4. 명령

@@ -81,14 +81,14 @@ last_modified_at: 2026-12-25
 ## Q6. 증분이 되는지 어떻게 확인하나요?
 
 - 배포 전: `EXPLAIN CREATE MATERIALIZED VIEW`로 구조상 적격성을 확인합니다. "불가"이면 AUTO 정책에서 항상 전체 재계산입니다.
-- 배포 후: 이벤트 로그 `planning_information`에서 선택된 기법(`ROW_BASED`, `GROUP_AGGREGATE`, `FULL_RECOMPUTE` 등)과 `incrementalization_issues`를 확인합니다.
+- 배포 후: 이벤트 로그 `planning_information`에서 선택된 기법(`ROW_BASED`, `GROUP_AGGREGATE`, `COMPLETE_RECOMPUTE` 등)과 `incrementalization_issues`를 확인합니다.
 - "적격"이어도 비용 모델이 전체 재계산을 고를 수 있어 두 단계를 모두 봅니다.
 
 > **답변 예시:** 두 번 확인합니다. 배포 전에는 `EXPLAIN CREATE MATERIALIZED VIEW`로 이 쿼리가 증분이 가능한 구조인지 봅니다. 배포 후에는 이벤트 로그의 `planning_information`에서 실제로 어떤 방식이 선택됐는지 봅니다. 가능하다고 나와도 비용 모델이 전체 재계산을 고를 수 있어서 앞의 확인만으로는 부족합니다.
 
 ## Q7. 전체 재계산이 일어나지 않게 강제할 수 있나요?
 
-- `REFRESH POLICY INCREMENTAL STRICT`는 증분이 불가능하면 실패시킵니다. `INCREMENTAL`은 비용과 무관하게 증분을 선호합니다.
+- `REFRESH POLICY INCREMENTAL STRICT`는 증분이 불가능하면 실패시킵니다. 단, 처음 만들거나 다시 초기화할 때는 전체 갱신을 합니다. `INCREMENTAL`은 비용과 무관하게 증분을 선호합니다.
 - 단, 큰 변경분에서는 증분이 전체 재계산보다 비쌀 수 있으니 측정한 뒤 적용합니다.
 
 > **답변 예시:** `REFRESH POLICY`로 정할 수 있습니다. `INCREMENTAL STRICT`를 쓰면 증분이 안 될 때 전체 재계산 대신 실패합니다. 비용이 갑자기 늘어나는 것은 막지만 갱신이 멈출 수 있습니다. 그래서 먼저 원인을 고치고, 늦어지는 것보다 비용 폭증이 더 큰 문제인 테이블에만 적용하겠습니다.
@@ -104,9 +104,9 @@ last_modified_at: 2026-12-25
 
 - 조인 키가 자주 바뀌면 양쪽 변경분이 커져 비용 모델이 전체 재계산을 택할 수 있습니다.
 - 대안: Dimension 갱신 주기 조정, Streaming Table의 Stream-Static Join(소급 반영 불가), ST와 보정 배치의 하이브리드, 조인 MV 분리.
-- 소급 반영과 Full Recompute 방지는 동시에 달성할 수 없으므로 데이터 도착 순서로 선택합니다.
+- MV는 소급 반영을 하면서 증분 갱신될 수도 있지만, Dimension 변경분이 크면 비용 모델이 전체 재계산을 고를 수 있어 보장되지 않습니다. 소급 반영이 필요한지 먼저 정하고 선택합니다.
 
-> **답변 예시:** 먼저 과거 결과까지 새 Dimension 값으로 바뀌어야 하는지 업무 쪽에 확인합니다. 바뀌어야 하면 MV를 유지하고 Dimension 갱신 주기를 줄이거나 조인을 나눠 변경분을 줄입니다. 처리 시점의 값으로 충분하면 Streaming Table에서 stream-static 조인을 합니다. 과거까지 반영하면서 재계산도 피하기는 어려워서, 이 선택을 먼저 합의해야 합니다.
+> **답변 예시:** 먼저 과거 결과까지 새 Dimension 값으로 바뀌어야 하는지 업무 쪽에 확인합니다. 바뀌어야 하면 MV를 유지하고 Dimension 갱신 횟수를 줄이거나 조인을 나눠 변경분을 줄입니다. 처리 시점의 값으로 충분하면 Streaming Table에서 stream-static 조인을 합니다. 과거까지 반영하면서 재계산을 피하는 것은 보장되지 않아서, 이 선택을 먼저 합의해야 합니다.
 
 ## Q10. 증분을 위해 소스 테이블에 켜 두는 설정은?
 

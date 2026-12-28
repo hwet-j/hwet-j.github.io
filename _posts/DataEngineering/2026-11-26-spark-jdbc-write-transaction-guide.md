@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-28
 ---
 
 공식 문서와 Spark 소스 코드를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
@@ -50,7 +50,7 @@ Spark로 데이터를 **Oracle 같은 외부 DB에 쓰는(이관)** 작업을 �
 | 대상 | 실패 시 동작 | 근거 |
 |---|---|---|
 | **JDBC** (Oracle, MySQL, PostgreSQL) | **파티션마다 각자 커넥션·트랜잭션으로 커밋** | Spark 소스 `JdbcUtils.savePartition` (공식 문서에는 서술 없음) |
-| **Parquet/CSV** (S3, ADLS, HDFS) | **파일 단위**로 씀. 작업이 끝나야 `_SUCCESS` 생김 | `_SUCCESS`는 **공식 Databricks/Spark 문서에서 확인 못 함**(7장) |
+| **Parquet/CSV** (S3, ADLS, HDFS) | **파일 단위**로 씀. 작업이 끝나야 `_SUCCESS` 생김(오픈소스 Spark 기준) | Databricks는 다른 방식(7장) |
 | **Delta Lake** | **한 번의 write는 원자적**, 실패하면 커밋 안 됨 | **공식 문서** |
 
 ## 3-1. 실패하면 이런 모양이 됩니다 (소스 동작 기반 해석, 추정)
@@ -69,7 +69,7 @@ Spark로 데이터를 **Oracle 같은 외부 DB에 쓰는(이관)** 작업을 �
 |---|---|
 | **Delta** | `DESCRIBE HISTORY`로 어디까지 커밋됐는지 확인 → `RESTORE TABLE ... TO VERSION AS OF <이관 전 버전>` |
 | **JDBC** | 대상 테이블을 이관 전 상태로 복구. **신규 적재였다면 `TRUNCATE`**, **기존 데이터가 있었다면 적재 시각·키 범위 기준으로 `DELETE`**. 재실행 시 **중복이 생기지 않게 정리를 먼저** |
-| **파일** | 대상 경로에 `_SUCCESS`가 있는지 확인. **없으면 그 경로는 불완전하니 통째로 삭제하고 재실행** |
+| **파일** | (오픈소스 Spark 기준) 대상 경로에 `_SUCCESS`가 있는지 확인. **없으면 그 경로는 불완전하니 통째로 삭제하고 재실행** |
 
 ## 4-1. Delta 복구 (공식 문서로 확인)
 
@@ -215,8 +215,8 @@ CREATE TABLE ETL.LOAD_STATUS (
 
 # 7. `_SUCCESS` 파일에 대한 주의
 
-- "`_SUCCESS`가 있으면 완료, 없으면 불완전"이라는 판정은 **Hadoop 출력 커미터 관례에 근거한 것으로 보이지만, Databricks/Spark 공식 문서에서 `_SUCCESS`를 설명하는 페이지는 찾지 못했습니다.** (Spark 클라우드 연동 문서는 `_SUCCESS`를 언급하지 않고, Databricks DBIO 문서는 **보관(archived) 페이지**이며 `_started_<id>`, `_committed_<id>` 메타데이터 파일을 설명함)
-- 커뮤니티 답변(**공식 아님**)에는 설정으로 `_SUCCESS` 생성을 끌 수 있다는 내용이 있습니다. → **파일이 없어도 실패가 아닐 수 있으므로**, 이 규칙을 쓰려면 **환경에서 `_SUCCESS` 생성이 켜져 있는지부터 확인**해야 합니다. (추정)
+- 오픈소스 Spark에서는 작업이 끝나면 `_SUCCESS`가 생기고, `mapreduce.fileoutputcommitter.marksuccessfuljobs=false`면 생기지 않습니다.
+- **Databricks의 클라우드 저장소 쓰기는 모두 `_started_<id>`, `_committed_<id>`를 쓰는 트랜잭션 커밋**입니다(공식 문서). 그래서 Databricks에서는 `_SUCCESS` 유무로 완료를 판정하지 않습니다.
 - 객체 저장소에서 rename 기반 커밋은 **느리고 실패 시 상태가 불분명**할 수 있다는 점은 Spark 클라우드 연동 문서에 있습니다.
 
 # 8. 주의할 점 체크리스트
@@ -238,7 +238,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 | JDBC 공식 문서의 원자성 서술 | 보장도 부정도 없음. 소스 코드가 근거이므로 버전에 따라 달라질 수 있음 |
 | Oracle에서 `BEGIN; ... COMMIT;` | 트랜잭션은 첫 실행 SQL에서 암묵적으로 시작하고 별도 `BEGIN TRANSACTION` 문은 문서에서 찾지 못함 (Oracle 문서 원문 확인) |
 | `overwrite` + `truncate=true` 재적재 | `TRUNCATE`는 롤백 불가이고 DDL 전후에 암묵적 커밋이 일어남 (Oracle 문서 원문 확인). 파티션별 삽입과 합쳐 원자적이지 않다는 결론은 두 사실에서 도출한 **해석** |
-| `_SUCCESS`로 완료 판정 | 공식 문서로 확인하지 못했고, 설정으로 꺼질 수 있다는 커뮤니티 보고가 있음 |
+| `_SUCCESS`로 완료 판정 | 설정으로 꺼질 수 있고, Databricks는 다른 커밋 방식을 씀 |
 | `txnAppId`/`txnVersion` | Delta Lake 문서 원문 확인. "마지막 값 이하 무시", "체크포인트 재시작 시 appId 변경", "다른 데이터 재시도 시 무시"를 5-2에 반영 |
 | `replaceWhere` | 공식 문서와 일치. **빈 원천이 행을 삭제할 수 있다**는 점에 주의 |
 
@@ -254,7 +254,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 | JDBC 파티션별 독립 트랜잭션 | **Spark 소스 코드(공식 저장소)** | `JdbcUtils.saveTable`/`savePartition` (master 브랜치, 2026-12-15 확인). 공식 문서에는 서술 없음, 릴리스 버전별 확인은 하지 못함 |
 | `txnAppId`/`txnVersion` 규칙 | **공식 문서(원문 확인)** | Delta Lake 문서의 foreachBatch 멱등 쓰기, Idempotent writes 절 |
 | Oracle DDL 암묵적 커밋, TRUNCATE 롤백 불가, 트랜잭션 시작 시점, EXCHANGE PARTITION 동작 | **공식 문서(원문 확인)** | Oracle Database 19c Concepts(Transactions), SQL Language Reference(TRUNCATE TABLE, ALTER TABLE, SET TRANSACTION) |
-| `_SUCCESS` 생성·끄기 | **공식 아님(커뮤니티)** + **공식 문서 미확인** | 커뮤니티 답변, DBIO 보관 문서 |
+| Databricks의 트랜잭션 커밋 파일 | **공식 문서** | Databricks ACID 페이지 |
 | 실패 시 부분 적재 모양, 재실행 중복, truncate 후 일부만 적재, `coalesce(1)` 비용 | **추정** | 위 근거를 결합한 해석 |
 | 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: 기록해 두지 않았습니다 |
 

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-spark-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -48,7 +48,7 @@ CACHE TABLE t OPTIONS ('storageLevel' = 'MEMORY_AND_DISK');
 
 - 문법: `CACHE [ LAZY ] TABLE table_name [ OPTIONS ( 'storageLevel' [ = ] value ) ] [ [ AS ] query ]`
 - 쿼리를 캐시하면 **그 쿼리에 대한 임시 뷰**가 만들어집니다. 원본 파일의 스캔을 줄이는 것이 목적입니다.
-- `storageLevel` 값: `NONE`, `DISK_ONLY`, `DISK_ONLY_2`, `MEMORY_ONLY`, `MEMORY_ONLY_2`, `MEMORY_ONLY_SER`, `MEMORY_ONLY_SER_2`, `MEMORY_AND_DISK`, `MEMORY_AND_DISK_2`
+- `storageLevel` 값: `NONE`, `DISK_ONLY`, `DISK_ONLY_2`, `MEMORY_ONLY`, `MEMORY_ONLY_2`, `MEMORY_ONLY_SER`, `MEMORY_ONLY_SER_2`, `MEMORY_AND_DISK`, `MEMORY_AND_DISK_2`, `MEMORY_AND_DISK_SER`, `MEMORY_AND_DISK_SER_2`, `OFF_HEAP`
 - 캐시된 데이터는 **클러스터의 모든 Spark 세션이 공유**합니다.
 
 # 3. Disk cache와의 차이 (공식 문서 표)
@@ -68,7 +68,7 @@ Spark cache가 **더 낫게** 쓰일 수 있는 경우: **서브쿼리의 임의
 - **워커가 해제(decommission)되면 그 워커의 Spark cache가 사라집니다.** 오토스케일링을 켜면 캐시가 **불안정**해지고, Spark가 누락된 파티션을 **원본에서 다시 읽어야** 합니다.
 - 메모리를 직접 점유하므로 **캐시가 많으면 다른 작업과 경쟁**합니다.
 - 수동 관리라서 **`unpersist`를 빠뜨리면** 계속 메모리를 차지합니다.
-- 데이터가 바뀌어도 **자동으로 갱신되지 않습니다.** (Disk cache는 파일 변경을 자동 감지)
+- 같은 Spark 애플리케이션에서 쓴 변경은 캐시에 반영되지만, **다른 클러스터나 외부에서 쓴 변경은 감지하지 못해** 예전 값이 보일 수 있습니다. 로컬에서 시험했을 때 `REFRESH TABLE`로는 바뀌지 않았고, `UNCACHE TABLE` 뒤에 새 값이 보였습니다. (직접 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0. Databricks에서는 시험하지 않음) Disk cache는 파일 변경을 자동으로 감지합니다.
 
 # 5. 서버리스 컴퓨트에서는?
 
@@ -88,7 +88,7 @@ Spark cache가 **더 낫게** 쓰일 수 있는 경우: **서브쿼리의 임의
 |---|---|
 | "캐시는 무조건 빨라진다" | 메모리를 소모해 **오히려 느려질 수 있음** |
 | "Databricks에서도 `CACHE TABLE`을 기본으로 쓰자" | 문서는 **자동 Disk cache를 권장**, Spark cache는 피하라고 함 |
-| "데이터가 바뀌면 캐시도 갱신" | Spark cache는 **자동 갱신 안 됨** |
+| "데이터가 바뀌면 캐시도 항상 갱신" | 같은 애플리케이션의 쓰기만 반영. **외부에서 바뀐 데이터는 감지 못 함** |
 | "서버리스에서도 `CACHE TABLE`이 된다" | **예외 발생** |
 
 # 7. 한 줄 정리

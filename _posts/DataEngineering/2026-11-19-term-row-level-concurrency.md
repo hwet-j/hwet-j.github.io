@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-row-level-concurrency/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -135,7 +135,7 @@ deltaTable.alias("t").merge(source.alias("s"),
 - 복합 타입(struct/array/map) 조건, 비결정적 식, 서브쿼리/상관 서브쿼리 조건은 row-level concurrency가 적용되지 않고 **일반 동시성 규칙**을 따릅니다.
 - DBR 14.2에서는 MERGE에 **대상 테이블에 대한 명시적 조건**이 필요합니다.
 - 행 단위 충돌 감지는 **총 실행 시간을 늘릴 수 있고**, 동시 트랜잭션이 많으면 충돌 해결보다 **지연 시간을 우선**합니다.
-- **identity 컬럼**이 있는 테이블은 동시 트랜잭션을 지원하지 않습니다.
+- **identity 컬럼**이 있는 테이블은 동시 트랜잭션을 지원하지 않습니다. 단, catalog commits를 켠 UC 관리형 테이블에서 concurrent identity columns(Beta)를 쓰면 예외입니다.
 - 충돌이 나면 **읽은 쪽(UPDATE/DELETE/MERGE)만 실패**합니다. 데이터를 읽지 않는 append는 실패하지 않으므로, **재시도 로직은 UPDATE/DELETE/MERGE 쪽에** 둡니다.
 
 # 10. 현실 적용 팁: `replaceWhere`를 동시에 돌릴 때

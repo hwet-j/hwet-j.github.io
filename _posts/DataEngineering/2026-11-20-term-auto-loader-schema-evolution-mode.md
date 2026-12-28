@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-auto-loader-schema-evolution-mode/
 
 date: 2026-11-20
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 레퍼런스 글입니다.    
@@ -35,7 +35,7 @@ last_modified_at: 2026-12-02
 | 모드 | 새 컬럼을 만났을 때 |
 |---|---|
 | **`addNewColumns`** (스키마를 주지 않으면 **기본값**) | 새 컬럼을 스키마에 **추가한 뒤 스트림이 `UnknownFieldException`으로 실패**. **재시작하면 갱신된 스키마로 이어서 처리**. **기존 컬럼의 타입은 진화하지 않음**. Lakeflow Jobs로 **자동 재시작** 구성 권장 |
-| `addNewColumnsWithTypeWidening` | `addNewColumns`와 같고 **지원되는 타입 확장(int → long)** 도 수행. **지원하지 않는 변경(int → string)은 `_rescued_data`로** |
+| `addNewColumnsWithTypeWidening` | (**Public Preview**, DBR 16.4 이상) `addNewColumns`와 같고 **지원되는 타입 확장(int → long)** 도 수행. **지원하지 않는 변경(int → string)은 `_rescued_data`로** |
 | **`rescue`** | **스키마를 절대 진화시키지 않음.** 스키마 변경으로 **스트림이 실패하지 않음.** 새 컬럼은 **모두 `_rescued_data`에 기록** |
 | `failOnNewColumns` | 스트림이 **실패하고**, 제공한 스키마를 **갱신하거나 문제의 파일을 제거하기 전에는 재시작되지 않음.** 스키마 자동 갱신 안 됨 |
 | `none` | 스키마를 진화시키지 않고 **새 컬럼은 무시**. **`rescuedDataColumn`을 설정하지 않으면 데이터를 구제하지도 않음.** 스트림은 실패하지 않음 |

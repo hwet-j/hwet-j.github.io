@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-autoloader-file-state-and-cleanup/
 
 date: 2025-12-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-28
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
@@ -215,7 +215,7 @@ N+2번째 실행부터 정리 "후보"가 될 수 있음
 - `MOVE`로 보관할 때는 **아카이브 경로에 수명 주기 정책**을 걸어 더 저렴한 스토리지 계층(Glacier, Cool/Archive, Coldline 등)으로 넘길 수 있습니다.
 - 감사·규정 준수로 원본 보관이 필요하면 `MOVE`, 비용 절감이 목적이면 `DELETE`가 문서의 안내입니다.
 
-> **같은 이름의 다른 옵션 주의**: Delta/일반 파일 스트리밍 소스에는 `cleanSource`(`off/delete/archive`)와 `sourceArchiveDir` 옵션이 **별도로** 있습니다. 이 글의 `cloudFiles.cleanSource`(`OFF/DELETE/MOVE`, `cloudFiles.` 접두사)와 **다른 옵션**이며 Delta 테이블 스트리밍에는 적용되지 않습니다.
+> **같은 이름의 다른 옵션 주의**: 일반 파일 스트리밍 소스에는 `cleanSource`(`off/delete/archive`)와 `sourceArchiveDir` 옵션이 **별도로** 있습니다. 이 글의 `cloudFiles.cleanSource`(`OFF/DELETE/MOVE`, `cloudFiles.` 접두사)와 **다른 옵션**이며 Delta 테이블 스트리밍에는 적용되지 않습니다.
 {: .notice--info}
 
 # 7. 코드: 변경 전/후
@@ -275,7 +275,7 @@ df = (spark.readStream.format("cloudFiles")
 | `maxFileAge` 설정 | **중복과 누락 모두** 가능. **최소 14일**, 처음 시작 때 설정하면 **오래된 데이터 미수집** |
 | MOVE 목적지 제한 | 소스의 **하위 경로면 다시 수집**됨, **쓰기 권한 필요** |
 | `ingestion_state` 값 | `SKIPPED_MISSING`, `NOT_RECOGNIZED_BY_DBR`도 있음. `INGESTED`는 **최소 한 번** 처리(멱등하지 않은 sink는 재처리 가능) |
-| `cleanSource` 적용 범위 | Auto Loader는 `cloudFiles.cleanSource`, Delta/파일 소스는 **별도 옵션**(`cleanSource`+`sourceArchiveDir`) |
+| `cleanSource` 적용 범위 | Auto Loader는 `cloudFiles.cleanSource`, 일반 파일 소스는 **별도 옵션**(`cleanSource`+`sourceArchiveDir`) |
 
 # 9. 상황별 선택
 

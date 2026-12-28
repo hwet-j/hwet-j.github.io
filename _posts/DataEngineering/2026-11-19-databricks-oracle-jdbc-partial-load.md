@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-oracle-jdbc-partial-load/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 {% raw %}
@@ -187,6 +187,9 @@ def load_chunk(chunk: Chunk, allow_empty_delete: bool = False) -> dict:
         if isinstance(f.dataType, TimestampType):
             df = df.withColumn(f.name, F.col(f.name).cast("timestamp_ntz"))
 
+    # 대상 컬럼이 DATE이므로 맞춰 준다 (시각까지 필요하면 대상 DDL을 TIMESTAMP_NTZ로)
+    df = df.withColumn("order_dt", F.to_date("order_dt"))
+
     # 빈 청크 처리 (아래 6-3 참고)
     if df.limit(1).isEmpty() and not allow_empty_delete:
         print(f"[WARN] {chunk.label}: 원천 0건 -> 기존 데이터 유지(skip)")
@@ -263,7 +266,7 @@ if failed:
 |---|---|---|
 | 청크가 수십 개 이하, 노트북 하나로 충분 | **스레드**(5-4) | 구현이 가장 단순 |
 | 청크별 개별 재시도·알림·이력이 필요 | **For each task** | UI에서 반복별 상태 확인, 반복별 retry |
-| 실패분만 사람이 확인 후 다시 돌리고 싶음 | **For each + Repair run** | 실패한 task와 하위 task만 재실행 |
+| 실패분만 사람이 확인 후 다시 돌리고 싶음 | **실패한 청크 목록만 입력으로 넘겨 새로 실행** | Repair run은 For each의 반복을 하나씩 골라 복구할 수 없음 |
 
 For each를 쓸 때의 공식 문서 요점입니다. ([For each task](https://docs.databricks.com/aws/en/jobs/tasks/for-each), [Repair](https://docs.databricks.com/aws/en/jobs/repair-job-failures))
 
@@ -272,6 +275,7 @@ For each를 쓸 때의 공식 문서 요점입니다. ([For each task](https://d
 - 재시도는 task의 `max_retries`, `min_retry_interval_millis` 등 일반 task 설정으로 둡니다.
 - Repair는 **실패한 task를 처음부터** 다시 실행합니다. Jobs는 task의 멱등성을 보장하지 않으므로, 일부만 쓰고 실패했을 때 중복이 생기지 않게 **overwrite/merge 같은 멱등한 쓰기**를 써야 합니다. → `replaceWhere`가 바로 그 용도입니다.
 - Repair는 task가 2개 이상인 Job에서만 지원됩니다.
+- **For each의 개별 반복만 repair할 수는 없습니다.** 실패한 월만 다시 돌리려면 `failed_chunks`를 입력으로 새 실행을 만듭니다.
 
 ```python
 # For each 의 nested task(노트북)에서
@@ -323,7 +327,7 @@ df.write.clusterBy("order_dt").saveAsTable("main.l0.orders")
 
 | | 파티셔닝 | Liquid clustering |
 |---|---|---|
-| 문서 권장 | **1 TB 미만이면 하지 말 것.** 파티션당 1 GB 이상 확인 | **모든 신규 테이블에 권장** |
+| 문서 권장 | **100 TB 미만이면 쓰지 않는 편이 나음.** 파티션당 1 GB 이상 확인 | **모든 신규 테이블에 권장** |
 | 키 변경 | 어렵다(데이터 재작성) | 데이터 재작성 없이 변경 |
 | 병용 | LC·ZORDER와 같이 못 씀 | 파티셔닝·ZORDER와 같이 못 씀 |
 | 최소 버전 | - | Delta 테이블 GA: DBR 15.4 LTS 이상 |
@@ -334,8 +338,8 @@ df.write.clusterBy("order_dt").saveAsTable("main.l0.orders")
 **선택 기준**
 
 ```
-테이블 < 1 TB                      → Liquid clustering (CLUSTER BY order_dt)
-1 TB 이상 & 월 파티션 충분히 큼      → 파티셔닝도 선택지 (LC 먼저 검토 권장)
+테이블 < 100 TB                    → Liquid clustering (CLUSTER BY order_dt)
+100 TB 이상                        → 파티셔닝이 도움이 될 수 있으나 LC를 먼저 검증
 DBR 15.4 LTS 미만 클러스터          → 파티셔닝 또는 런타임 업그레이드
 ```
 
@@ -389,13 +393,13 @@ DBR 15.4 LTS 미만 클러스터          → 파티셔닝 또는 런타임 업�
 - 쓰기 한 번 = Delta 커밋 한 번이라서 한 task 실패가 전체 롤백이 되는 것은 **정상 동작**입니다.
 - "읽을 때마다 저장"하려면 **청크(월)별로 읽기+쓰기를 독립 실행**해야 합니다.
 - `DELETE` + `append`는 두 커밋이라 실패 시 빈 구간이 남습니다. **`replaceWhere` 한 번**으로 바꾸면 원자적이고 멱등합니다.
-- 테이블 레이아웃은 공식 문서 권장대로 **Liquid clustering 우선**, 1 TB 이상이고 파티션이 충분히 클 때만 파티셔닝을 검토합니다.
+- 테이블 레이아웃은 공식 문서 권장대로 **Liquid clustering 우선**, 100 TB 이상일 때만 파티셔닝을 검토합니다.
 - 서로 다른 월 `replaceWhere`의 동시 실행 충돌은 문서에 명시가 없으므로 **직접 테스트**합니다.
 
 # 관련 용어 글
 이 글에 나온 용어는 각각 별도 글로 자세히 정리했습니다.
 
-Delta 트랜잭션(ACID) · 격리 수준 · Row-level concurrency · Deletion vectors · Delta 테이블 파티셔닝 · Liquid Clustering · JDBC 읽기 파티션 · replaceWhere · 청크(Chunk) · 멱등성 · For each task · Repair run · spark.task.maxFailures
+[Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [격리 수준](/dataengineering/term-isolation-levels/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Liquid Clustering](/dataengineering/term-liquid-clustering/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/), [멱등성](/dataengineering/term-idempotency/), [For each task](/dataengineering/term-for-each-task/), [Repair run](/dataengineering/term-repair-run/), [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/)
 
 ## 🔗 참고
 - [Isolation levels (WriteSerializable and Serializable)](https://docs.databricks.com/aws/en/optimizations/isolation/isolation-levels)
@@ -408,4 +412,5 @@ Delta 트랜잭션(ACID) · 격리 수준 · Row-level concurrency · Deletion v
 - [PySpark DataFrameReader.jdbc](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.jdbc.html)
 - [Spark JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)
 - [Spark configuration (spark.task.maxFailures)](https://spark.apache.org/docs/latest/configuration.html)
+
 {% endraw %}

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/azure-automation-account-runbook-python-packages/
 
 date: 2025-12-20
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -42,7 +42,7 @@ Azure VM을 정해진 시간에 켜고 끄거나, 정기 스크립트를 클라�
 
 ## 2-2. Runbook
 
-- Automation Account 안에서 **실제로 실행되는 스크립트**입니다. PowerShell, Python 등으로 작성하며 스케줄이나 웹훅으로 실행합니다.
+- Automation Account 안에서 **실제로 실행되는 스크립트**입니다. PowerShell, Python 등으로 작성하며 스케줄로 실행할 수 있습니다. 웹훅 실행은 PowerShell Runbook에서 쓰고, **Python Runbook은 웹훅 실행을 지원하지 않습니다**(공식 문서).
 
 | 구분 | 역할 |
 |---|---|
@@ -111,7 +111,7 @@ pip download requests --dest . --only-binary=:all: \
 
 # 5. 주의점
 
-- Python 2.7, 3.8은 더 이상 지원되지 않으므로 **3.10만** 권장됩니다(공식 문서). Runtime Environment 방식에서는 런타임 언어·버전을 바꿀 수 없습니다.
+- Python 2.7, 3.8은 더 이상 지원되지 않으므로 **3.10만** 권장됩니다(공식 문서). 만든 Runtime Environment의 언어·버전은 바꿀 수 없으므로, 버전을 올릴 때는 **새 Runtime Environment를 만들어 Runbook에 연결**합니다.
 - 공식 문서의 "의존성 포함 패키지 가져오기" 절은 Python 3.8 Runbook 스크립트용이라 3.10에는 그대로 쓰지 않습니다.
 - Managed Identity를 쓰려면 대상 리소스(VM 등)에 맞는 역할 할당이 별도로 필요합니다. (확인 필요: 사용 중인 구독의 필요 역할)
 - Runtime Environment 기능은 일부 리전(Brazil Southeast, Gov 클라우드)에서 쓸 수 없다고 문서에 나옵니다.

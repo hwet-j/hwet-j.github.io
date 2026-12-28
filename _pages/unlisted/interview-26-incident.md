@@ -63,6 +63,8 @@ DESCRIBE HISTORY SALES.ORDERS;
 RESTORE TABLE SALES.ORDERS TO VERSION AS OF 12;
 ```
 
+이 테이블을 읽는 스트리밍 작업이 있으면 되돌린 데이터를 새 변경으로 읽어 **중복될 수 있으므로** 함께 확인합니다.
+
 되돌리면 그 뒤에 들어온 **정상 데이터도 함께 사라집니다.** 이후 버전에 무엇이 있는지 확인하고, 재처리할 범위를 정한 뒤 실행합니다.
 
 # 4. 감시할 것

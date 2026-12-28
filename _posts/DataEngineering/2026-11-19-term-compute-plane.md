@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-compute-plane/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -62,7 +62,7 @@ Databricks는 크게 **컨트롤 플레인(control plane)** 과 **컴퓨트 플�
 
 ## 3-1. 내 VPC 안에서 실행된다
 
-- Classic compute의 클러스터는 **내 클라우드 계정의 VPC**에서 실행됩니다. 기본적으로 Databricks가 VPC를 만들어 주지만, **직접 VPC를 지정(customer-managed VPC)** 해서 네트워크를 더 통제할 수도 있습니다. (워크스페이스 생성 시에 지정해야 함)
+- Classic compute의 클러스터는 **내 클라우드 계정의 VPC**에서 실행됩니다. 기본적으로 Databricks가 VPC를 만들어 주지만, **직접 VPC를 지정(customer-managed VPC)** 해서 네트워크를 더 통제할 수도 있습니다. (워크스페이스 생성 시에 지정해야 함) Databricks가 VPC를 만들어 주는 방식은 **앞으로 폐지될 예정**이라 새로 만들 때는 고객 관리형을 고릅니다. (공식 문서, 날짜는 미정)
 - 그래서 **외부로 나가는 경로(라우팅, NAT)는 내가 정한 네트워크 설계에 따라** 결정됩니다.
 
 ## 3-2. Secure cluster connectivity (SCC)

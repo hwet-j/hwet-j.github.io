@@ -13,16 +13,16 @@ published: true
 permalink: /dataengineering/term-staging-swap-pattern/
 
 date: 2026-11-26
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
-공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-26)    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
 [Spark: JDBC data source](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)    
 [Databricks: ACID guarantees](https://docs.databricks.com/aws/en/lakehouse/acid)
 {: .notice--warning}
 
-> **공식 용어가 아닌 설계 패턴**입니다. 공식 문서는 `truncate`, `replaceWhere` 같은 개별 옵션만 다루고, 이 글은 그 옵션들을 조합한 구성을 정리한 것입니다. 확인일 2026-12-15.
+> **공식 용어가 아닌 설계 패턴**입니다. 공식 문서는 `truncate`, `replaceWhere` 같은 개별 옵션만 다루고, 이 글은 그 옵션들을 조합한 구성을 정리한 것입니다.
 
 # 1. 한 줄 정의
 

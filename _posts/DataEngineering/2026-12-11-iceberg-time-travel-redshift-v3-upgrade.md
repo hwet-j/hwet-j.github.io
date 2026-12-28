@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/iceberg-time-travel-redshift-v3-upgrade/
 
 date: 2026-12-11
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11) 직접 테스트한 내용은 없습니다.    
@@ -23,7 +23,7 @@ last_modified_at: 2026-12-11
 # 0. 이 글을 읽기 전에
 
 - Delta의 삭제 벡터는 [Deletion Vectors](/dataengineering/term-deletion-vectors/), 행 식별은 [Row tracking](/dataengineering/term-row-tracking/) 글을 먼저 보면 Iceberg v3의 deletion vector, row lineage가 쉽게 읽힙니다.
-- Iceberg 공식 사이트(`iceberg.apache.org`)는 이 작업 환경에서 접근할 수 없어서, **Iceberg 스펙 자체는 확인하지 못했고** AWS·Databricks 문서가 설명하는 범위만 정리했습니다.
+- Iceberg 스펙 원문은 확인하지 않았고, AWS·Databricks 문서가 설명하는 범위만 정리했습니다.
 
 # 1. 상황
 
@@ -71,7 +71,7 @@ SELECT '7 days ago', COUNT(*) FROM iceberg_schema.orders
 
 | 구분 | 제약 |
 |---|---|
-| 기준 | **timestamp만** 가능(스냅샷 ID, 버전 지정 구문은 문서에 없음), 미래 시점 불가 |
+| 기준 | **timestamp만** 가능(스냅샷 ID와 `AS OF VERSION`은 지원하지 않는다고 문서에 명시), 미래 시점 불가 |
 | 표현식 | 리터럴, 캐스트, 연산자, IMMUTABLE/STABLE 내장 함수만. 컬럼 참조, 서브쿼리, CASE/COALESCE, UDF, volatile 함수, 바인드 파라미터 불가. `GETDATE` 미지원 |
 | 대상 | Glue Data Catalog의 Iceberg 테이블(Iceberg MV 포함). Redshift 네이티브 테이블·뷰는 불가 |
 | 스키마 | 읽는 스냅샷의 스키마에 **struct/array/map 컬럼이 있으면 불가**(해당 컬럼을 select하지 않아도) |
@@ -133,7 +133,7 @@ ALTER TABLE main.sales.orders SET TBLPROPERTIES ('format-version' = 3);
 
 - 기존 Iceberg 테이블에 v3 기능(deletion vector, VARIANT, geo 컬럼)을 켜면 테이블이 v3로 업그레이드됩니다.
 - **외부 Iceberg 엔진은 v3 관리형 테이블을 만들 수는 있어도 기존 테이블을 업그레이드할 수는 없습니다.**
-- 문서가 안내한 다운그레이드: `RESTORE TABLE ... TO VERSION AS OF n` + `spark.databricks.delta.restore.protocolDowngradeAllowed=true`.
+- 문서가 안내한 다운그레이드: `RESTORE TABLE ... TO VERSION AS OF n` + `spark.databricks.delta.restore.protocolDowngradeAllowed=true`. 형식만 낮추는 것이 아니라 **업그레이드 이전 버전으로 되돌리는 것**이므로, 그 뒤에 쓴 데이터는 다시 적재해야 합니다.
 - 제약: 초기 기본값, unknown 타입, 나노초 타임스탬프, 다중 인자 변환 미지원. 외부 클라이언트는 Iceberg REST 카탈로그로 equality delete 파일을 커밋할 수 없음.
 - Databricks MV 문서는 UC 관리형 Iceberg 테이블에서 **증분 갱신 지원을 위해 v3를 권장**합니다.
 

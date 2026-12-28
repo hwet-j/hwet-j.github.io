@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-sts-cross-account-role/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -33,7 +33,7 @@ last_modified_at: 2026-12-02
 | **Credential configuration** | 이 역할로 **Databricks가 내 AWS 계정에 컴퓨트 리소스를 띄울 권한**을 얻음 |
 | 네트워크 요건 | 고객 관리형 VPC의 워크스페이스는 **STS에 닿아야 함**: 전역 `sts.amazonaws.com:443` 허용, 리전 URL은 **STS interface endpoint** 권장 (`com.amazonaws.<region>.sts`) |
 
-- 역할을 **맡을 때(assume)** STS가 쓰이는 것은 AWS 일반 동작에서의 해석입니다. **클러스터 서브넷의 STS 접근 이유**는 열람한 Databricks 문서에 서술이 없습니다. (미확인)
+- 역할을 **맡을 때(assume)** STS가 쓰이는 것은 AWS 일반 동작에서의 해석입니다. **클러스터 서브넷의 STS 접근 이유**는 Databricks 문서에 서술이 없습니다. (미확인)
 - Unity Catalog의 Storage Credential(IAM 역할 + External ID + self-assuming)도 같은 계열 개념입니다.
 
 # 3. 한 줄 정리

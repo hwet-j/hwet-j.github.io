@@ -82,9 +82,9 @@ last_modified_at: 2026-12-25
 
 **Q7. Route 53, Glacier, Lightsail은 Azure에서 어떻게 대응되나요?**
 
-- Route 53은 Azure DNS와 Traffic Manager로 나뉘고, Glacier는 Blob의 archive와 cold 티어로 나뉩니다. Lightsail은 공식 대응표에서 App Service에 해당합니다.
+- Route 53은 Azure DNS와 Traffic Manager로 나뉘고, Glacier는 Blob의 archive와 cold 티어로 나뉩니다. Lightsail은 똑같은 서비스가 없어, 웹 앱이면 App Service, 서버가 필요하면 B 시리즈 VM을 검토합니다.
 
-> **답변 예시:** 항상 하나씩 대응하지는 않습니다. Route 53은 이름 관리는 Azure DNS, 트래픽 분산은 Traffic Manager로 나뉩니다. Glacier처럼 오래 보관하는 용도는 Blob Storage의 cold와 archive 티어를 씁니다. Lightsail은 공식 대응표에서 App Service에 해당합니다. 그래서 이전할 때는 이름보다 어떤 기능을 쓰고 있었는지를 먼저 정리합니다.
+> **답변 예시:** 항상 하나씩 대응하지는 않습니다. Route 53은 이름 관리는 Azure DNS, 트래픽 분산은 Traffic Manager로 나뉩니다. Glacier처럼 오래 보관하는 용도는 Blob Storage의 cold와 archive 티어를 씁니다. Lightsail은 똑같은 서비스가 없어, 웹 앱이면 App Service, 서버가 필요하면 B 시리즈 VM을 검토합니다. 그래서 이전할 때는 이름보다 어떤 기능을 쓰고 있었는지를 먼저 정리합니다.
 
 **Q8. 코드형 인프라(IaC) 도구는?**
 

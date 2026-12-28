@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-table-partitioning/
 
 date: 2026-11-19
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -163,7 +163,7 @@ DESCRIBE DETAIL main.l0.orders;
 
 `ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY` (DBR 18.1 이상)로 liquid clustering으로 변환할 수 있습니다. (→ Liquid Clustering 글)
 
-## 9-1. 파티셔닝을 고려해도 되는 조건 (2026-12-22 문서 기준 보강)
+## 9-1. 파티셔닝을 고려해도 되는 조건
 
 공식 문서의 순서를 질문으로 바꾸면 다음과 같습니다.
 

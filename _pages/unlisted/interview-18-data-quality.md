@@ -84,11 +84,11 @@ SELECT coalesce(s.order_dt, t.order_dt) AS order_dt, s.cnt AS src_cnt, t.cnt AS 
 FROM (SELECT order_dt, count(*) AS cnt FROM SRC.ORDERS   GROUP BY order_dt) s
 FULL OUTER JOIN
      (SELECT order_dt, count(*) AS cnt FROM SALES.ORDERS GROUP BY order_dt) t
-  ON s.order_dt = t.order_dt
+  ON s.order_dt <=> t.order_dt
 WHERE coalesce(s.cnt, 0) <> coalesce(t.cnt, 0);
 ```
 
-건수가 같아도 값이 다를 수 있으므로 금액 합계처럼 중요한 컬럼도 함께 비교합니다. 비교하는 동안 소스가 바뀌면 차이가 나므로 **기준 시각을 맞춥니다.**
+건수가 같아도 값이 다를 수 있으므로 금액 합계처럼 중요한 컬럼도 함께 비교합니다. `<=>`는 NULL끼리도 같다고 보는 비교입니다. 비교하는 동안 소스가 바뀌면 차이가 나므로 **기준 시각을 맞춥니다.**
 
 # 6. 답변 예시
 

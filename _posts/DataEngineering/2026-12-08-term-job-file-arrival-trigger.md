@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-job-file-arrival-trigger/
 
 date: 2026-12-08
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-28
 ---
 
 용어 정리 글입니다.    
@@ -50,6 +50,7 @@ last_modified_at: 2026-12-10
 
 - 파일이 여러 개로 나뉘어 들어오면 **Wait after last change**로 모두 도착한 뒤 한 번에 실행하도록 조절한다.
 - "도착"은 새 파일 기준이다. 원천 DB의 변경이 파일로 만들어지는 경로(DMS, CDC 도구)가 앞에 있어야 한다.
+- file events를 켜지 않은 위치는 파일 10,000개, 워크스페이스당 이런 트리거를 쓰는 Job 50개까지다. 같은 이름으로 덮어쓴 파일은 보통 실행을 일으키지 않는다.
 
 # 5. 이 글의 근거
 

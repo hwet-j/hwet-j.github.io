@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/python-raise-string-typeerror-base-exception/
 
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
@@ -123,7 +123,7 @@ else:
 | **Python 2.6 이후** | 문자열 예외 **제거**, 사용하면 **`TypeError`** | "What's New in Python 2.6": "String exceptions have been removed. Attempting to use them raises a TypeError." |
 
 - 그래서 **오래된 코드나 예제**에서 `raise "에러"`를 본 적이 있을 수 있습니다. 지금은 쓸 수 없습니다.
-- 에러 문구는 이 글의 `exceptions must derive from BaseException`가 **실행 환경이 출력한 메시지**이며, **이 문구 자체는 이번에 읽은 공식 문서에서 찾지 못했습니다.** (사용자가 겪은 실제 메시지 기준)
+- 에러 문구는 이 글의 `exceptions must derive from BaseException`가 **실행 환경이 출력한 메시지**이며, **이 문구 자체는 이번에 읽은 공식 문서에서 찾지 못했습니다.** (제가 겪은 실제 메시지 기준)
 
 # 7. 비슷해서 헷갈리는 문법
 

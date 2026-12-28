@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-cloud-files-clean-source/
 
 date: 2026-11-20
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-28
 ---
 
 레퍼런스 글입니다.    
@@ -25,7 +25,7 @@ last_modified_at: 2026-12-02
 
 # 0. 이 글을 읽기 전에
 
-[Auto Loader](/dataengineering/term-auto-loader-schema-evolution-mode/)는 파일을 읽어도 **원본을 그대로 둡니다.** 시간이 지나면 랜딩 폴더에 파일이 계속 쌓이고, 리스팅이 느려지고 저장 비용이 늘어납니다. 이 글은 처리된 파일을 **자동으로 정리**하는 `cloudFiles.cleanSource`를 다룹니다. **DBR 16.4 이상**에서 사용합니다.
+[Auto Loader](/dataengineering/term-auto-loader/)는 파일을 읽어도 **원본을 그대로 둡니다.** 시간이 지나면 랜딩 폴더에 파일이 계속 쌓이고, 리스팅이 느려지고 저장 비용이 늘어납니다. 이 글은 처리된 파일을 **자동으로 정리**하는 `cloudFiles.cleanSource`를 다룹니다. **DBR 16.4 이상**에서 사용합니다.
 
 # 1. 한 줄 정의
 
