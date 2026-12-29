@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-chunk/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -193,6 +193,15 @@ with ThreadPoolExecutor(max_workers=3) as ex:        # 동시 3개 → 동시 Or
 - Spark 쓰기 1회 = Delta 커밋 1회라서 "큰 한 번"은 **전부 아니면 전무**. 청크로 쪼개면 **부분 성공**이 가능.
 - 경계는 **반열린 구간**, 읽기 조건과 쓰기 조건은 **같은 범위**, 쓰기는 **멱등(`replaceWhere`)**.
 - 병렬도는 **Oracle 연결 수·클러스터 자원·쓰기 충돌**을 보고 정한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Delta 쓰기 한 번은 커밋 한 번 | 공식 문서 | What are ACID guarantees on Databricks?, Selectively overwrite data with Delta Lake, For each task (직접 테스트 아님) |
+| `replaceWhere`로 범위 교체, For each로 반복 실행 | 공식 문서 | Selectively overwrite data with Delta Lake, For each task (직접 테스트 아님) |
+| 청크의 정의, 경계 설계, 상태 기록 패턴 | 추정/해석 | 공식 용어가 아닌 설계 패턴 |
+| 다른 청크의 동시 `replaceWhere` 충돌 | 확인하지 못함 | 문서에 명시 없음 (확인 필요) |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/), [멱등성](/dataengineering/term-idempotency/), [For each task](/dataengineering/term-for-each-task/), [Repair run](/dataengineering/term-repair-run/)

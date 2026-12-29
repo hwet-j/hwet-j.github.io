@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/azure-automation-account-runbook-python-packages/
 
 date: 2025-12-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -59,7 +59,8 @@ Runbook은 VM 제어만이 아니라 **알림 중계 역할**로 사용했습니
 3. 가공한 내용을 **Telegram**으로 알림 전송한다.
 
 - 이 구성은 업무에서 구성해 본 경험을 바탕으로 적었고, 세부 구현(페이로드 형식, 인증, 실패 처리)은 아직 정리하지 못했습니다. 정리되는 대로 보강하겠습니다.
-- Runbook webhook 동작 방식은 공식 문서로 아직 확인하지 않았습니다. (확인 필요)
+- webhook은 클라이언트가 **HTTP POST**로 호출하면 연결된 Runbook을 시작합니다. 보낸 데이터는 `WebhookData` 매개변수로 받습니다. **URL 안에 보안 토큰이 들어 있어** 추가 인증 없이 실행되므로 비밀번호처럼 보관하고, 만료일도 관리해야 합니다. (공식 문서)
+- webhook으로 시작할 수 있는 것은 PowerShell Runbook입니다. Python Runbook은 지원하지 않습니다. (공식 문서)
 
 # 3. 테스트 절차
 
@@ -124,7 +125,7 @@ pip download requests --dest . --only-binary=:all: \
 | Managed Identity가 Runbook 인증의 권장·기본 방식 | 공식 문서 | Automation 보안 개요 (직접 테스트 아님) |
 | Python 3.10은 기본 패키지 없음, wheel만 지원, `cp310` + `manylinux_x86_64` | 공식 문서 | Python 3 패키지 관리 (직접 테스트 아님) |
 | Python 2.7·3.8 미지원 | 공식 문서 | Python 3 패키지 관리, 포털 배너 |
-| `requests` 의존 패키지(urllib3, certifi, idna, charset-normalizer) | 내가 아는 내용 | 문서 확인은 하지 않음 (확인 필요) |
+| `requests` 의존 패키지(urllib3, certifi, idna, charset-normalizer) | 공식 패키지 정보 | PyPI의 requests 2.34.2 |
 | `pip download` 플래그 조합 | 내가 아는 내용 + 공식 문서 | 문서의 cp310·manylinux 요건과 일치. 실행 결과는 기록 없음 |
 | Databricks → Runbook webhook → 가공 → Telegram 알림 중계 구성 | 업무 경험 | 구현 세부와 실행 결과는 기록 없음 (확인 필요) |
 | 생성 절차(계정, Runbook, 패키지 업로드) | 직접 작업한 화면 | 포털 화면 확인. 포털 버전·날짜 기록 없음 |

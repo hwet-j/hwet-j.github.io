@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-isolation-levels/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -146,6 +146,14 @@ WHERE NOT EXISTS (SELECT 1 FROM main.l0.orders t WHERE t.order_id = s.order_id);
 - **Serializable**: 가장 엄격. 충돌 시 나중 작업이 실패하므로 재시도가 필요하고 처리량이 낮다.
 - 대부분은 **기본값 유지**, 위 두 조건(커밋 시점 전부 삭제 / 커밋 순서 재생)일 때만 변경.
 - 읽지 않는 순수 append는 WriteSerializable에서 **충돌하지 않는다**.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| WriteSerializable(기본)과 Serializable의 차이 | 공식 문서 | Isolation levels (WriteSerializable and Serializable), Row-level concurrency (직접 테스트 아님) |
+| 설정 방법과 충돌 예외 | 공식 문서 | Isolation levels (WriteSerializable and Serializable), Row-level concurrency (직접 테스트 아님) |
+| 동시 DELETE·INSERT 예제의 순서 풀이 | 추정/해석 | 문서 규칙을 예시에 적용 |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/)

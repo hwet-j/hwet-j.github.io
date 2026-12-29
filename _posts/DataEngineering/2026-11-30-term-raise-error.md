@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-raise-error/
 
 date: 2026-11-30
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -50,11 +50,18 @@ spark.range(1).select(sf.raise_error("My error message")).show()
 | | `raise` | `raise_error` |
 |---|---|---|
 | 층 | Python 인터프리터 | Spark/SQL **식(expression)** |
-| 던지는 시점 | 그 줄이 실행될 때 | **쿼리가 실행될 때**(예시는 `show()`에서 발생, 실행 지연은 해석) |
+| 던지는 시점 | 그 줄이 실행될 때 | **쿼리가 실행될 때**(`show()` 같은 action에서 발생) |
 | 던지는 것 | 예외 **객체** (`ValueError("...")`) | **메시지 문자열**만 지정 |
 
 # 4. 한 줄 정리
 - **Python 분기에서는 `raise ValueError(...)`, SQL 쿼리 안의 조건부 오류에는 `raise_error`.**
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 함수 문법과 반환 타입 | 공식 문서 | raise_error (SQL), raise_error (PySpark) (직접 테스트 아님) |
+| 쿼리를 실행할 때 `USER_RAISED_EXCEPTION` 오류 | 직접 테스트 | 오픈소스 Spark 4.0.1 (로컬) |
 
 # 관련 용어
 [Python 예외 계층(BaseException/Exception)](/dataengineering/term-python-exception-hierarchy/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-oracle-jdbc-partial-load/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 {% raw %}
@@ -395,6 +395,17 @@ DBR 15.4 LTS 미만 클러스터          → 파티셔닝 또는 런타임 업�
 - `DELETE` + `append`는 두 커밋이라 실패 시 빈 구간이 남습니다. **`replaceWhere` 한 번**으로 바꾸면 원자적이고 멱등합니다.
 - 테이블 레이아웃은 공식 문서 권장대로 **Liquid clustering 우선**, 100 TB 이상일 때만 파티셔닝을 검토합니다.
 - 서로 다른 월 `replaceWhere`의 동시 실행 충돌은 문서에 명시가 없으므로 **직접 테스트**합니다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Delta 쓰기 한 번은 커밋 한 번, `replaceWhere`의 원자적 교체 | 공식 문서 | Isolation levels, Row-level concurrency, Selective overwrite 등 (직접 테스트 아님) |
+| For each와 Repair run의 동작, 개별 반복은 repair 불가 | 공식 문서 | For each task, Repair job failures (직접 테스트 아님) |
+| 100 TB 미만은 파티셔닝보다 liquid clustering | 공식 문서 | When to partition tables (직접 테스트 아님) |
+| `TIMESTAMP_NTZ`를 `DATE` 컬럼에 쓰면 `DELTA_FAILED_TO_MERGE_FIELDS`, `to_date`로 맞추면 성공 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
+| 기존 코드의 문제와 청크 설계 | 추정/해석 | 문서 규칙을 적용한 설계 제안 |
+| 서로 다른 월의 동시 `replaceWhere` 충돌 | 확인하지 못함 | 문서에 명시 없음 (확인 필요) |
 
 # 관련 용어 글
 이 글에 나온 용어는 각각 별도 글로 자세히 정리했습니다.

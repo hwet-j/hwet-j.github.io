@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-delta-deep-vs-shallow-clone/
 
 date: 2025-12-09
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 업무 중 직접 측정한 결과를 일반화해서 정리했습니다.    
@@ -159,7 +159,7 @@ CREATE OR REPLACE TABLE main.demo.tbl_copy DEEP CLONE main.demo.tbl_src;
 | tbl_04, tbl_07 | **Shallow가 Deep보다 느림**(0.81, 0.45배). 다른 14개는 모두 Shallow가 더 빠름 |
 | 추정 원인 | 목록 앞쪽 테이블이라 **첫 실행 지연(워밍업, 캐시, 클러스터 초기 동작)** 일 가능성. **실행 순서가 기록되지 않아 확인 불가** → 추정 |
 | 반복 | **각 조건 1회**라 우연한 변동과 구분할 수 없음 |
-| 규모 | **50~450MB**에서만 측정. **GB~TB에서는 데이터 복사량이 지배적**일 것으로 예상되나 **이번에 측정하지 않음** |
+| 규모 | **50~450MB**에서만 측정. **GB~TB에서는 데이터 복사량이 지배적**일 것으로 예상되나 **측정하지 않음** |
 | 절대 차이 | 모두 **몇 초 이내**. 이 크기에서는 **속도가 선택을 좌우하지 않음** |
 | 환경 | 런타임, UC 여부, 접근 모드 기록 없음 |
 

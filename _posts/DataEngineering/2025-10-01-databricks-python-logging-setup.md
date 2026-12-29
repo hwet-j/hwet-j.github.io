@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-python-logging-setup/
 
 date: 2025-10-01
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -157,7 +157,7 @@ mv(from: String, to: String, recurse: boolean = false)
 ```
 
 - 세 번째 인자는 **`recurse`**(디렉터리 재귀)이며 overwrite가 아닙니다. 이동은 복사 후 삭제로 처리됩니다(공식 문서).
-- 대상 파일이 이미 있을 때의 동작은 이번에 확인하지 못했습니다. (확인 필요) 덮어써야 한다면 `shutil.copyfile`을 쓰거나 먼저 삭제하는 방식을 씁니다.
+- 대상 파일이 이미 있을 때의 동작은 문서에서 확인하지 못했습니다. (확인 필요) 덮어써야 한다면 `shutil.copyfile`을 쓰거나 먼저 삭제하는 방식을 씁니다.
 
 # 4. JSON 형식 로그
 
@@ -221,7 +221,8 @@ handler.setFormatter(JSONFormatter(datefmt="%Y-%m-%d %H:%M:%S"))
 | print·로그가 드라이버 로그로 들어감, 로그 전달 5분 주기 | 공식 문서 | 컴퓨트 설정 문서 |
 | 기본 logger 구성 코드, JSON formatter 원형 | 내가 쓰던 코드 | 코드 실행 결과 기록 없음, 환경(DBR 버전) 기록 없음 |
 | Volume 직접 쓰기가 느리고 권한 문제가 난다 | 내가 아는 내용 | 공식 문서로는 확인하지 못했고 직접 테스트가 필요함 (확인 필요) |
-| 핸들러 중복, 워커 로그 미기록 | 추정 | 재현 테스트 없음 (확인 필요) |
+| 같은 로거에 핸들러를 두 번 붙이면 메시지가 두 번 기록됨 | 직접 테스트 | 로컬 Python에서 확인 |
+| 워커 로그 미기록 | 추정 | 재현 테스트 없음 (확인 필요) |
 
 # 한 줄 정리
 

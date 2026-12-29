@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aibi-dashboard-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -92,6 +92,14 @@ AI/BI 대시보드는 로딩 시간을 줄이기 위해 **24시간 결과 캐시
 - AI/BI 대시보드 캐시 = **24시간·최선 노력**의 결과 캐시. 먼저 **대시보드 캐시 → 쿼리 결과 캐시** 순으로 확인한다.
 - **데이터가 바뀌어도 자동 무효화되지 않아** 최대 24시간 지난 값이 보일 수 있다. **스케줄**로 갱신한다.
 - **공유 데이터 권한이면 공유 캐시**, 그렇지 않으면 **사용자별**. 캐시가 적중하면 **웨어하우스가 켜지지 않는다.**
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 대시보드 캐시 24시간, 공유·사용자별 캐시 단위 | 공식 문서 | Dataset optimization and caching, Query caching (직접 테스트 아님) |
+| 데이터셋 크기와 필터 처리 방식 | 공식 문서 | Dataset optimization and caching, Query caching (직접 테스트 아님) |
+| 무효화 차이 비교 | 추정/해석 | 대시보드 문서와 Query caching 문서를 비교 |
 
 # 관련 용어
 [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), [Databricks SQL UI cache](/dataengineering/term-sql-ui-cache/)

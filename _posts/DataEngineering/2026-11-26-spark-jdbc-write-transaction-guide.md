@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 공식 문서와 Spark 소스 코드를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
@@ -234,7 +234,7 @@ CREATE TABLE ETL.LOAD_STATUS (
 
 | 항목 | 확인 상태 |
 |---|---|
-| JDBC 파티션별 커넥션·트랜잭션 | Spark 소스(master 브랜치)에서 확인. **특정 릴리스·Databricks Runtime 버전의 구현은 확인하지 못함** (확인 필요) |
+| JDBC 파티션별 커넥션·트랜잭션 | Spark 4.0.1 소스 주석에 "single database transaction"으로 적혀 있음. 로컬(Spark 4.0.1, H2)에서 4개 중 1개 파티션을 실패시키니 나머지 750행이 남았고, `coalesce(1)`은 0행이었음. Databricks Runtime에서는 시험하지 않음 |
 | JDBC 공식 문서의 원자성 서술 | 보장도 부정도 없음. 소스 코드가 근거이므로 버전에 따라 달라질 수 있음 |
 | Oracle에서 `BEGIN; ... COMMIT;` | 트랜잭션은 첫 실행 SQL에서 암묵적으로 시작하고 별도 `BEGIN TRANSACTION` 문은 문서에서 찾지 못함 (Oracle 문서 원문 확인) |
 | `overwrite` + `truncate=true` 재적재 | `TRUNCATE`는 롤백 불가이고 DDL 전후에 암묵적 커밋이 일어남 (Oracle 문서 원문 확인). 파티션별 삽입과 합쳐 원자적이지 않다는 결론은 두 사실에서 도출한 **해석** |

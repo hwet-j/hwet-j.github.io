@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-rescued-data-column/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -110,6 +110,14 @@ parsed = F.from_json("_rescued_data", "new_field STRING, amount STRING")   # 스
 
 - `_rescued_data` = **스키마에 맞지 않은 데이터(없는 컬럼, 타입·대소문자 불일치)를 JSON으로 보존**하는 컬럼. **원본 파일 경로**가 함께 들어간다.
 - **깨진 레코드는 대상이 아니다.** 건수를 모니터링하고 후속 처리 방안을 정해 둔다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 만들어지는 조건과 담기는 데이터 | 공식 문서 | Schema inference and evolution, Read JSON files (직접 테스트 아님) |
+| 깨진 레코드는 들어가지 않음 | 공식 문서 | Schema inference and evolution, Read JSON files (직접 테스트 아님) |
+| 운영 팁 | 추정/해석 | 문서 규칙을 바탕으로 한 제안 |
 
 # 관련 용어
 [Auto Loader 스키마 진화 모드](/dataengineering/term-auto-loader-schema-evolution-mode/), [메달리온 아키텍처](/dataengineering/term-medallion-architecture/), [Auto Loader](/dataengineering/term-auto-loader/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-shallow-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -113,6 +113,14 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 
 - Shallow clone = **메타데이터만 복사하고 소스 파일을 참조**하는 가벼운 복제. **프로덕션 테이블 단기 실험**에 적합.
 - **비-UC에서는 소스 VACUUM이 클론을 깨뜨리고**, **UC에서는 깨지지 않는다.** UC에서는 관리형↔관리형 등 제약과 접근 모드별 권한이 있다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 소스 파일 참조, `VACUUM` 위험 | 공식 문서 | Clone a table on Databricks, Shallow clone for Unity Catalog tables (직접 테스트 아님) |
+| UC 지원 대상과 접근 모드별 권한, Public Preview | 공식 문서 | Shallow clone for Unity Catalog tables (직접 테스트 아님) |
+| 생성 시간 측정값 | 직접 측정 | 16개 테이블, 1회 측정. 상세는 Deep·Shallow Clone 측정 글 |
 
 # 관련 용어
 [Deep clone](/dataengineering/term-deep-clone/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)

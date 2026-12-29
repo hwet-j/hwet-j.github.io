@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-security-group/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -33,6 +33,13 @@ last_modified_at: 2026-12-02
 
 # 3. 한 줄 정리
 - **SG = 리소스 단위 가상 방화벽**이다. Databricks는 워크스페이스에 1~5개의 SG와 필수 포트 규칙을 요구한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 보안 그룹의 동작 | 공식 문서 | Security groups, Customer-managed VPC (직접 테스트 아님) |
+| Databricks 워크스페이스의 규칙 요건 | 공식 문서 | Security groups, Customer-managed VPC (직접 테스트 아님) |
 
 # 관련 용어
 [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/)

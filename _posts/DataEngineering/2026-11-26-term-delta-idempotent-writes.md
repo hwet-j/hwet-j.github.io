@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-idempotent-writes/
 
 date: 2026-11-26
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -66,6 +66,13 @@ def write_batch(batch_df, batch_id):
 
 # 5. 한 줄 정리
 - `txnAppId` + `txnVersion`(=`batch_id`)로 **같은 배치의 Delta 쓰기를 한 번만 반영**한다. 외부 JDBC에는 효과가 없다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `txnAppId`와 `txnVersion`의 동작, `batchId`와 묶는 규칙 | 공식 문서 | Use foreachBatch to write to arbitrary data sinks (직접 테스트 아님) |
+| 새 체크포인트를 쓸 때 `txnAppId`를 바꿔야 함 | 공식 문서 | Use foreachBatch to write to arbitrary data sinks (직접 테스트 아님) |
 
 # 관련 용어
 [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta 트랜잭션과 원자성(ACID)](/dataengineering/term-delta-transaction-acid/)

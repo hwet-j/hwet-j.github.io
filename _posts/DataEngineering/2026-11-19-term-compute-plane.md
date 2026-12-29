@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-compute-plane/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -77,7 +77,7 @@ Databricks는 크게 **컨트롤 플레인(control plane)** 과 **컴퓨트 플�
 
 - 같은 클라우드의 다른 VPC와는 **VPC peering**으로 **사설 IP로** 통신할 수 있습니다. 공식 문서: "VPC peering은 Databricks 클러스터가 RDS, Redshift, Kafka 등 다른 인프라에 **내부 네트워크의 사설 IP**로 연결하게 해 준다."
 - 조건: 연결할 VPC의 CIDR 대역이 **Databricks VPC 및 라우트 테이블 목적지의 다른 CIDR과 겹치지 않아야** 합니다. 겹치면 Databricks 지원 팀에 문의해 CIDR 이전을 요청해야 할 수 있습니다.
-- 온프레미스 같은 외부 사설망으로 가는 경로(전용선, VPN 등)를 Databricks 문서가 자세히 안내하는 페이지는 이번 조사에서 **직접 확인하지 못했습니다.** 일반적인 클라우드 네트워킹(라우트 테이블, VPN/전용선 연결)으로 구성하며, 네트워크팀과 확인이 필요합니다.
+- 온프레미스 같은 외부 사설망으로 가는 경로(전용선, VPN 등)를 Databricks 문서가 자세히 안내하는 페이지는 찾지 못했습니다. 일반적인 클라우드 네트워킹(라우트 테이블, VPN/전용선 연결)으로 구성하며, 네트워크팀과 확인이 필요합니다.
 
 # 4. Serverless compute 자세히
 
@@ -109,6 +109,14 @@ Databricks는 크게 **컨트롤 플레인(control plane)** 과 **컴퓨트 플�
 - **컴퓨트 플레인 = 내 코드가 실행되는 곳.** Classic은 **내 VPC**, Serverless는 **Databricks 관리 영역**.
 - 접속 Source IP는 **Classic이면 내가 구성한 라우팅/NAT**, **Serverless면 Databricks가 게시한 아웃바운드 IP**에 따라 결정된다.
 - 외부(사내망 등)와의 사설 연결은 Classic은 **내 네트워크 구성**, Serverless는 **NCC + Private Link** 등으로 따로 만든다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Classic과 Serverless의 실행 위치, SCC | 공식 문서 | Classic compute plane networking, Serverless compute plane networking, VPC peering (직접 테스트 아님) |
+| VPC peering의 조건 | 공식 문서 | Classic compute plane networking, Serverless compute plane networking, VPC peering (직접 테스트 아님) |
+| 접속 Source IP에 미치는 영향 | 추정/해석 | 두 문서를 합친 설명 |
 
 # 관련 용어
 [NCC(Network Connectivity Configuration)](/dataengineering/term-ncc/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/), [Databricks SFTP 커넥터](/dataengineering/term-sftp-connector/)

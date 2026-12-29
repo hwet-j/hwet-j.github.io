@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-spark-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -96,6 +96,14 @@ Spark cache가 **더 낫게** 쓰일 수 있는 경우: **서브쿼리의 임의
 - Spark cache = **DataFrame·쿼리 결과를 메모리에 올리는 수동 캐시**. 임의의 서브쿼리와 비 Parquet 형식도 담을 수 있지만 **메모리 문제와 불안정성**이 있다.
 - Databricks는 **Parquet·Delta 반복 읽기에는 Disk cache**를 권장하고 Spark caching은 **피하라**고 한다.
 - **서버리스**에서는 `CACHE TABLE`·`cacheTable`·`checkpoint`가 **예외**, `df.cache()`는 **Preview로 동작이 다르다.**
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `CACHE TABLE` 문법과 저장 수준, Disk cache 비교표 | 공식 문서 | Optimize performance with caching on Databricks, CACHE TABLE, Serverless compute limitations (직접 테스트 아님) |
+| 서버리스 미지원 | 공식 문서 | Optimize performance with caching on Databricks, CACHE TABLE, Serverless compute limitations (직접 테스트 아님) |
+| 같은 애플리케이션의 쓰기는 반영, 외부 쓰기는 `UNCACHE TABLE` 뒤에 보임 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Disk cache](/dataengineering/term-disk-cache/), [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/)

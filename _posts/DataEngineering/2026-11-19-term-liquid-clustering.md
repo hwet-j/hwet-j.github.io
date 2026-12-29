@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-liquid-clustering/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -282,6 +282,15 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
 - 키는 **필터에 자주 쓰는 컬럼, 최대 4개, 통계 수집 컬럼**.
 - Delta 테이블 GA는 **DBR 15.4 LTS+**, **프로토콜이 올라가므로 외부 클라이언트 호환성과 다운그레이드 불가**에 주의.
 - **row-level concurrency를 허용**해 동시 쓰기 충돌이 줄어든다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 클러스터링 키 선택·변경, `OPTIMIZE`가 필요한 이유 | 공식 문서 | Use liquid clustering for tables, When to partition tables on Databricks (직접 테스트 아님) |
+| `FULL`은 DBR 16.0 이상, `FULL WHERE`는 18.1 이상 | 공식 문서 | Use liquid clustering for tables, When to partition tables on Databricks (직접 테스트 아님) |
+| 파티셔닝에서의 전환 | 공식 문서 | Use liquid clustering for tables, When to partition tables on Databricks (직접 테스트 아님) |
+| 월별 적재 테이블의 키 예시 | 추정/해석 | 문서 원칙을 적용한 예 |
 
 # 관련 용어
 [테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [replaceWhere](/dataengineering/term-replacewhere/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-auto-loader-file-tracking/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -88,6 +88,14 @@ Auto Loader는 파일을 발견할 때마다 **그 파일의 메타데이터를 
 - Auto Loader는 **체크포인트의 RocksDB에 파일별 메타데이터를 저장**해 **정확히 한 번** 처리한다. 기본 판단 기준은 **파일 경로**.
 - 체크포인트에는 **수명 주기 정책을 걸지 말고, 위치를 바꾸지 말 것**. 지키지 않으면 **상태 손상/재처리**.
 - 상태 크기는 **`maxFileAge`(위험)** 와 **`cleanSource`(원본 정리)** 로 관리하고, 고용량은 **DBR 15.4 LTS+** 를 쓴다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 파일 메타데이터를 체크포인트에 저장, 경로 기준 판단 | 공식 문서 | What is Auto Loader?, Configure Auto Loader for production workloads, Auto Loader FAQ (직접 테스트 아님) |
+| 체크포인트 규칙과 상태 증가 | 공식 문서 | What is Auto Loader?, Configure Auto Loader for production workloads, Auto Loader FAQ (직접 테스트 아님) |
+| 비유 | 일반적인 설명 | 이해를 돕는 설명 |
 
 # 관련 용어
 [Auto Loader](/dataengineering/term-auto-loader/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [멱등성](/dataengineering/term-idempotency/)

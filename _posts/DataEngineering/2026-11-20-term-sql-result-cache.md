@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-sql-result-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -94,6 +94,13 @@ SELECT region, SUM(amount) AS total FROM main.sales.orders GROUP BY region;
 - 쿼리 결과 캐시 = **SQL 웨어하우스의 쿼리 최종 결과 캐시**. local(메모리)과 remote(서버리스 전용, 영속)가 **24시간** 수명으로 함께 동작한다.
 - **기저 테이블이 갱신되면 무효화**, `current_timestamp()` 같은 함수는 **캐시를 무효화**한다.
 - 끄는 `SET use_cached_result = false`는 **테스트 전용**.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| local과 remote의 수명, 무효화 조건, 끄는 방법 | 공식 문서 | Query caching, USE_CACHED_RESULT, Dataset optimization and caching (직접 테스트 아님) |
+| 같은 쿼리로 보는 기준 | 확인하지 못함 | 문서에 상세 규칙 없음 |
 
 # 관련 용어
 [Disk cache](/dataengineering/term-disk-cache/), [Databricks SQL UI cache](/dataengineering/term-sql-ui-cache/), [AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)

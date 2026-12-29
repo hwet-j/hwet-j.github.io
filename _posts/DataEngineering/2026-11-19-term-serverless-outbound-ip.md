@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-serverless-outbound-ip/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -90,6 +90,14 @@ last_modified_at: 2026-12-28
 - **IP는 바뀌므로 허용 목록을 자동으로 갱신**해야 한다. (게시는 잦아야 30일에 한 번, 활성화는 빠르면 게시 60일 뒤)
 - 옛 **stable IP는 폐기**되었다.
 - **사설망 전용 연결**이 필요하면 IP 허용이 아니라 **Private Link**를 쓴다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 게시된 아웃바운드 IP를 찾는 방법과 갱신 주기 | 공식 문서 | Serverless compute firewall configuration, Serverless compute plane networking (직접 테스트 아님) |
+| GA(2026-11-23), legacy stable IP 폐기 | 공식 문서 | Serverless compute firewall configuration, Serverless compute plane networking (직접 테스트 아님) |
+| 자동 갱신 절차 | 추정/해석 | 게시 주기에서 도출한 운영 제안 |
 
 # 관련 용어
 [컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [NCC](/dataengineering/term-ncc/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/)

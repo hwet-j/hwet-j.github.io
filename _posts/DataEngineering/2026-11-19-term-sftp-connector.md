@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-sftp-connector/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -131,6 +131,14 @@ df.awaitTermination()
 - 인증은 **PEM 키 권장**, **호스트 키 지문 검증**을 켠 채로 사용, 서버 계정은 **최소 권한**.
 - 가장 먼저 확인할 것은 **네트워크**: **컴퓨트 종류(Classic/Serverless)에 따라 서버가 보는 Source IP가 다르다.**
 - 인바운드가 막힌 서버라면 **사설 경로 구성**(Classic + 사설 라우팅, NCC Private Link, SSH reverse tunnel 등)이 필요하다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 지원 기능, 사전 요건, 연결 생성과 호스트 키 지문 | 공식 문서 | Ingest files from SFTP servers (직접 테스트 아님) |
+| Auto Loader로 읽는 방법 | 공식 문서 | Ingest files from SFTP servers (직접 테스트 아님) |
+| 네트워크 사전 확인 명령 | 일반적인 설명 | 일반적인 확인 방법 |
 
 # 관련 용어
 [컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/), [NCC](/dataengineering/term-ncc/), [SSH reverse tunnel](/dataengineering/term-ssh-reverse-tunnel/)

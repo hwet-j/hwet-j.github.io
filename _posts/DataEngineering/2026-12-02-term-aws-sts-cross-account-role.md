@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-sts-cross-account-role/
 
 date: 2026-12-02
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -38,6 +38,14 @@ last_modified_at: 2026-12-28
 
 # 3. 한 줄 정리
 - **STS = 임시 자격 증명 발급**. Databricks는 **cross-account 역할 + External ID**로 내 계정에 접근하고, VPC는 **STS endpoint**로 닿을 수 있어야 한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 임시 자격 증명과 cross-account 역할 | 공식 문서 | Temporary security credentials (STS), Create a workspace (직접 테스트 아님) |
+| Databricks의 워크스페이스 생성 요건 | 공식 문서 | Temporary security credentials (STS), Create a workspace (직접 테스트 아님) |
+| 클러스터 서브넷이 STS에 닿아야 하는 이유 | 확인하지 못함 | 문서에 서술 없음 |
 
 # 관련 용어
 [Storage Credential](/dataengineering/term-storage-credential/), [External Location](/dataengineering/term-external-location/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/)

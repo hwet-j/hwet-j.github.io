@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-container-image-tag-digest/
 
 date: 2026-09-30
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -45,7 +45,7 @@ last_modified_at: 2026-12-10
 
 - 재현 가능한 배포가 중요하면 `latest` 같은 가변 태그를 피하고, 워크로드가 허용하면 digest로 참조하라고 문서가 권고한다.
 - Artifact Registry에서는 태그만 따로 삭제할 수 없고, 버전을 삭제해야 그 버전을 가리키는 태그가 함께 사라진다.
-- Docker 일반 동작(레지스트리별 digest 계산 방식 등)은 이 환경에서 Docker 공식 문서에 접근하지 못해 확인하지 못했다. (확인 필요)
+- digest는 `알고리즘:인코딩` 형식이며 내용 바이트의 해시로 계산한다. 그래서 내용이 바뀌면 digest도 바뀐다. (OCI 이미지 규격)
 
 # 5. 이 글의 근거
 
@@ -53,7 +53,7 @@ last_modified_at: 2026-12-10
 |---|---|---|---|
 | 1 | 태그는 가변, digest는 불변, digest 참조 권고 | 공식 문서 | Artifact Registry 개요, 직접 테스트 아님 |
 | 2 | 버전 삭제 시 태그 함께 삭제 | 공식 문서 | Get started의 삭제 절 |
-| 3 | Docker 일반 동작 | 확인 못함 | Docker 공식 문서 접근 불가 (확인 필요) |
+| 3 | digest 계산 방식 | 공식 규격 | OCI image-spec의 descriptor 문서 |
 
 # 6. 한 줄 정리
 

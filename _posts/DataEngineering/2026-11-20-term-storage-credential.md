@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-storage-credential/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -86,6 +86,13 @@ last_modified_at: 2026-12-28
 
 - Storage Credential = **AWS IAM 역할 / Azure Managed Identity**를 가리키는 **스토리지 접근 자격** 객체. External Location이 이를 참조한다.
 - AWS는 **external ID + self-assuming**, Azure는 **Access Connector + Storage Blob Data Contributor**가 핵심이다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| IAM 역할·Managed Identity 기반 생성, 필요한 권한 | 공식 문서 | Create a storage credential and external location for S3, Use Azure managed identities in Unity Catalog (직접 테스트 아님) |
+| self-assuming 역할 요건, 읽기 전용과 바인딩 | 공식 문서 | Create a storage credential and external location for S3, Use Azure managed identities in Unity Catalog (직접 테스트 아님) |
 
 # 관련 용어
 [External Location](/dataengineering/term-external-location/), [DBFS 마운트](/dataengineering/term-dbfs-mount/)

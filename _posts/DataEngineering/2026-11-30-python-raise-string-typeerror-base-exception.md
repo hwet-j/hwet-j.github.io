@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/python-raise-string-typeerror-base-exception/
 
 date: 2026-11-30
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-11-30)    
@@ -58,8 +58,8 @@ else:
 | 그래서 | `raise ("문자열")`은 `raise "문자열"`과 같고, `str`은 `BaseException`이 아니므로 `TypeError` | 위 두 규칙의 조합 |
 
 - **Databricks 문제가 아닙니다.** 노트북·Spark와 무관한 순수 Python 규칙입니다.
-- 정확히는 **문법 오류(SyntaxError)가 아니라 실행 시점의 타입 오류(TypeError)** 입니다. 코드는 파싱에 문제가 없으므로 **`else`에 실제로 도달하기 전까지는 아무 문제 없이 돌아갑니다.** (해석) 그래서 평소에는 발견되지 않고, 예외적인 값이 들어온 날 터집니다.
-- 괄호 안에 **쉼표가 붙으면**(`("msg",)`) 튜플이 되는데, 이것도 `BaseException`이 아니라서 마찬가지로 실패합니다. (괄호 그룹은 "정확히 하나의 표현식이고 쉼표로 끝나지 않아야 한다"는 문서 서술에서 도출한 해석)
+- 정확히는 **문법 오류(SyntaxError)가 아니라 실행 시점의 타입 오류(TypeError)** 입니다. 코드는 파싱에 문제가 없으므로 **`else`에 실제로 도달하기 전까지는 아무 문제 없이 돌아갑니다.** 그래서 평소에는 발견되지 않고, 예외적인 값이 들어온 날 터집니다.
+- 괄호 안에 **쉼표가 붙으면**(`("msg",)`) 튜플이 되는데, 이것도 `BaseException`이 아니라서 같은 `TypeError`로 실패합니다. (로컬 Python에서 확인)
 
 # 4. 수정
 
@@ -123,7 +123,7 @@ else:
 | **Python 2.6 이후** | 문자열 예외 **제거**, 사용하면 **`TypeError`** | "What's New in Python 2.6": "String exceptions have been removed. Attempting to use them raises a TypeError." |
 
 - 그래서 **오래된 코드나 예제**에서 `raise "에러"`를 본 적이 있을 수 있습니다. 지금은 쓸 수 없습니다.
-- 에러 문구는 이 글의 `exceptions must derive from BaseException`가 **실행 환경이 출력한 메시지**이며, **이 문구 자체는 이번에 읽은 공식 문서에서 찾지 못했습니다.** (제가 겪은 실제 메시지 기준)
+- 에러 문구는 이 글의 `exceptions must derive from BaseException`가 **실행 환경이 출력한 메시지**이며, **이 문구 자체는 공식 문서에서 찾지 못했습니다.** (제가 겪은 실제 메시지 기준)
 
 # 7. 비슷해서 헷갈리는 문법
 
@@ -138,7 +138,7 @@ else:
 ## 7-1. `raise`와 `raise_error`는 다른 층입니다
 
 - `raise`는 **Python 인터프리터**가 그 줄에서 예외를 던집니다.
-- `raise_error`는 **Spark/SQL 식(expression)** 입니다. 문서의 PySpark 예시는 `spark.range(1).select(sf.raise_error("My error message")).show()`로, **쿼리를 실행(`show()`)할 때** `java.lang.RuntimeException: My error message`가 납니다. (실행 시점이 지연된다는 점은 이 예시에서 도출한 해석)
+- `raise_error`는 **Spark/SQL 식(expression)** 입니다. 문서의 PySpark 예시는 `spark.range(1).select(sf.raise_error("My error message")).show()`로, **쿼리를 실행(`show()`)할 때** `java.lang.RuntimeException: My error message`가 납니다. Spark 4.0.1에서 실행해 보니 `SparkRuntimeException: [USER_RAISED_EXCEPTION] My error message`로 표시됐습니다.
 - 그래서 **Python 분기 안에서 던질 에러는 `raise ValueError(...)`**, **SQL 쿼리 안에서 데이터 조건에 따라 던질 에러는 `raise_error`** 를 씁니다.
 - SQL 문서는 관련 함수로 **`assert_true`** 도 안내합니다.
 
@@ -170,7 +170,8 @@ else:
 | f-string `!r`, `str.strip`, `lower`, `casefold` | **공식 문서** | Python reference/library |
 | `raise_error` SQL/PySpark 시그니처, `USER_RAISED_EXCEPTION`/`P0001`, 예시 | **공식 문서** | Databricks 문서 (2026-09 갱신본) |
 | 에러 메시지 문구 `exceptions must derive from BaseException` | **실제 겪은 에러 문구** | 직접 겪으며 확인한 문구이고, 공식 문서에서는 이 문구 자체를 찾지 못함 |
-| `else` 도달 전까지 문제가 드러나지 않는다, `raise_error`의 지연 실행, 쉼표 튜플 경우, 원인 후보 표 | **추정/해석** | 문서 규칙에서 도출한 해석. 실행으로 검증하지 않음 |
+| 쉼표 튜플도 같은 `TypeError`, `raise_error`는 쿼리를 실행할 때 오류 | **직접 테스트** | 로컬 Python, 오픈소스 Spark 4.0.1 |
+| 원인 후보 표 | **추정/해석** | 문서 규칙에서 도출한 해석 |
 
 - 이 글은 **직접 재현 테스트가 없는 문법 정리**여서 포트폴리오 자료는 만들지 않았습니다.
 

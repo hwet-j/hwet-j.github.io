@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-mv-incremental-refresh/
 
 date: 2026-11-25
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -69,6 +69,12 @@ WHERE event_type = 'planning_information' ORDER BY timestamp DESC;
 
 # 6. 한 줄 정리
 - MV는 **결정적 쿼리만 증분**, 시간 함수는 **WHERE**에서만 허용된다. 폴백은 조용히 일어나므로 **이벤트 로그**로 확인한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 증분 조건, 비결정적 함수 규칙, 갱신 기법 이름 | 공식 문서 | Incremental refresh for materialized views (직접 테스트 아님) |
 
 # 관련 용어
 [Deletion vectors](/dataengineering/term-deletion-vectors/), [스트림-정적 조인](/dataengineering/term-stream-static-join/)

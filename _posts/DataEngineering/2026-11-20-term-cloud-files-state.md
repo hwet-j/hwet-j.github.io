@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-cloud-files-state/
 
 date: 2026-11-20
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -121,6 +121,14 @@ WHERE ingestion_state IN ('SKIPPED_CORRUPTED', 'SKIPPED_MISSING');
 - `cloud_files_state` = **Auto Loader 체크포인트의 파일 단위 상태를 조회하는 SQL 함수** (DBR 11.3 LTS+).
 - 완료 판정은 **`commit_time` NOT NULL + `INGESTED`**. 일부 컬럼은 **DBR 16.4+/18.2+ 조건**에서만 채워진다.
 - 누락 의심 파일은 **`commit_time IS NULL`** 과 **`SKIPPED_*`** 로 찾는다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 함수 문법, 반환 컬럼, `ingestion_state` 값 | 공식 문서 | cloud_files_state table-valued function, Configure Auto Loader for production workloads (직접 테스트 아님) |
+| 권한과 제한 | 공식 문서 | cloud_files_state table-valued function, Configure Auto Loader for production workloads (직접 테스트 아님) |
+| 활용 쿼리 | 추정/해석 | 문서 컬럼으로 만든 예, 직접 테스트 아님 |
 
 # 관련 용어
 [Auto Loader](/dataengineering/term-auto-loader/), [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/)

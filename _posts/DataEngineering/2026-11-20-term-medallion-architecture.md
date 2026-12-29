@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-medallion-architecture/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -76,6 +76,13 @@ last_modified_at: 2026-11-20
 
 - 메달리온 아키텍처 = **원본(Bronze) → 정제·검증(Silver) → 집계(Gold)** 로 품질을 단계적으로 높이는 패턴.
 - **Bronze는 원본 보존**, **정제 규칙은 Silver**에 둔다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Bronze·Silver·Gold의 역할과 권장 사항 | 공식 문서 | What is the medallion lakehouse architecture? (직접 테스트 아님) |
+| 어디에 쓰나 | 일반적인 설명 | 일반적인 활용 예 |
 
 # 관련 용어
 [_rescued_data](/dataengineering/term-rescued-data-column/), [Auto Loader](/dataengineering/term-auto-loader/)

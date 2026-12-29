@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-dbfs-mount/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -66,6 +66,13 @@ df = spark.read.parquet("/mnt/landing/sales")
 
 - DBFS 마운트 = `/mnt` 아래 별칭으로 클라우드 스토리지를 연결하는 **레거시 방식**. **UC·serverless와 호환되지 않고 새 워크스페이스에서는 제공되지 않는다.**
 - 대안은 **Unity Catalog External Location**(+ 볼륨)이다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 마운트는 legacy이며 Unity Catalog로 이전 권장 | 공식 문서 | Mount object storage to DBFS (legacy) (직접 테스트 아님) |
+| External Location으로 옮기는 순서 | 추정/해석 | 두 기능의 문서를 이어 정리 |
 
 # 관련 용어
 [External Location](/dataengineering/term-external-location/), [Storage Credential](/dataengineering/term-storage-credential/)

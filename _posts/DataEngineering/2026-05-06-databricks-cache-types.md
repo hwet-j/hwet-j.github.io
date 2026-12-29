@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-cache-types/
 
 date: 2026-05-06
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 업무 중 정리한 내용을 일반화해서 정리했습니다.    
@@ -181,7 +181,7 @@ SET use_cached_result = false;   -- 세션 단위. 시스템 기본값은 TRUE
 
 ## 6-4. 일치 조건에 대해
 
-"쿼리 구문이 **완전히 동일**해야 적중한다"는 설명이 흔한데, 이번에 확인한 공식 문서에는 **일치 규칙(공백, 주석, 대소문자 허용 여부 등)이 상세히 기술되어 있지 않았습니다.** 문서에는 "쿼리가 다시 제출되고 기저 테이블이 변하지 않았다면 결과를 재사용할 수 있다", "쿼리 결과 캐시는 **SQL 쿼리를 검사**한다"까지만 나옵니다. 정확한 일치 규칙은 직접 테스트가 필요합니다.
+"쿼리 구문이 **완전히 동일**해야 적중한다"는 설명이 흔한데, 공식 문서에는 **일치 규칙(공백, 주석, 대소문자 허용 여부 등)이 상세히 기술되어 있지 않았습니다.** 문서에는 "쿼리가 다시 제출되고 기저 테이블이 변하지 않았다면 결과를 재사용할 수 있다", "쿼리 결과 캐시는 **SQL 쿼리를 검사**한다"까지만 나옵니다. 정확한 일치 규칙은 직접 테스트가 필요합니다.
 
 # 7. UI cache와 대시보드 캐시
 
@@ -254,6 +254,16 @@ SET use_cached_result = false;   -- 세션 단위. 시스템 기본값은 TRUE
 - **Result cache**는 **SQL 웨어하우스** 기능이다. local은 메모리, remote는 **서버리스 전용·24시간·워크스페이스 공유**이고, 기저 테이블이 갱신되면 **무효화**된다.
 - **UI cache는 최대 7일(SQL 편집기·레거시 대시보드)**, **AI/BI 대시보드 캐시는 24시간이며 데이터가 바뀌어도 자동 갱신되지 않는다.** 둘을 혼동하지 말 것.
 - `current_timestamp()` 같은 비결정적 함수는 **결과 캐시를 무효화**한다. **일치 규칙은 직접 테스트**한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Disk cache의 저장 방식·용량·일관성 | 공식 문서 | Optimize performance with caching, Query caching, Dataset optimization and caching 등 (직접 테스트 아님) |
+| Result cache(local·remote)와 UI cache의 수명과 무효화 조건 | 공식 문서 | Optimize performance with caching, Query caching, Dataset optimization and caching 등 (직접 테스트 아님) |
+| AI/BI 대시보드 캐시 24시간 | 공식 문서 | Optimize performance with caching, Query caching, Dataset optimization and caching 등 (직접 테스트 아님) |
+| 캐시가 겹치는 순서 그림 | 추정/해석 | 문서 여러 개를 합친 개념도 |
+| 결과 캐시와 `rand()` | 추정/해석 | 문서에 직접 언급이 없음 |
 
 # 관련 용어 글
 Disk cache · Spark cache(CACHE TABLE) · SQL 쿼리 결과 캐시(Local/Remote) · Databricks SQL UI cache · AI/BI 대시보드 캐시

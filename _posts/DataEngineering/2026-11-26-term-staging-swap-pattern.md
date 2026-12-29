@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-staging-swap-pattern/
 
 date: 2026-11-26
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -59,6 +59,14 @@ last_modified_at: 2026-12-28
 
 # 6. 한 줄 정리
 - **먼저 따로 쓰고, 검증하고, 한 번에 반영한다.** 실패의 영향 범위를 staging으로 한정하는 설계다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| JDBC `truncate` 옵션, Delta의 원자적 커밋 | 공식 문서 | JDBC data source, ACID guarantees (직접 테스트 아님) |
+| Oracle DDL의 암묵적 커밋 | 공식 문서 | Oracle Database 문서 (직접 테스트 아님) |
+| 절차와 선택 기준 | 추정/해석 | 공식 용어가 아닌 설계 패턴 |
 
 # 관련 용어
 [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta Idempotent writes](/dataengineering/term-delta-idempotent-writes/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-scim-provisioning/
 
 date: 2026-12-02
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -42,6 +42,13 @@ last_modified_at: 2026-12-28
 
 # 4. 한 줄 정리
 - **SCIM = IdP의 사용자·그룹을 Databricks에 자동 동기화**한다. 계정 수준을 쓴다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| SCIM의 정의, 계정 수준 권장, automatic identity management | 공식 문서 | SCIM (직접 테스트 아님) |
+| SSO와의 차이 | 추정/해석 | 두 기능의 문서를 비교한 설명 |
 
 # 관련 용어
 [SSO](/dataengineering/term-sso-single-sign-on/), [Account console](/dataengineering/term-databricks-account-console/)

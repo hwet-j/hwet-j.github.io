@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-merge-not-matched-by-source/
 
 date: 2026-11-30
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -50,6 +50,13 @@ WHEN NOT MATCHED BY SOURCE THEN DELETE
 
 # 4. 한 줄 정리
 - **"소스에 없는 타깃 행"을 지우는 MERGE 절**이다. 소스가 전체 키 집합일 때만 안전하다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `WHEN NOT MATCHED BY SOURCE`의 문법과 규칙 | 공식 문서 | MERGE INTO (직접 테스트 아님) |
+| 소스와 삭제 범위를 맞춰야 한다 | 추정/해석 | 절의 동작에서 도출 |
 
 # 관련 용어
 [CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [멱등성](/dataengineering/term-idempotency/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-disk-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -102,6 +102,13 @@ spark.conf.set("spark.databricks.io.cache.enabled", "false")    # 끄기 ("true"
 - Disk cache = **원격 Parquet 파일의 사본을 워커 로컬 SSD에 자동 보관**하는 기능. 파일 단위, 파일 변경 시 **자동 무효화**.
 - 용량은 **SSD의 최대 절반**, **LRU 제거**, 재시작하면 비워진다. **SSD 캐시 가속 워커 타입**을 고르는 것이 가장 쉽다.
 - 쿼리 결과가 아니라 **파일**을 저장하므로 조건이 달라도 같은 파일이면 효과가 있다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 자동 저장 방식, 용량과 LRU, 재시작 시 비워짐 | 공식 문서 | Optimize performance with caching on Databricks, Query caching (직접 테스트 아님) |
+| 켜고 끄는 설정 | 공식 문서 | Optimize performance with caching on Databricks, Query caching (직접 테스트 아님) |
 
 # 관련 용어
 [Spark cache(CACHE TABLE)](/dataengineering/term-spark-cache/), [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), 클러스터

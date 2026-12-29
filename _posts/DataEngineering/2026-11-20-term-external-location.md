@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-external-location/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -86,6 +86,13 @@ SHOW GRANTS ON EXTERNAL LOCATION `sales_landing`;
 
 - External Location = **경로 + Storage Credential**, **GRANT로 접근 통제**. 외부 테이블·볼륨과 관리형 스토리지에 쓰인다.
 - **WRITE FILES에는 READ FILES가 필요**하다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 경로와 storage credential의 결합, 필요한 권한 | 공식 문서 | Connect to cloud object storage using Unity Catalog, Manage external locations (직접 테스트 아님) |
+| 사용 원칙(경로 겹침 등) | 공식 문서 | Connect to cloud object storage using Unity Catalog, Manage external locations (직접 테스트 아님) |
 
 # 관련 용어
 [Storage Credential](/dataengineering/term-storage-credential/), [DBFS 마운트](/dataengineering/term-dbfs-mount/), [Unity Catalog 테이블 권한](/dataengineering/term-uc-table-privileges/)

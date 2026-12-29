@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/table-read-performance-layout-and-compression/
 
 date: 2026-12-22
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-22) 직접 테스트한 수치는 이 글에 없습니다.    
@@ -99,7 +99,7 @@ Delta 테이블의 데이터 파일은 Parquet이고, 압축은 **Parquet 파일
 
 - 허용 값: Spark 문서 기준 `none, uncompressed, snappy, gzip, lzo, brotli, lz4, lz4_raw, zstd`. Databricks 테이블 속성 문서는 `ZSTD, SNAPPY, GZIP, LZ4, BROTLI`를 유효 값으로 쓰고 "형식에 따라 지원이 다르다"고 합니다.
 - **기본값이 바뀐 점이 중요합니다.** Databricks 문서에 따르면 DBR 16.0 이상에서 만든 Unity Catalog 관리형 테이블의 기본값은 **ZSTD**이고, 테이블을 만들 때 `parquet.compression.codec`을 명시적으로 기록합니다. 새 외부 Delta 테이블은 `spark.databricks.delta.properties.defaults.parquet.compression.codec`로 정합니다. 반면 순수 Apache Spark의 기본값은 지금도 snappy입니다.
-- 표기 주의: 테이블 속성 문서는 `parquet.compression.codec`, OPTIMIZE 문서의 예시는 `delta.parquet.compression.codec`이라고 적혀 있어서 문서 안에서도 표기가 다릅니다. 실제로 쓰는 이름은 사용 중인 런타임과 테이블에서 확인하는 것이 안전합니다. (확인 필요)
+- 속성 이름은 Delta 테이블이면 **`delta.parquet.compression.codec`** 입니다. 테이블 속성 문서는 접두사를 뺀 이름(`parquet.compression.codec`)을 적고, Delta는 `delta.`, Iceberg는 `iceberg.`를 붙이라고 설명합니다. 이 속성은 DBR 16.0 이상에서 앞으로 쓰는 파일에 적용되고, 기존 파일은 `OPTIMIZE ... FULL`로 다시 압축합니다.
 
 ## 4-2. 코덱을 바꾸면 기존 파일은 어떻게 되는가
 
@@ -161,7 +161,7 @@ OPTIMIZE SALES.ORDERS FULL;
 | Spark 기본값 snappy, 허용 코덱 | 공식 문서 | Spark Parquet 문서, `SQLConf.scala` |
 | 코덱별 속도·압축률 성향, I/O·CPU 트레이드오프 | 일반 지식 | 이 글에서 확인하지 않음 (확인 필요) |
 | Snappy→zstd, 파티셔닝→Liquid Clustering으로 바꿔 본 경험 | 직접 경험 (수치 기록 없음) | 업무에서 두 가지를 바꿔 본 적이 있지만 환경, 런타임 버전, 전후 수치는 남겨 두지 않았습니다 |
-| 속성 이름 `parquet.compression.codec` vs `delta.parquet.compression.codec` | 문서 간 표기 차이 | 어느 쪽이 실제 이름인지 확인 필요 |
+| 속성 이름은 `delta.parquet.compression.codec` | 공식 문서 | Table properties 문서의 접두사 설명 |
 
 # 8. 한 줄 정리
 

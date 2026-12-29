@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-uc-access-mode/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -83,6 +83,13 @@ Databricks에서 클러스터(컴퓨트)를 만들 때 **Access mode**(접근 �
 
 - 접근 모드 = **컴퓨트 사용자와 데이터 접근 범위를 정하는 보안 설정**. **Standard**(여러 사용자, 격리, 권장)와 **Dedicated**(단일 사용자/그룹)가 있다.
 - 같은 권한이어도 **모드에 따라 결과가 달라질 수 있다.** (예: Shallow clone의 소스 `MODIFY`)
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Standard와 Dedicated의 차이와 기본 선택 규칙 | 공식 문서 | Compute configuration (Access modes), Shallow clone for Unity Catalog tables (직접 테스트 아님) |
+| Shallow clone에서 두 모드의 권한 차이 | 직접 테스트 | Databricks에서 직접 테스트. 상세는 Shallow clone 접근 모드 글 |
 
 # 관련 용어
 [Unity Catalog 테이블 권한](/dataengineering/term-uc-table-privileges/), [Shallow clone](/dataengineering/term-shallow-clone/)

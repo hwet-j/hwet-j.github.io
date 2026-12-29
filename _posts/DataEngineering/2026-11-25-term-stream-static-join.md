@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-stream-static-join/
 
 date: 2026-11-25
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -57,6 +57,13 @@ stream_df.join(static_df, "customer_id", "left")
 
 # 5. 한 줄 정리
 - 상태 없는 저지연 조인. **처리한 행은 정적 쪽이 바뀌어도 다시 계산되지 않으므로**, 정적 데이터가 늦게 오는 경우는 순서 보장·보정 배치·full refresh로 대응한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 마이크로배치마다 static 쪽을 읽음, 지원 조인 유형 | 공식 문서 | Work with joins, Transform data with pipelines (직접 테스트 아님) |
+| static 쪽 변경은 이미 처리한 결과에 소급되지 않음 | 공식 문서 | Work with joins, Transform data with pipelines (직접 테스트 아님) |
 
 # 관련 용어
 [스트림-스트림 조인](/dataengineering/term-stream-stream-join/), [워터마크](/dataengineering/term-watermark/)

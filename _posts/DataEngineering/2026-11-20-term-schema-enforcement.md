@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-schema-enforcement/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -78,7 +78,7 @@ INSERT INTO main.default.enforce_demo (id, amount) VALUES (1, 42);
 | 넓은 → 좁은 | BIGINT → INT, DECIMAL(18,2) → DECIMAL(10,2) | **오버플로/잘림 위험** |
 | 문자열 → 숫자 | `'123'` → INT | 값에 따라 실패 가능 |
 
-> 어떤 변환을 "안전"하다고 보는지의 정확한 규칙(허용 가능한 조합, ANSI 설정에 따른 차이)은 이번에 공식 문서에서 상세하게 확인하지 못했습니다. 중요한 컬럼은 **직접 테스트**하세요.
+> 저장할 때의 변환 규칙은 `spark.sql.storeAssignmentPolicy`가 정하고 기본값은 `ANSI`입니다. INSERT 때 ANSI CAST를 적용하므로 범위를 넘는 값이나 형식이 잘못된 문자열은 오류가 납니다. (공식 문서) 중요한 컬럼은 **직접 테스트**하세요.
 {: .notice--info}
 
 # 5. 쓰는 방법에 따라 달라 보이는 동작
@@ -147,6 +147,15 @@ spark.table("main.l0.orders").printSchema()
 - 규칙: **없는 컬럼 불가, 타입 일치(안전한 cast는 시도)**. MERGE의 `INSERT *`는 **추가 컬럼은 무시**, 필요한 컬럼이 빠지면 오류.
 - **쓰기 API(INSERT / MERGE / DataFrame append)에 따라 타입 처리가 달라 보일 수 있다.** DataFrame은 **미리 테이블 스키마에 맞춰 cast**하는 것이 안전하다.
 - 스키마를 바꾸려면 `ALTER TABLE`, 스키마 진화, type widening, `overwriteSchema` 중 목적에 맞게 선택한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| INSERT와 MERGE의 스키마 검사 규칙 | 공식 문서 | Schema enforcement, Update table schemas with schema evolution (직접 테스트 아님) |
+| 저장 변환 규칙(ANSI store assignment) | 공식 문서 | ANSI compliance in Databricks Runtime (직접 테스트 아님) |
+| INT DataFrame을 BIGINT 테이블에 `saveAsTable`로 append하면 실패 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
+| 변환 방향별 성격 표 | 일반적인 설명 | 단순화한 정리 |
 
 # 관련 용어
 [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)

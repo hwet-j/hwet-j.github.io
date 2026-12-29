@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-mv-full-recompute-cases/
 
 date: 2026-07-09
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -141,7 +141,7 @@ ORDER BY version DESC
 LIMIT 20;
 ```
 
-- `operation = WRITE` + `mode=Overwrite`로 판별합니다. 실제 값은 `operationParameters`에서 확인하세요. (표기 값은 확인 필요)
+- `INSERT OVERWRITE`와 경로에 쓰는 overwrite는 `operation = WRITE`에 `mode=Overwrite`로 남습니다. DataFrame `saveAsTable`의 overwrite는 `CREATE OR REPLACE TABLE AS SELECT`로 남으므로 `WRITE`만 찾으면 놓칩니다. (로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0. Databricks에서는 시험하지 않음)
 
 ## 4-2. 공식 문서 기준 쓰기 방식별 영향
 
@@ -295,7 +295,7 @@ Spark 마이그레이션 가이드에서 확인한 필터 관련 사실:
 | Spark 2.3부터 Join/Filter에서 **비결정적 조건 뒤에 오는 결정적 조건도** 푸시다운 가능 | 이전 버전은 불가 |
 | Spark 4.3부터 **비결정적 필터(예: `rand()` 조건)는 DataSource V2 소스로 푸시다운하지 않고** Spark가 스캔 후 평가 | 소스가 조건을 다른 횟수로 평가하거나 프루닝에 쓰는 것을 막기 위함 |
 
-- 위 두 항목은 **Spark 일반 쿼리 최적화** 설명입니다. MV 증분 갱신에서 Delta 소스에 필터가 어떻게 적용되는지, Databricks Runtime의 Spark 버전과 어떻게 대응되는지는 이번에 확인하지 못했습니다. MV 문서는 필터를 소스로 푸시다운하고 가능하면 변경분에도 적용한다고 별도로 설명합니다. (확인 필요)
+- 위 두 항목은 **Spark 일반 쿼리 최적화** 설명입니다. MV 증분 갱신에서 Delta 소스에 필터가 어떻게 적용되는지, Databricks Runtime의 Spark 버전과 어떻게 대응되는지는 확인하지 못했습니다. MV 문서는 필터를 소스로 푸시다운하고 가능하면 변경분에도 적용한다고 별도로 설명합니다. (확인 필요)
 
 ## 5-4. 워터마크 ST 조인 쿼리의 경우
 
@@ -370,7 +370,7 @@ LIMIT 10;
 
 ## 7-3. 증분을 강제하거나 실패시키기
 
-`ALTER MATERIALIZED VIEW ... SET TBLPROPERTIES ('pipelines.autoOptimize.managed' = 'true')` 형태의 설정은 이번에 확인한 공식 문서에서 **찾지 못했습니다.** 문서가 제공하는 방법은 `REFRESH POLICY`입니다.
+`ALTER MATERIALIZED VIEW ... SET TBLPROPERTIES ('pipelines.autoOptimize.managed' = 'true')` 형태의 설정은 공식 문서에서 **찾지 못했습니다.** 문서가 제공하는 방법은 `REFRESH POLICY`입니다.
 
 | 정책 | 동작 |
 |---|---|
@@ -446,14 +446,15 @@ AS SELECT ...;
 | Row tracking 행 ID 유지·버전·활성화 조건, 프로토콜·크기·Clone·CDF 제한, DV 동작·지원 버전·물리 적용·MERGE의 DV 선택 | 공식 문서 | Delta Lake 문서, Databricks 문서 (직접 테스트 아님) |
 | Row tracking 기본값(DBR 17.2 이상의 새 UC 관리형 테이블, UC 파이프라인의 MV·ST는 켜짐, 그 밖은 명시 설정) | 공식 문서 + 업무 경험 | Databricks Row tracking 문서 (직접 테스트 아님) |
 | ST·MV에 row tracking은 CREATE 때 지정하거나 생성 후에도 적용 가능 | 업무 경험 | 생성 후 적용 명령, 환경, 런타임 버전은 기록 없음 |
-| row tracking 제거 방식 차이(Delta OSS와 Databricks 문서) | 추정 | 확인하지 못함 (확인 필요) |
+| row tracking 제거는 Databricks에서 `DROP FEATURE`로 가능하고 오픈소스 Delta 4.0.0에서는 실패 | 공식 문서 + 직접 테스트 | Drop table features 문서, 로컬 테스트 |
 | 사례 1의 구조, 증상, 수치(수십억 행, 10분, 약 300행, 144회/일), 4가지 방안 | 업무 경험 | 작업 중 관찰한 내용. 실측 로그와 런타임 버전은 기록 없음 |
 | 사례 1 원인이 "오른쪽 변경이면 항상 전체 재계산" | 추정 | 문서에 없음. 이벤트 로그로 확인 필요 |
 | 사례 2, 3의 증상과 설계 의견 | 업무 경험 | 재현 테스트 결과 기록 없음 |
 | 복제본의 행 ID 불일치(Clone은 별도 이력) | 공식 문서 | Databricks Row tracking 문서 (직접 테스트 아님) |
 | `DROP`+`CREATE`, Shallow Clone 재생성의 영향 | 추정 | 직접 확인하지 못함 (확인 필요) |
 | 뷰를 스트림으로 읽는 조건, 소스가 수정·삭제·Overwrite될 때 스트림 실패 | 공식 문서 | Unity Catalog 스트리밍, Delta 스트리밍 문서 (직접 테스트 아님) |
-| calendar MV의 `NO_OP` 동작, `operation` 표기 값 | 추정 | 확인하지 못함 (확인 필요) |
+| `operation` 표기 값 | 직접 테스트 | 로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0 |
+| calendar MV의 `NO_OP` 동작 | 추정 | 확인하지 못함 (확인 필요) |
 
 # 12. 한 줄 정리
 

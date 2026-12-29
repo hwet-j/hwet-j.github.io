@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deletion-vectors/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -145,6 +145,15 @@ purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습�
 - **Row-level concurrency의 필수 조건**이다.
 - 켜면 **프로토콜이 올라가서** 미지원 클라이언트가 읽지 못할 수 있다. 활성화는 `delta.enableDeletionVectors` 속성.
 - 물리 삭제는 `OPTIMIZE` / `REORG ... PURGE` 후 `VACUUM`.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 삭제 표시와 소프트 삭제, 지원 런타임 | 공식 문서 | Deletion vectors in Databricks, Row-level concurrency (직접 테스트 아님) |
+| purge 뒤 보존 기간이 지나야 `VACUUM`으로 제거 | 공식 문서 | Deletion vectors in Databricks, Row-level concurrency (직접 테스트 아님) |
+| 신규 테이블 기본값은 워크스페이스 설정이 정함 | 공식 문서 | Deletion vectors in Databricks, Row-level concurrency (직접 테스트 아님) |
+| 오픈소스 Delta와의 차이 | 공식 문서 | Delta Lake 문서와 대조, 직접 테스트 아님 |
 
 # 관련 용어
 [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [격리 수준](/dataengineering/term-isolation-levels/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)

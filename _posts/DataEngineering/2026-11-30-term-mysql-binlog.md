@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-mysql-binlog/
 
 date: 2026-11-30
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -57,6 +57,13 @@ SHOW GLOBAL VARIABLES WHERE Variable_name IN ('log_bin','binlog_format','binlog_
 
 # 5. 한 줄 정리
 - binlog는 **변경 이력 로그**이며, Databricks 커넥터는 **ROW/FULL, 7일 보존, writer 접속**을 요구한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 커넥터의 binlog 요건과 권장 보존 기간 | 공식 문서 | Configure RDS and Aurora MySQL, MySQL ingestion (직접 테스트 아님) |
+| Aurora의 보존 설정과 기본값(NULL) | 공식 문서 | AWS Aurora 사용자 가이드 (직접 테스트 아님) |
 
 # 관련 용어
 [CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/)

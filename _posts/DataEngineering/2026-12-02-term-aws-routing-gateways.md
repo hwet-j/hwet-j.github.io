@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-routing-gateways/
 
 date: 2026-12-02
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -49,6 +49,13 @@ NAT gateway               ──route 0.0.0.0/0──▶  Internet gateway ─�
 
 # 4. 한 줄 정리
 - **route table이 경로를 정하고, 프라이빗 노드는 NAT gateway를 거쳐 IGW로 나간다.** NAT는 "나가기만", IGW는 "양방향 출입구"다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 라우트 테이블, IGW, NAT gateway(zonal·regional)의 역할 | 공식 문서 | AWS Route tables, Internet gateway, NAT gateways (직접 테스트 아님) |
+| 함께 쓰는 모양 | 추정/해석 | 문서 요소를 조합한 그림 |
 
 # 관련 용어
 [AWS 서브넷·가용 영역](/dataengineering/term-aws-subnet-availability-zone/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)

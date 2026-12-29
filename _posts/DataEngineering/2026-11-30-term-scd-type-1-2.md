@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-scd-type-1-2/
 
 date: 2026-11-30
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -121,6 +121,14 @@ dp.create_auto_cdc_flow(
 
 # 7. 한 줄 정리
 - **Type 1 = 덮어쓰기(이력 없음), Type 2 = 행 추가로 이력 보존(`__END_AT IS NULL`이 현재 행).** AUTO CDC의 `stored_as_scd_type`으로 선택한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| AUTO CDC의 SCD Type 1/2와 `__START_AT`/`__END_AT` | 공식 문서 | The AUTO CDC APIs (직접 테스트 아님) |
+| `apply_as_truncates`는 Type 1만 지원 | 공식 문서 | The AUTO CDC APIs (직접 테스트 아님) |
+| 어떤 걸 고르나 | 일반적인 설명 | 일반적인 선택 기준 |
 
 # 관련 용어
 [CDC(Change Data Capture)](/dataengineering/term-change-data-capture/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/)

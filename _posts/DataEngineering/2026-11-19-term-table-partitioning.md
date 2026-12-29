@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-table-partitioning/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -195,6 +195,14 @@ DESCRIBE DETAIL main.l0.orders;
 - 공식 문서는 **1 TB 미만이면 하지 말고**, 모든 테이블에 **liquid clustering을 우선** 권장한다.
 - 하게 되면 **파티션당 최소 1 GB**, **낮은 카디널리티** 컬럼, **최상위 컬럼**만.
 - 파티션 테이블은 row-level concurrency를 못 쓰고, 파티션 변경은 전체 재작성이 필요할 수 있다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 100 TB 미만은 파티셔닝이 대체로 불필요, 파티션당 1 GB 이상 | 공식 문서 | When to partition tables on Databricks, Use liquid clustering for tables, Row-level concurrency (직접 테스트 아님) |
+| liquid clustering 권장과 전환 | 공식 문서 | When to partition tables on Databricks, Use liquid clustering for tables, Row-level concurrency (직접 테스트 아님) |
+| 의사결정 가이드 | 추정/해석 | 문서 기준을 순서로 정리 |
 
 # 관련 용어
 [Liquid Clustering](/dataengineering/term-liquid-clustering/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/)

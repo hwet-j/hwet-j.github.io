@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-sql-ui-cache/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -66,6 +66,12 @@ SQL UI cache (사용자별 화면용 결과, ≤7일)
 
 - SQL UI cache = **SQL 편집기·레거시 SQL 대시보드를 열 때 최근 결과를 바로 보여주는 사용자별 캐시**. **최대 7일**, 테이블 갱신 시 무효화.
 - **AI/BI 대시보드에는 적용되지 않는다.** (AI/BI 대시보드 캐시 글 참고)
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 적용 범위, 최대 7일 수명, 무효화 조건 | 공식 문서 | Query caching (직접 테스트 아님) |
 
 # 관련 용어
 [SQL 쿼리 결과 캐시](/dataengineering/term-sql-result-cache/), [AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)

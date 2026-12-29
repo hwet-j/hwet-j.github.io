@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/azure-tenant-subscription-resource-group-basics/
 
 date: 2025-08-30
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -46,7 +46,7 @@ Azure를 처음 쓰면 Tenant, Subscription, Resource Group, Resource가 한꺼�
 - 공식 문서는 관리 범위를 **Management Group, Subscription, Resource Group, Resource** 네 단계로 설명하고, 하위 단계는 상위 단계의 설정(예: 정책)을 **상속**합니다.
 - Resource Group은 수명주기를 같이 하는 리소스를 담습니다. 한 리소스는 **하나의 Resource Group에만** 속하고, 프로젝트가 끝나면 그룹을 삭제해 안의 리소스를 모두 지울 수 있습니다.
 - Subscription별 비용은 해당 Subscription에서 확인합니다. (공식 문서로 직접 확인하지 못함, 확인 필요)
-- Tenant와 Subscription의 연결 관계(Subscription은 하나의 Tenant에 신뢰 관계로 묶임)는 이 글에서 공식 문서로 확인하지 못했습니다. (확인 필요)
+- Subscription은 **하나의 Tenant만 신뢰**하고, 한 Tenant는 여러 Subscription의 신뢰를 받을 수 있습니다. (공식 문서)
 
 # 3. 네트워크·권한 용어
 
@@ -70,7 +70,7 @@ Azure를 처음 쓰면 Tenant, Subscription, Resource Group, Resource가 한꺼�
 | Queue | 애플리케이션 간 비동기 메시지 전달 | 컴포넌트 간 비동기 메시지 큐잉 |
 | Table | 스키마 없는 반정형 데이터를 빠르고 저렴하게 저장 | 스키마 없는 NoSQL 키/속성 저장소 |
 
-- "Table은 저렴하고 빠르다"는 비용·성능 이야기는 제가 알던 내용인데 공식 문서로는 확인하지 못했습니다. (확인 필요)
+- Table Storage는 많은 종류의 애플리케이션에서 접근이 빠르고 비용 효율적이며, 같은 양의 데이터라면 보통 기존 SQL보다 저렴하다고 공식 문서가 설명합니다.
 
 # 5. 주의점
 
@@ -86,7 +86,8 @@ Azure를 처음 쓰면 Tenant, Subscription, Resource Group, Resource가 한꺼�
 | VNet, NSG 설명 | 공식 문서 | Virtual Network 개요, NSG 개요 (직접 테스트 아님) |
 | Blob/File/Queue/Table 용도 | 공식 문서 | Storage 소개 (직접 테스트 아님) |
 | 회사·카드·프로젝트 비유 | 제 나름의 비유 | 비유이며 공식 정의 아님 |
-| Subscription 비용 확인, SKU 정의, Table의 비용·속도 | 내가 아는 내용 | 공식 문서로는 확인하지 못함 (확인 필요) |
+| Tenant와 Subscription의 신뢰 관계, Table Storage의 비용·속도 | 공식 문서 | Microsoft Entra, Azure Table Storage 문서 |
+| Subscription 비용 확인, SKU 정의 | 내가 아는 내용 | 공식 문서로는 확인하지 못함 (확인 필요) |
 
 # 한 줄 정리
 

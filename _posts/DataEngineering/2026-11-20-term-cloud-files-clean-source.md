@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-cloud-files-clean-source/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -118,6 +118,13 @@ Delta·일반 파일 스트리밍 소스의 **`cleanSource`**(`off/delete/archiv
 - `cleanSource` = **처리된 원본 파일을 보존 기간 후 MOVE/DELETE**하는 옵션 (DBR 16.4+, 기본 `OFF`).
 - **MOVE는 같은 위치 안의 형제 경로**, **DELETE는 7일 초과 + 버킷 버전 관리 권장**, **여러 스트림이 같은 원본을 읽으면 금지**.
 - 정리는 **다음 실행의 `commit_time` 이후 + 새 배치가 있을 때 + 최선 노력**으로 일어난다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `OFF`/`DELETE`/`MOVE` 모드와 관련 옵션 | 공식 문서 | Clean up processed files with Auto Loader, Auto Loader options, Configure Auto Loader for production workloads (직접 테스트 아님) |
+| `MOVE` 목적지 조건과 정리 시점 | 공식 문서 | Clean up processed files with Auto Loader, Auto Loader options, Configure Auto Loader for production workloads (직접 테스트 아님) |
 
 # 관련 용어
 [Auto Loader](/dataengineering/term-auto-loader/), [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/)

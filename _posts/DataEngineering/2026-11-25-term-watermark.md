@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-watermark/
 
 date: 2026-11-25
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -68,6 +68,13 @@ counts = (events.withWatermark("event_dt", "10 minutes")
 
 # 6. 한 줄 정리
 - 워터마크 = **이벤트 시간 + 허용 지연**. 임계값 이내만 **보장**, 이후는 **보장 없음**. 상태 정리와 outer join의 NULL 확정에 쓰인다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 워터마크 계산과 늦은 데이터 처리 규칙 | 공식 문서 | Spark Structured Streaming Guide, Apply watermarks (직접 테스트 아님) |
+| 임계값 트레이드오프 | 추정/해석 | 규칙에서 도출한 설명 |
 
 # 관련 용어
 [스트림-스트림 조인](/dataengineering/term-stream-stream-join/), [스트림-정적 조인](/dataengineering/term-stream-static-join/), [멱등성](/dataengineering/term-idempotency/)

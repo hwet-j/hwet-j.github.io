@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-vpc-endpoint-privatelink/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -46,6 +46,13 @@ last_modified_at: 2026-12-02
 
 # 3. 한 줄 정리
 - **PrivateLink는 인터넷을 거치지 않는 사설 연결**이다. S3는 gateway endpoint, STS·Kinesis·Databricks 연결은 interface endpoint로 만든다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| interface endpoint와 gateway endpoint | 공식 문서 | What is AWS PrivateLink?, Gateway endpoints, Classic private connectivity (직접 테스트 아님) |
+| 클래식 PrivateLink의 endpoint 구성과 DNS 확인 | 공식 문서 | What is AWS PrivateLink?, Gateway endpoints, Classic private connectivity (직접 테스트 아님) |
 
 # 관련 용어
 [AWS 라우팅과 게이트웨이](/dataengineering/term-aws-routing-gateways/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/), [NCC](/dataengineering/term-ncc/), [STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/)

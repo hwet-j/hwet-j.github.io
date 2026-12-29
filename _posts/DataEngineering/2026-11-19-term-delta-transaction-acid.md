@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-transaction-acid/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -180,6 +180,15 @@ DESCRIBE HISTORY main.l0.orders;
 - 쓰기는 **파일 쓰기 → 로그 커밋** 2단계이며, 커밋이 되어야 한꺼번에 보인다. 그래서 **전부 성공 or 전부 실패**.
 - SQL 문 하나가 트랜잭션 하나. 여러 문장을 묶으려면 별도 장치가 필요.
 - 동시성은 **락 없는 낙관적 제어**로, 커밋 시점에 충돌을 검사한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 원자성·일관성·격리·지속성과 트랜잭션 로그 | 공식 문서 | What are ACID guarantees on Databricks? (직접 테스트 아님) |
+| 낙관적 동시성 제어 | 공식 문서 | What are ACID guarantees on Databricks? (직접 테스트 아님) |
+| 여러 문장 트랜잭션의 조건(관리형 테이블, catalog commits) | 공식 문서 | Transactions (직접 테스트 아님) |
+| 12개월 적재 사례에 적용한 설명 | 추정/해석 | 쓰기 한 번이 커밋 한 번이라는 규칙을 적용 |
 
 # 관련 용어
 [격리 수준(WriteSerializable / Serializable)](/dataengineering/term-isolation-levels/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/), [멱등성](/dataengineering/term-idempotency/)

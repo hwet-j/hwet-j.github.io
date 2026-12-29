@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-for-each-task/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 {% raw %}
@@ -165,6 +165,15 @@ label, from_dt, to_dt = chunk["label"], chunk["from"], chunk["to"]
 - 입력은 **JSON 배열 / task value / job parameter**, 참조는 `{{input}}` / `{{input.key}}`.
 - **Concurrency 기본값 1**(순차), 입력 크기 제한이 있다. nested task는 For each를 중첩할 수 없다.
 - 청크별 이력·재시도·알림이 필요할 때 적합하며, **멱등한 쓰기**와 함께 써야 안전하다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 입력 전달 방법과 크기 제한, 동시 실행 수 | 공식 문서 | Use a For each task to run another task in a loop, Troubleshoot and repair job failures (직접 테스트 아님) |
+| 반복별 task value를 리스트로 읽기(Beta) | 공식 문서 | Task values (직접 테스트 아님) |
+| 개별 반복은 repair 불가 | 공식 문서 | Use a For each task to run another task in a loop, Troubleshoot and repair job failures (직접 테스트 아님) |
+| 언제 쓰고 언제 안 쓰나 | 추정/해석 | 문서 규칙을 바탕으로 한 판단 |
 
 # 관련 용어
 [Repair run](/dataengineering/term-repair-run/), [청크(Chunk)](/dataengineering/term-chunk/), [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/)

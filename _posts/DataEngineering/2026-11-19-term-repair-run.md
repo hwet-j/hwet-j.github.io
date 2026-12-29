@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-repair-run/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -146,6 +146,15 @@ databricks jobs repair-run <RUN_ID> --rerun-all-failed-tasks
 - 순서: **원인 파악 → 원인 수정(필요 시 설정/파라미터 변경) → Repair run**.
 - **2개 이상 task Job**만 지원. 단일 task는 Run now.
 - **멱등성은 보장되지 않는다.** `append` 대신 **`replaceWhere`/`MERGE`** 로 안전하게.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 실패한 task와 하위 task만 재실행, 처음부터 다시 실행 | 공식 문서 | Troubleshoot and repair job failures (직접 테스트 아님) |
+| task 그래프가 원래 실행과 같아야 함, For each의 개별 반복은 불가 | 공식 문서 | Troubleshoot and repair job failures (직접 테스트 아님) |
+| task의 멱등성은 보장되지 않음 | 공식 문서 | Troubleshoot and repair job failures (직접 테스트 아님) |
+| 다른 재실행 방법과의 비교 | 추정/해석 | 문서 여러 개를 비교한 정리 |
 
 # 관련 용어
 [For each task](/dataengineering/term-for-each-task/), [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/)

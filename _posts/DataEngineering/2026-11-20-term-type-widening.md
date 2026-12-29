@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-type-widening/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -154,6 +154,14 @@ ALTER TABLE main.l0.job_hist DROP FEATURE 'typeWidening' [TRUNCATE HISTORY];
 - `delta.enableTypeWidening`을 켜고 `ALTER COLUMN ... TYPE`으로 변경하거나, **스키마 진화와 함께** 들어오는 넓은 데이터에 맞춰 자동 확장한다.
 - **테이블이 좁고 데이터가 넓은** 방향에만 해당한다.
 - 켜면 **프로토콜이 올라가** 호환성에 영향. 제거는 `DROP FEATURE`.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 지원하는 타입 변경 표, 프로토콜과 호환성 | 공식 문서 | Type widening, Delta Lake feature compatibility and protocols (직접 테스트 아님) |
+| 끄기와 제거 | 공식 문서 | Type widening, Delta Lake feature compatibility and protocols (직접 테스트 아님) |
+| INT→DECIMAL(10,0)·DOUBLE, BIGINT→DECIMAL(20,0) 성공, BIGINT→DOUBLE 실패 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [스키마 강제(Schema enforcement)](/dataengineering/term-schema-enforcement/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-stream-stream-join/
 
 date: 2026-11-25
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -67,6 +67,13 @@ orders.withWatermark("order_dt", "2 hours").join(
 
 # 6. 한 줄 정리
 - **양쪽 워터마크 + 시간 제약**으로 상태를 제한하고, **outer는 임계값 이후에 NULL이 확정**되며 **Append 전용**이다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 워터마크와 시간 제약, 조인 유형별 요구사항 | 공식 문서 | Spark Structured Streaming Guide, Optimize stateful processing with watermarks, Work with joins (직접 테스트 아님) |
+| outer 결과의 NULL 확정 시점, 상태 파티션 조정(DBR 18 LTS 이상) | 공식 문서 | Spark Structured Streaming Guide, State repartitioning (직접 테스트 아님) |
 
 # 관련 용어
 [워터마크](/dataengineering/term-watermark/), [스트림-정적 조인](/dataengineering/term-stream-static-join/)

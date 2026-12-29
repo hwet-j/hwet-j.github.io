@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-auto-loader-schema-evolution-mode/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -88,6 +88,14 @@ Auto Loader는 **파티션 컬럼을 스키마 진화에서 고려하지 않습�
 
 - 모드는 **`addNewColumns`(기본), `addNewColumnsWithTypeWidening`, `rescue`, `failOnNewColumns`, `none`** 다섯 가지.
 - **자동 편입은 `addNewColumns`(1회 실패 후 재시작)**, **멈추지 않고 격리는 `rescue`(`_rescued_data`)**.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 다섯 가지 모드와 기본값 | 공식 문서 | Schema inference and evolution, Auto Loader options (직접 테스트 아님) |
+| type widening 모드는 Public Preview, DBR 16.4 이상 | 공식 문서 | Schema inference and evolution, Auto Loader options (직접 테스트 아님) |
+| `ADD COLUMNS`만으로 읽기 스키마가 바뀌는지 | 확인하지 못함 | 문서에 서술 없음 (확인 필요) |
 
 # 관련 용어
 [_rescued_data](/dataengineering/term-rescued-data-column/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Auto Loader](/dataengineering/term-auto-loader/)

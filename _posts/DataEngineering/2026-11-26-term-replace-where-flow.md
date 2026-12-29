@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-replace-where-flow/
 
 date: 2026-11-26
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -63,6 +63,13 @@ FROM SALES.ORDERS GROUP BY customer_id, order_dt;
 
 # 6. 한 줄 정리
 - **조건 구간만 지우고 다시 채운다.** 롤링 윈도우에서 이력을 유지하는 문서 권장 방식이며, **full refresh로 윈도우 밖이 사라지는 위험**을 막아야 한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 조건 범위만 다시 계산하는 플로우의 규칙 | 공식 문서 | REPLACE WHERE flows (직접 테스트 아님) |
+| 폴백 사유와 백필 방법 | 공식 문서 | REPLACE WHERE flows (직접 테스트 아님) |
 
 # 관련 용어
 [replaceWhere](/dataengineering/term-replacewhere/), [MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/), [Streaming Table full refresh](/dataengineering/term-streaming-table-full-refresh/)

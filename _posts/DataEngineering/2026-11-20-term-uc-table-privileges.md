@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-uc-table-privileges/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -90,6 +90,13 @@ REVOKE MODIFY ON TABLE main.demo.tbl_src FROM `dev_team`;
 
 - 읽기는 **`USE CATALOG` + `USE SCHEMA` + `SELECT`**, 쓰기는 거기에 **`MODIFY`(SELECT 포함 필요)** 가 필요하다.
 - 권한은 **상위 → 하위로 상속**되므로 부여 범위를 신중히 정한다. `MODIFY`는 **INSERT/UPDATE/DELETE**를 의미한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 권한 종류와 상속, `ALL PRIVILEGES`에서 빠지는 권한 | 공식 문서 | Unity Catalog privileges and securable objects (직접 테스트 아님) |
+| 권한 오류 예시 풀이 | 추정/해석 | 권한 의미를 사례에 적용 |
 
 # 관련 용어
 [컴퓨트 접근 모드(Standard/Dedicated)](/dataengineering/term-uc-access-mode/), [Shallow clone](/dataengineering/term-shallow-clone/)

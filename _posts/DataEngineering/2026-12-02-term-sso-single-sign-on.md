@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-sso-single-sign-on/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -36,6 +36,12 @@ last_modified_at: 2026-12-02
 
 # 3. 한 줄 정리
 - **SSO = 로그인을 IdP에 맡기는 것**. 사용자·그룹 목록 동기화는 SCIM 또는 automatic identity management가 맡는다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 지원 프로토콜과 설정 위치 | 공식 문서 | Configure SSO (직접 테스트 아님) |
 
 # 관련 용어
 [SCIM](/dataengineering/term-scim-provisioning/), [Account console](/dataengineering/term-databricks-account-console/)

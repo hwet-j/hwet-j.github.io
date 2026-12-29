@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-spark-task-max-failures/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -133,6 +133,14 @@ spark.task.maxFailures 8
 - **일시적 오류**에는 도움이 되지만 **영구 오류**나 **부분 적재**에는 도움이 안 된다.
 - 올리면 **DB 부하와 지연**이 늘 수 있다.
 - 부분 성공은 이 설정이 아니라 **청크 단위 쓰기**로 해결한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `spark.task.maxFailures`의 정의와 기본값 4 | 공식 문서 | Spark configuration, What are ACID guarantees on Databricks? (직접 테스트 아님) |
+| 실행 중 `spark.conf.set`은 `CANNOT_MODIFY_CONFIG` 오류 | 직접 테스트 | 오픈소스 Spark 4.0.1 (로컬) |
+| 값을 올리면 도움이 되는 경우와 아닌 경우 | 추정/해석 | 재시도 정의에서 도출 |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [청크(Chunk)](/dataengineering/term-chunk/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [Repair run](/dataengineering/term-repair-run/), [멱등성](/dataengineering/term-idempotency/)

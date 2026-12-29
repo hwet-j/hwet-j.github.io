@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-network-inbound-outbound/
 
 date: 2026-12-02
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -42,6 +42,13 @@ Databricks 네트워크는 **세 연결 지점**으로 나뉘며 **각각 독립
 
 # 4. 한 줄 정리
 - **① 사용자→Databricks(Inbound), ② Control↔Classic, ③ Serverless→내 리소스(Outbound)** 를 따로 보안한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 세 연결 지점의 정의와 3단계 아키텍처 | 공식 문서 | Networking, Network reference architecture overview (직접 테스트 아님) |
+| 요금제 조건, 신규 계정의 API 접근 기본 거부 | 공식 문서 | Databricks 네트워크 문서, 릴리스 노트 (직접 테스트 아님) |
 
 # 관련 용어
 [컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [NCC](/dataengineering/term-ncc/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)

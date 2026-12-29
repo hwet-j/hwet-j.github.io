@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-auto-loader/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -116,6 +116,14 @@ Auto Loader에는 새 파일을 알아내는 방법이 두 가지 있습니다.
 - Auto Loader = **새 파일만 자동·증분으로 읽는 `cloudFiles` 스트리밍 소스**. 체크포인트의 상태로 **exactly-once**를 보장한다.
 - 파일 감지는 **디렉터리 리스팅(기본)** 과 **파일 알림(권장, file events)** 이 있고, **순서는 보장되지 않는다.**
 - 배치처럼 쓰려면 **`availableNow`** 트리거, 상태 관리는 **체크포인트/`maxFileAge`/`cleanSource`**.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 지원 스토리지와 형식, 파일 감지 모드 | 공식 문서 | What is Auto Loader?, Auto Loader file detection modes, Auto Loader options 등 (직접 테스트 아님) |
+| `backfillInterval`과 file events의 자동 백필 | 공식 문서 | What is Auto Loader?, Auto Loader file detection modes, Auto Loader options 등 (직접 테스트 아님) |
+| 주요 옵션과 기본값 | 공식 문서 | What is Auto Loader?, Auto Loader file detection modes, Auto Loader options 등 (직접 테스트 아님) |
 
 # 관련 용어
 [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloud_files_state](/dataengineering/term-cloud-files-state/), [cloudFiles.maxFileAge](/dataengineering/term-cloud-files-max-file-age/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [멱등성](/dataengineering/term-idempotency/)

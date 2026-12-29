@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deep-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -116,6 +116,14 @@ TBLPROPERTIES (
 
 - Deep clone = **데이터까지 복사한 독립 복사본**. 보관·DR·ML 재현에 쓰고, 증분 동기화는 **CLONE 재실행**.
 - **이력·태그·설명은 복제되지 않고**, 스트리밍 테이블·MV는 대상이 아니다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 데이터와 메타데이터 복사, 증분 동기화 | 공식 문서 | Clone a table on Databricks, CREATE TABLE CLONE (직접 테스트 아님) |
+| 보관 정책 조정 | 공식 문서 | Clone a table on Databricks, CREATE TABLE CLONE (직접 테스트 아님) |
+| 생성 시간 측정값 | 직접 측정 | 16개 테이블, 1회 측정. 상세는 Deep·Shallow Clone 측정 글 |
 
 # 관련 용어
 [Shallow clone](/dataengineering/term-shallow-clone/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)

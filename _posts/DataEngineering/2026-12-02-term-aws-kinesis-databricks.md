@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-aws-kinesis-databricks/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -40,6 +40,13 @@ last_modified_at: 2026-12-02
 
 # 4. 한 줄 정리
 - Databricks 클래식 클러스터는 **Kinesis로 로그를 보내야 하므로** NAT를 쓰거나 **Kinesis interface endpoint**를 만들어야 한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Kinesis Data Streams의 역할 | 공식 문서 | Amazon Kinesis Data Streams, Customer-managed VPC (직접 테스트 아님) |
+| 클래식 워크스페이스가 Kinesis에 접근해야 하는 요건 | 공식 문서 | Amazon Kinesis Data Streams, Customer-managed VPC (직접 테스트 아님) |
 
 # 관련 용어
 [STS와 Cross-account 역할](/dataengineering/term-aws-sts-cross-account-role/), [VPC 엔드포인트와 PrivateLink](/dataengineering/term-aws-vpc-endpoint-privatelink/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)

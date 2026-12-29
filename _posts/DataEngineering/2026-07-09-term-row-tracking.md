@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-row-tracking/
 
 date: 2026-07-09
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -62,7 +62,7 @@ ALTER TABLE SALES.ORDERS SET TBLPROPERTIES (delta.enableRowTracking = true);
 | 끄기 | 끄면 행이 건드려질 때마다 **새 ID와 버전**이 붙어 ID가 더는 믿을 수 없음. 기능 제거는 Databricks에서는 `DROP FEATURE`(DBR 16.3 이상)로 가능하고, 오픈소스 Delta는 테이블을 다시 만들어야 함 |
 | CDF | **Change data feed를 읽는 동안에는 row ID 메타 필드를 읽을 수 없음** |
 
-- 문서 비교: Delta 문서는 MERGE·UPDATE에서 행 ID가 유지된다고 설명하고, Databricks MV 문서는 `INSERT OVERWRITE`, `replaceWhere`, 동적 파티션 Overwrite는 **행을 새 ID로 다시 쓴다**고 설명합니다. Delta 문서의 Overwrite 서술은 확인하지 못했습니다. (MV 문서 근거)
+- 문서 비교: Delta 문서는 MERGE·UPDATE에서 행 ID가 유지된다고 설명하고, Databricks MV 문서는 `INSERT OVERWRITE`, `replaceWhere`, 동적 파티션 Overwrite는 **행을 새 ID로 다시 쓴다**고 설명합니다. 로컬에서도 UPDATE는 행 ID를 유지했고 `INSERT OVERWRITE`는 새 ID를 부여했습니다. (로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0)
 
 # 3-1. 기본값 변화와 Streaming Table
 

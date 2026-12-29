@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-autoloader-file-state-and-cleanup/
 
 date: 2025-12-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
@@ -306,6 +306,15 @@ df = (spark.readStream.format("cloudFiles")
 - 상태가 커지는 문제는 **DBR 15.4+, 파일 이벤트 모드**를 먼저 보고, `maxFileAge`는 **최소 14일·권장 90일·중복과 누락 위험**을 알고 쓴다.
 - 원본 정리는 `cloudFiles.cleanSource`로 한다. **MOVE는 같은 버킷/볼륨 안의 형제 경로**, **DELETE는 7일 초과 + 버전 관리**, 타이밍은 **다음 실행의 `commit_time` 기준 + 최선 노력**이다.
 - 요약·블로그 설명은 **공식 문서와 대조**해서 쓴다. 특히 MOVE 목적지, 보존 기간 최소값, 정리 타이밍이 자주 틀린다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 파일 상태를 체크포인트의 RocksDB에 저장, exactly-once 처리 | 공식 문서 | cloud_files_state, Auto Loader options, Clean up processed files 등 (직접 테스트 아님) |
+| `cloud_files_state`의 문법과 반환 컬럼 | 공식 문서 | cloud_files_state, Auto Loader options, Clean up processed files 등 (직접 테스트 아님) |
+| `maxFileAge`의 중복·누락 위험, `cleanSource`의 모드와 조건 | 공식 문서 | cloud_files_state, Auto Loader options, Clean up processed files 등 (직접 테스트 아님) |
+| 변경 전/후 코드 | 추정/해석 | 문서 규칙을 적용한 예시, 직접 테스트 아님 |
 
 # 관련 용어 글
 Auto Loader · Auto Loader 파일 추적과 체크포인트 · cloud_files_state · cloudFiles.maxFileAge · cloudFiles.cleanSource · 멱등성

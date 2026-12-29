@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-int-bigint-append-mismatch/
 
 date: 2026-11-20
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
@@ -89,8 +89,8 @@ df.write.mode("append").saveAsTable("main.demo.target_tbl")   # 실패
 | **DataFrame `saveAsTable` + `mode("append")`** | ❌ `DELTA_FAILED_TO_MERGE_FIELDS` | **직접 테스트** |
 | **그냥 `insert`** | ✅ 오류 없음 | **직접 확인** (정확한 구문 형태는 기록 없음) + 공식 문서의 `INSERT` 예시(정수 `42` → `BIGINT`) |
 | `MERGE INTO` | 안전하게 cast를 시도 | **공식 문서** |
-| DataFrame `insertInto` | 성공으로 보고됨 | Delta GitHub 이슈 (공식 아님, **직접 확인 필요**) |
-| `saveAsTable` + `mergeSchema` | INT를 BIGINT로 확장하지 않음 | 커뮤니티 답변 (공식 아님, **직접 확인 필요**) |
+| DataFrame `insertInto` | 양방향 모두 **성공**. 컬럼을 이름이 아니라 **위치**로 맞추고, INT 범위를 넘는 값은 `CAST_OVERFLOW_IN_TABLE_INSERT`로 실패 | 로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0 |
+| `saveAsTable` + `mergeSchema` | 같은 오류로 **실패**. INT 테이블에 type widening을 켜 두면 BIGINT로 넓어지며 성공 | 로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0 |
 | **cast 후 `saveAsTable` append** | ✅ 성공 | **직접 테스트** |
 
 > **DataFrame `saveAsTable` append의 INT→BIGINT 동작은 공식 문서에 직접 나와 있지 않습니다.** 위 표의 ❌ 행은 문서가 아니라 **재현 실험**에 근거합니다.
@@ -273,8 +273,8 @@ ALTER TABLE main.demo.target_tbl ALTER COLUMN row_cnt TYPE BIGINT;
 | 9 | BIGINT → INT로 좁히는 변경은 type widening으로 불가하고 INT → BIGINT는 가능하다 | **공식 문서** | Type widening 문서 "Supported type changes" 표 (확인일 2026-12-04). 직접 테스트 아님 |
 | 10 | type widening이 꺼져 있으면 스키마 진화는 대상 타입으로 downcast를 시도한다 | **공식 문서** | 같은 문서의 note. 직접 테스트 아님 |
 | 11 | 모든 테이블 컬럼을 BIGINT로 통일해 혼재를 제거했다 | **직접 확인(적용한 조치)** | 적용 범위·일자는 기록 없음 |
-| 12 | `insertInto`는 성공하고 `mergeSchema`는 INT를 확장하지 않는다 | **공식 아님(외부 보고)** | Delta Lake 이슈, 커뮤니티 답변. 직접 확인 필요 |
-| 13 | 작은 정수 `lit()`은 INT, 큰 값은 BIGINT로 추론된다 | **추정** | 알려진 PySpark 동작이나 직접 확인 필요 |
+| 12 | `insertInto`는 성공하고 `mergeSchema`는 type widening 없이는 실패한다 | **직접 테스트** | 로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0. Databricks에서는 시험하지 않음 |
+| 13 | `lit()`은 2,147,483,647까지 INT, 2,147,483,648부터 BIGINT로 추론된다 | **직접 테스트** | 로컬 테스트: 오픈소스 Spark 4.0.1, Delta 4.0.0 |
 | 14 | 오류 이름이 "필드 병합 실패"이므로 스키마 병합 단계에서 실패하는 것 같다 | **추정** | 내부 동작은 문서에 없음 |
 | 15 | ①에서 값이 BIGINT로 들어온 이유 | **추정(기록 없음)** | `count()` 결과 또는 추론 타입 변화 가능성. 확정 불가 |
 

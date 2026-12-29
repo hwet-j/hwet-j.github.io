@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-ssh-reverse-tunnel/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -112,6 +112,14 @@ OPTIONS (
 - SSH reverse tunnel = **사내 호스트가 먼저 바깥으로 SSH를 열고, 그 터널을 통해 Databricks가 사내 리소스에 접근**하는 방식. **인바운드를 열 필요가 없다.**
 - 필수: **터널 호스트(autossh) + 프록시 VM(sshd, socat) + Databricks→프록시 경로 + 전용선/VPN**. 운영에는 **LB + 헬스 체크 + 다중 VM** 권장.
 - **자체 구성·운영** 솔루션이다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 구성 요소와 고가용성 구성 | 공식 문서 | Connect to on-premises resources using an SSH reverse tunnel (직접 테스트 아님) |
+| Classic과 Serverless의 연결 방법, Test Connection 불가 | 공식 문서 | Connect to on-premises resources using an SSH reverse tunnel (직접 테스트 아님) |
+| 적합한 경우와 운영 부담 | 추정/해석 | 문서 구성을 바탕으로 한 판단 |
 
 # 관련 용어
 [NCC](/dataengineering/term-ncc/), [컴퓨트 플레인(Classic vs Serverless)](/dataengineering/term-compute-plane/), [서버리스 아웃바운드 IP](/dataengineering/term-serverless-outbound-ip/)

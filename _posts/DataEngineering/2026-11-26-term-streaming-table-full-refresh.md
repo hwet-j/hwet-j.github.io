@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-streaming-table-full-refresh/
 
 date: 2026-11-26
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -62,6 +62,14 @@ last_modified_at: 2026-12-28
 
 # 6. 한 줄 정리
 - 처음부터 다시 처리하는 **파괴적 작업**이다. 필요한 변경 목록을 알고, **`pipelines.reset.allowed=false`** 와 **소스 보존 기간 확인**으로 사고를 막는다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 일반 refresh와의 차이, 데이터 손실 위험 | 공식 문서 | Full refresh of streaming tables, Streaming tables (직접 테스트 아님) |
+| full refresh가 필요한 변경 목록 | 공식 문서 | Full refresh of streaming tables (직접 테스트 아님) |
+| 회피 전략 | 추정/해석 | 문서 규칙을 바탕으로 한 제안 |
 
 # 관련 용어
 [REPLACE WHERE 플로우](/dataengineering/term-replace-where-flow/), [스트림-정적 조인](/dataengineering/term-stream-static-join/), [MV 증분 갱신과 비결정적 함수](/dataengineering/term-mv-incremental-refresh/)

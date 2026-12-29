@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-replacewhere/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -205,6 +205,15 @@ INSERT INTO TABLE main.l0.orders
 - 쓰는 데이터가 조건 밖이면 **오류**, 소스가 비면 **삭제될 수 있음**.
 - 임의 조건이 가능하고 파티션이 필수가 아니다. 대안으로 **REPLACE USING / REPLACE ON**이 있다.
 - `mode("overwrite")`에 `replaceWhere`를 **빼먹으면 전체 덮어쓰기**다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 조건에 맞는 범위의 원자적 교체, 조건 밖 행은 오류 | 공식 문서 | Selectively overwrite data with Delta Lake (직접 테스트 아님) |
+| `REPLACE USING` 등 다른 방식과의 차이 | 공식 문서 | Selectively overwrite data with Delta Lake (직접 테스트 아님) |
+| DELETE + append의 위험 | 추정/해석 | 커밋이 두 번이라는 점에서 도출 |
+| 범위 밖 행 오류, 빈 소스면 기존 행 삭제 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [멱등성](/dataengineering/term-idempotency/), [청크(Chunk)](/dataengineering/term-chunk/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/)

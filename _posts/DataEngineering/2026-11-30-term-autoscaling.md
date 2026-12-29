@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-autoscaling/
 
 date: 2026-11-30
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -44,7 +44,7 @@ last_modified_at: 2026-12-10
 # 4. 주의점
 
 - 오토스케일 범위가 넓을수록 비용 변동 폭도 커진다. 속도 제한은 그 폭을 줄이는 수단이지 총비용을 보장하지 않는다.
-- 클래식 컴퓨트의 세부 동작(축소 조건 등)은 이 글에서 확인하지 않았다. (확인 필요)
+- 클래식 컴퓨트의 축소 조건은 방식에 따라 다르다. **최적화 오토스케일**은 활용도가 낮은 상태가 Job 컴퓨트에서 40초, all-purpose에서 150초 이어지면 줄인다. **표준 오토스케일**은 노드의 90%가 10분간 바쁘지 않고 컴퓨트가 30초 이상 유휴일 때 줄인다. (공식 문서)
 
 # 5. 이 글의 근거
 
@@ -52,7 +52,7 @@ last_modified_at: 2026-12-10
 |---|---|---|---|
 | 1 | 설정 방식 | 공식 문서 | Compute configuration reference, 직접 테스트 아님 |
 | 2 | 서버리스 상한 | 공식 문서 | Manage serverless compute, 직접 테스트 아님 |
-| 3 | 축소 조건 등 세부 동작 | 확인 못함 | (확인 필요) |
+| 3 | 축소 조건 | 공식 문서 | Compute configuration reference, 직접 테스트 아님 |
 
 # 6. 한 줄 정리
 

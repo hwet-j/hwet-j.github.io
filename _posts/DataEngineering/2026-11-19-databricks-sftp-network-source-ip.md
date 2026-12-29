@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/databricks-sftp-network-source-ip/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 업무에서 겪은 상황을 일반화해서 정리했습니다.    
@@ -102,7 +102,7 @@ Databricks 자체가 정해진 하나의 IP를 갖는 것이 아니라, **어떤
 
 **중요한 점**: Source 쪽 방화벽이 실제로 보게 되는 IP는 **Databricks의 IP 그 자체가 아니라, Target 내부망 및 임시 전용 구간 구간에서 NAT(주소 변환)가 일어난 뒤의 IP**일 수 있습니다. 그래서 ①번 질문은 Databricks 담당뿐 아니라 **Target 내부망 → 임시 전용 구간 구간의 NAT 여부를 아는 네트워크 담당**도 함께 답해야 합니다.
 
-# 6. 우리 쪽에서 직접 확인하는 방법
+# 6. Databricks 쪽에서 직접 확인하는 방법
 
 (아래 명령은 일반적인 확인 방법이며, Databricks 공식 문서의 절차가 아닙니다.)
 
@@ -228,6 +228,16 @@ Databricks 자체가 정해진 하나의 IP를 갖는 것이 아니라, **어떤
 - **"Private Link가 있으니 사설로 간다"는 보장이 없다.** Databricks 자체 연결용 Private Link와 SFTP 접속 경로는 다르다. 사설 경로는 **직접 구성**한다.
 - 인바운드 차단 환경에서는 **사설 경로가 있는 Classic**, **NCC Private Link**, 또는 **SSH reverse tunnel** 중 하나가 필요하다.
 - 문의 시에는 **컴퓨트 종류, 경로, NAT 여부, 허용할 IP/포트**를 구체적으로 묻는다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Classic은 고객 VPC, Serverless는 Databricks 관리 영역에서 실행 | 공식 문서 | SFTP 수집, Classic 네트워킹, Serverless 네트워킹 등 (직접 테스트 아님) |
+| 서버리스 아웃바운드 IP 게시와 NCC private endpoint | 공식 문서 | SFTP 수집, Classic 네트워킹, Serverless 네트워킹 등 (직접 테스트 아님) |
+| SFTP 수집의 네트워크 전제 | 공식 문서 | SFTP 수집, Classic 네트워킹, Serverless 네트워킹 등 (직접 테스트 아님) |
+| 경로 시나리오 5가지와 방화벽이 보는 IP | 추정/해석 | 네트워크 동작을 구성도에 적용한 해석 |
+| 라우팅 우선순위, 확인 명령 | 일반적인 설명 | Databricks 문서의 절차가 아님 |
 
 # 관련 용어 글
 컴퓨트 플레인(Classic vs Serverless) · NCC · 서버리스 아웃바운드 IP · SSH reverse tunnel · Databricks SFTP 커넥터

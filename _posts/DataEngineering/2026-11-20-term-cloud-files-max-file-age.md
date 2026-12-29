@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-cloud-files-max-file-age/
 
 date: 2026-11-20
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -101,6 +101,14 @@ df = (spark.readStream.format("cloudFiles")
 - `maxFileAge` = **파일 이벤트 추적 기간**. 지나면 체크포인트에서 **만료**. 기본 없음, **최소 14일**.
 - **중복과 누락 모두** 생길 수 있어 문서는 **수백만 파일/시간이 아니면 조정하지 말 것**, 한다면 **90일 같은 보수적 값**을 권한다.
 - 상태 증가는 **DBR 15.4+**, **파일 이벤트 모드**, **`cleanSource`** 를 먼저 검토한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 옵션의 의미와 권장 하한 | 공식 문서 | Auto Loader options, Configure Auto Loader for production workloads (직접 테스트 아님) |
+| 중복과 누락 위험 | 공식 문서 | Auto Loader options, Configure Auto Loader for production workloads (직접 테스트 아님) |
+| 예시 시나리오 | 추정/해석 | 문서 규칙을 적용한 예 |
 
 # 관련 용어
 [Auto Loader 파일 추적과 체크포인트](/dataengineering/term-auto-loader-file-tracking/), [cloudFiles.cleanSource](/dataengineering/term-cloud-files-clean-source/), [cloud_files_state](/dataengineering/term-cloud-files-state/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-schema-evolution/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -164,6 +164,14 @@ INSERT *
 - 자동 변경의 중심은 **새 컬럼 추가**이며, 새 컬럼은 **끝에 추가**되고 기존 행은 **NULL**.
 - **타입 확장은 type widening 조건**(대상 켜짐 + 소스가 더 넓음)이 맞아야 하고, 그렇지 않으면 **스키마 강제 규칙**을 따른다.
 - 스키마 변경은 **동시 쓰기와 충돌**하고 **스트림을 종료**시킨다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 지원하는 변경, `mergeSchema`와 `overwriteSchema` | 공식 문서 | Update table schemas with schema evolution, Schema enforcement, Type widening (직접 테스트 아님) |
+| MERGE의 스키마 진화 | 공식 문서 | Update table schemas with schema evolution, Schema enforcement, Type widening (직접 테스트 아님) |
+| 언제 켜고 끄나 | 추정/해석 | 문서 규칙을 바탕으로 한 판단 |
 
 # 관련 용어
 [스키마 강제(Schema enforcement)](/dataengineering/term-schema-enforcement/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)

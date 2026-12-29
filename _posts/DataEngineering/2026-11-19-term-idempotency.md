@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-idempotency/
 
 date: 2026-11-19
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -158,6 +158,14 @@ WHERE order_dt >= '2026-01-01' AND order_dt < '2026-02-01';
 - 파이프라인에서는 재시도·repair·재적재가 일상이므로 **멱등하지 않으면 중복**이 생긴다.
 - Databricks는 **repair 시 task의 멱등성을 보장하지 않는다**고 명시한다. `append` 대신 **overwrite/merge**를 쓰라고 권장한다.
 - 이 시리즈의 해법: 청크별 **`replaceWhere`** (원자적 + 멱등).
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| Jobs는 task를 멱등하게 만들어 주지 않음 | 공식 문서 | Troubleshoot and repair job failures, Selectively overwrite data with Delta Lake (직접 테스트 아님) |
+| `replaceWhere`의 범위 교체 | 공식 문서 | Troubleshoot and repair job failures, Selectively overwrite data with Delta Lake (직접 테스트 아님) |
+| 비유, 쓰기 방식별 비교, 테스트 방법 | 일반적인 설명 | 개념 설명을 위한 정리 |
 
 # 관련 용어
 [replaceWhere](/dataengineering/term-replacewhere/), [청크(Chunk)](/dataengineering/term-chunk/), [Repair run](/dataengineering/term-repair-run/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [For each task](/dataengineering/term-for-each-task/)

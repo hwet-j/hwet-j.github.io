@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-row-level-concurrency/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -82,6 +82,8 @@ Row-level concurrency는 **Deletion vectors**(행 변경을 파일 재작성 대
 | INSERT + OPTIMIZE | 충돌 없음 | 충돌 없음 |
 | UPDATE/DELETE/MERGE + OPTIMIZE | `ZORDER BY` 사용 시에만 충돌 가능 | 동일 |
 | OPTIMIZE + OPTIMIZE | `ZORDER BY` 사용 시에만 충돌 가능 | 동일 |
+
+공식 문서는 row tracking을 켜면 `ZORDER BY`나 liquid clustering을 쓰는 `OPTIMIZE`와 동시 쓰기의 충돌도 해결된다고 설명합니다.
 
 # 6. row-level concurrency가 없을 때의 표 (예: 파티션된 테이블)
 
@@ -153,6 +155,14 @@ deltaTable.alias("t").merge(source.alias("s"),
 - 조건: **DBR 14.3 LTS+ / 파티션 없음 / Deletion vectors 켜짐**. Liquid clustering 테이블은 이 기능을 허용한다.
 - 순수 append끼리는 충돌하지 않고, 충돌 시 **실패하는 쪽은 읽는 쪽(UPDATE/DELETE/MERGE)** 이다.
 - 파티션 테이블에서는 **조건 컬럼으로 파티셔닝 + 조건에 파티션 필터 명시**로 충돌을 줄인다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 켜지는 조건, 충돌 표, 제약 | 공식 문서 | Row-level concurrency, Liquid clustering, Deletion vectors (직접 테스트 아님) |
+| identity 컬럼의 예외(Beta) | 공식 문서 | Row-level concurrency (직접 테스트 아님) |
+| `replaceWhere` 동시 실행 팁 | 추정/해석 | 충돌 표에 해당 행이 없음 |
 
 # 관련 용어
 [Deletion vectors](/dataengineering/term-deletion-vectors/), [격리 수준](/dataengineering/term-isolation-levels/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Liquid Clustering](/dataengineering/term-liquid-clustering/), [replaceWhere](/dataengineering/term-replacewhere/)

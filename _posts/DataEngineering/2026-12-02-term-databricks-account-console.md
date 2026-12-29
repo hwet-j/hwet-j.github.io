@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-databricks-account-console/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -42,6 +42,12 @@ last_modified_at: 2026-12-02
 
 # 4. 한 줄 정리
 - **워크스페이스 위의 계정 수준 관리 화면**이다. 사용자 동기화, 워크스페이스·메타스토어·네트워크 구성을 여기서 다룬다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 계정 수준에서 관리하는 대상과 권한 | 공식 문서 | Manage your account, High-level architecture (직접 테스트 아님) |
 
 # 관련 용어
 [SCIM](/dataengineering/term-scim-provisioning/), [SSO](/dataengineering/term-sso-single-sign-on/), [Unity Catalog 메타스토어](/dataengineering/term-unity-catalog-metastore/)

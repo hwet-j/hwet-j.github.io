@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-unity-catalog-metastore/
 
 date: 2026-12-02
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -45,6 +45,13 @@ last_modified_at: 2026-12-02
 
 # 4. 한 줄 정리
 - **메타스토어 = UC 거버넌스의 최상위 컨테이너(계정 수준, 같은 리전의 워크스페이스에 연결)**. 레거시 Hive metastore(RDS)와는 별개다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 계정에 만들어 워크스페이스에 연결하는 최상위 컨테이너 | 공식 문서 | Unity Catalog, High-level architecture (직접 테스트 아님) |
+| Hive metastore와의 구분 | 일반적인 설명 | 이름이 같은 두 개념의 비교 |
 
 # 관련 용어
 [External Location](/dataengineering/term-external-location/), [Storage Credential](/dataengineering/term-storage-credential/), [Account console](/dataengineering/term-databricks-account-console/), [고객 관리형 VPC](/dataengineering/term-customer-managed-vpc/)

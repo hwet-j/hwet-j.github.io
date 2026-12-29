@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-jdbc-read-partition/
 
 date: 2026-11-19
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -179,6 +179,14 @@ print(df.rdd.getNumPartitions())     # 읽기 파티션 수 (predicates 개수�
 - bounds는 필터가 아니고, predicates는 **겹침/누락을 직접 책임**져야 한다.
 - 파티션 수는 **동시 연결 수**와 같으니 Oracle 한도를 고려한다. `fetchsize`로 왕복 횟수를 줄인다.
 - 읽기 파티션이 여러 개여도 **쓰기 커밋은 한 번**이라는 점이 "한 달 실패 = 전체 실패"의 뿌리다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `predicates`와 `partitionColumn` 방식, `fetchsize` | 공식 문서 | Spark JDBC data source, PySpark DataFrameReader.jdbc (직접 테스트 아님) |
+| 자동 분할 경계 252, 501, 750 | 직접 테스트 | 오픈소스 Spark 4.0.1과 H2 (로컬). 버전에 따라 다를 수 있음 |
+| 읽기 파티션이 많아도 쓰기 커밋은 한 번 | 추정/해석 | JDBC 읽기와 Delta 트랜잭션 문서를 합친 설명 |
 
 # 관련 용어
 [청크(Chunk)](/dataengineering/term-chunk/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/), [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/)

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-serverless-compute-object/
 
 date: 2026-11-30
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -57,7 +57,7 @@ last_modified_at: 2026-12-10
 | # | 주장 | 근거 유형 | 근거 내용 |
 |---|---|---|---|
 | 1 | 기본 객체 둘, 권한 수준, 기본 권한 | 공식 문서 | Manage serverless compute, 직접 테스트 아님 |
-| 2 | 권한 제거 시 UI·실행 동작 | 공식 문서 | 같은 페이지 (확인 필요) |
+| 2 | 권한 제거 시 UI·실행 동작 | 공식 문서 | 같은 페이지, 직접 테스트 아님 |
 
 # 6. 한 줄 정리
 

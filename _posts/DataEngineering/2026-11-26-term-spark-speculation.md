@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-spark-speculation/
 
 date: 2026-11-26
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -28,7 +28,7 @@ last_modified_at: 2026-12-02
 # 2. 왜 신경 써야 하나
 
 - 같은 태스크가 **두 개 동시에 실행**될 수 있습니다.
-- **외부 DB에 쓰는 태스크**가 둘 다 커밋하면 **중복 적재**가 생길 수 있습니다. (추정, Spark 문서에 JDBC 쓰기와 연결한 서술은 없음. 외부 sink로 쓰는 작업에서는 이 이유로 끄는 경우가 많음, 확인 필요)
+- **외부 DB에 쓰는 태스크**가 둘 다 커밋하면 **중복 적재**가 생길 수 있습니다. (추정. Spark 4.0.1의 JDBC 쓰기 소스 주석은 커밋 뒤 stage가 실패하면 행이 두 번 들어갈 수 있다고 설명하지만, 추측 실행을 직접 다룬 문서는 찾지 못했습니다)
 - Delta 쓰기는 **커밋 로그 단계에서 정리**되므로 같은 위험이 덜합니다. (추정)
 
 # 3. 관련 설정
@@ -40,6 +40,13 @@ last_modified_at: 2026-12-02
 
 # 4. 한 줄 정리
 - 외부 DB로 쓰는 작업에서는 **`spark.speculation=false`** 로 두고, 재시도 중복에 대비해 멱등 설계(`batch_id`, `MERGE`)를 한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| 추측 실행의 정의와 설정 기본값 | 공식 문서 | Configuration (직접 테스트 아님) |
+| 외부 DB 중복 위험, Delta 쓰기와의 차이 | 추정/해석 | 소스 주석과 커밋 방식에서 도출 |
 
 # 관련 용어
 [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/), [멱등성](/dataengineering/term-idempotency/)

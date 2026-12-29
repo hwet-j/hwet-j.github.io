@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-change-data-capture/
 
 date: 2026-11-30
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -53,6 +53,14 @@ last_modified_at: 2026-12-28
 
 # 5. 한 줄 정리
 - **삭제까지 정확히 반영하려면 변경 이력(로그)이나 키 비교가 필요**하다. 시간 컬럼 증분만으로는 물리 삭제를 모른다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| AUTO CDC의 반영 방식 | 공식 문서 | The AUTO CDC APIs, Query-based connector reference (직접 테스트 아님) |
+| query-based connector의 삭제 추적 | 공식 문서 | The AUTO CDC APIs, Query-based connector reference (직접 테스트 아님) |
+| 감지 방식 비교 | 일반적인 설명 | 방식별 특성을 단순화한 정리 |
 
 # 관련 용어
 [SCD Type 1/2](/dataengineering/term-scd-type-1-2/), [MySQL binlog](/dataengineering/term-mysql-binlog/), [MERGE의 NOT MATCHED BY SOURCE](/dataengineering/term-merge-not-matched-by-source/), [멱등성](/dataengineering/term-idempotency/)

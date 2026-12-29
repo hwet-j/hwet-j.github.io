@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-protocol/
 
 date: 2026-11-20
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -139,6 +139,14 @@ last_modified_at: 2026-11-20
 - **새 기능을 켜면 프로토콜이 올라가고**, 대부분 **되돌릴 수 없다.** 끄는 것(false)으로는 안 내려가고 `DROP FEATURE`가 필요하다.
 - **Reader feature**(예: Deletion vectors, Column mapping)는 **읽기까지 막고**, **Writer feature**(예: CHECK 제약)는 **쓰기만** 제한한다.
 - 외부 시스템이 읽는 테이블은 **기능을 켜기 전에 호환성을 확인**한다.
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| reader/writer 버전과 table feature | 공식 문서 | Delta Lake feature compatibility and protocols (직접 테스트 아님) |
+| 기능별 요구 버전, `DROP FEATURE` | 공식 문서 | Delta Lake feature compatibility and protocols (직접 테스트 아님) |
+| 비유 | 일반적인 설명 | 이해를 돕는 설명 |
 
 # 관련 용어
 [Liquid Clustering](/dataengineering/term-liquid-clustering/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [Type widening](/dataengineering/term-type-widening/), [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/)

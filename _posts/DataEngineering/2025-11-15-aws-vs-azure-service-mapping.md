@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/aws-vs-azure-service-mapping/
 
 date: 2025-11-15
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 ---
 
 공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-11)    
@@ -84,7 +84,7 @@ AWS를 먼저 익힌 상태에서 Azure를 배우면 "이건 AWS의 무엇인가
 | EBS | Managed Disks | VM용 블록 스토리지 (스토리지 계정과 별개) |
 | EFS, FSx | Azure Files | SMB/NFS 공유 스토리지 |
 | DynamoDB 등 | Table Storage | NoSQL 키/속성 저장소 |
-| SQS 등 | Queue Storage | 메시지 큐 (이 글에서 공식 문서로 대응 확인하지 못함) |
+| SQS 등 | Queue Storage | 메시지 큐. 기본적인 작업 큐는 Queue Storage, 순서·주제 구독 같은 기능이 필요하면 Service Bus (공식 비교 문서) |
 | Glacier | Blob 아카이브/콜드 티어 | 아카이브 (아래 참고) |
 | Storage Gateway | Data Box Gateway, Azure File Sync | 하이브리드 스토리지 |
 | Snowball | Data Box | 오프라인 대용량 전송 |
@@ -104,7 +104,7 @@ AWS를 먼저 익힌 상태에서 Azure를 배우면 "이건 AWS의 무엇인가
 | 범용 IaC | Terraform, Ansible 등 클라우드 공통 도구 | 동일 |
 
 - "AWS는 자체 도구가 없고 Azure만 Azure CLI가 있다"고 알기 쉬운데, 공식 대응표에는 **AWS CLI와 CloudFormation이 있습니다.**
-- BGP는 **Border Gateway Protocol**의 약자입니다. (공식 문서로 이번에 확인하지 않음, 확인 필요)
+- BGP는 **Border Gateway Protocol**의 약자입니다. (일반 지식)
 
 # 7. 주의점
 
@@ -120,7 +120,8 @@ AWS를 먼저 익힌 상태에서 Azure를 배우면 "이건 AWS의 무엇인가
 | 서브넷 위치 차이, Glacier 티어 대응, Snowball Edge 신규 고객 제한 | 공식 문서 | 네트워킹, 스토리지 비교 |
 | AWS CLI, CloudFormation 존재 | 공식 문서 | 서비스 대응표 |
 | 서비스 설명(EC2, Lambda, ELB 등) | 내가 아는 내용 | 이해한 대로 요약한 것이며 공식 문서로 서비스마다 확인하지는 못함 |
-| Lambda ↔ Functions, Queue ↔ SQS, BGP 표기 | 추정 | 공식 문서로 확인하지 못함 (확인 필요) |
+| SQS ↔ Queue Storage, Service Bus | 공식 문서 | Azure for AWS professionals의 메시징 비교 |
+| Lambda ↔ Functions, BGP 표기 | 일반 지식 | 공식 문서로 확인하지 못함 (확인 필요) |
 
 # 한 줄 정리
 

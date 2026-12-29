@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-python-exception-hierarchy/
 
 date: 2026-11-30
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-29
 ---
 
 레퍼런스 글입니다.    
@@ -59,6 +59,12 @@ raise UnsupportedHostError(f"host_type={host_type!r}")
 
 # 4. 한 줄 정리
 - **예외 객체(또는 예외 클래스)만 `raise`할 수 있고, 직접 만들 때는 `Exception`을 상속한다.**
+
+# 이 글의 근거
+
+| 주장 | 근거 유형 | 내용 |
+|---|---|---|
+| `raise`의 규칙, `BaseException`과 `Exception`의 관계 | 공식 문서 | The raise statement, Built-in Exceptions (직접 테스트 아님) |
 
 # 관련 용어
 [raise_error](/dataengineering/term-raise-error/)
