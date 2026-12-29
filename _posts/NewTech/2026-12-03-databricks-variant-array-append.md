@@ -15,7 +15,7 @@ tech_status: DBR 19+
 permalink: /newtech/databricks-variant-array-append/
 
 date: 2026-12-03
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-29
 ---
 
 Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10, 문서 최종 수정 2026-11-20) 직접 테스트한 내용은 없습니다.    
@@ -30,7 +30,7 @@ Databricks 공식 문서를 확인해 정리했습니다. (확인일: 2026-12-10
 |---|---|
 | 한 줄 요약 | `variant_array_append(variantExpr, path, val)`: VARIANT 안 지정 경로의 배열 끝에 `val`을 한 요소로 추가해 새 VARIANT를 반환 |
 | 적용 대상 | Databricks SQL, Databricks Runtime 19 이상 |
-| 릴리스 상태 | 문서에 Beta/Preview 표기 없음 (확인 필요) |
+| 릴리스 상태 | 2026-11-19 릴리스 노트에 발표. Beta/Preview 표기 없음 |
 | 쌍을 이루는 함수 | `try_variant_array_append` (오류 대신 NULL) |
 | 확인일 | 2026-12-10 |
 
@@ -95,7 +95,7 @@ SELECT variant_array_append(parse_json('{"a": 1}'), '$.missing', 2);       -- {"
 |---|---|---|---|
 | 1 | 시그니처, DBR 19+, 반환·오류 조건 | 공식 문서 | variant_array_append 페이지, 직접 테스트 아님 |
 | 2 | 예제 결과 | 공식 문서 | 같은 페이지의 예제를 그대로 인용 |
-| 3 | 릴리스 상태 | 확인 못함 | 문서에 상태 표기를 찾지 못함 (확인 필요) |
+| 3 | 릴리스 상태 | 공식 릴리스 노트 | 2026년 11월 릴리스 노트에 Beta 표기 없이 발표 |
 
 # 11. 한 줄 정리
 

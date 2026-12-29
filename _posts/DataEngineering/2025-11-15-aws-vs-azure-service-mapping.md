@@ -54,7 +54,7 @@ AWS를 먼저 익힌 상태에서 Azure를 배우면 "이건 AWS의 무엇인가
 |---|---|---|
 | EC2 | Virtual Machines | 가상 서버 |
 | Auto Scaling | Virtual Machine Scale Sets, App Service autoscaling | 부하에 따라 인스턴스 수 조절 |
-| Lambda | Azure Functions | 서버리스 코드 실행 (이 글에서 공식 문서로 확인하지 못함, 확인 필요) |
+| Lambda | Azure Functions | 서버리스 코드 실행 (공식 비교 문서) |
 | Lightsail | App Service 또는 VM(B-series) | 공식 문서: **전용 대응 서비스는 없음** |
 | Elastic Beanstalk | App Service | 웹 앱 관리형 호스팅 |
 | ECS | Azure Container Apps | 컨테이너 오케스트레이션 (공식 대응표 기준) |
@@ -120,8 +120,8 @@ AWS를 먼저 익힌 상태에서 Azure를 배우면 "이건 AWS의 무엇인가
 | 서브넷 위치 차이, Glacier 티어 대응, Snowball Edge 신규 고객 제한 | 공식 문서 | 네트워킹, 스토리지 비교 |
 | AWS CLI, CloudFormation 존재 | 공식 문서 | 서비스 대응표 |
 | 서비스 설명(EC2, Lambda, ELB 등) | 내가 아는 내용 | 이해한 대로 요약한 것이며 공식 문서로 서비스마다 확인하지는 못함 |
-| SQS ↔ Queue Storage, Service Bus | 공식 문서 | Azure for AWS professionals의 메시징 비교 |
-| Lambda ↔ Functions, BGP 표기 | 일반 지식 | 공식 문서로 확인하지 못함 (확인 필요) |
+| Lambda ↔ Functions, SQS ↔ Queue Storage·Service Bus | 공식 문서 | Azure for AWS professionals의 컴퓨트·메시징 비교 |
+| BGP 표기 | 일반 지식 | 공식 문서로 확인하지 못함 (확인 필요) |
 
 # 한 줄 정리
 

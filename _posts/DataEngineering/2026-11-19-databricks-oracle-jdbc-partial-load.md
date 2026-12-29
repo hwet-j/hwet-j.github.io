@@ -370,7 +370,7 @@ DBR 15.4 LTS 미만 클러스터          → 파티셔닝 또는 런타임 업�
 - 테이블을 읽지 않는 순수 append(INSERT)끼리는 어떤 격리 수준에서도 **충돌하지 않습니다.**
 - UPDATE/DELETE/MERGE는 **같은 파일 집합**을 건드릴 때만 충돌합니다. 문서는 "작업 조건에 쓰는 컬럼으로 파티셔닝하면 파일이 분리되어 충돌을 피할 수 있다"고 안내합니다.
 - row-level concurrency는 **DBR 14.3 LTS 이상 + 파티션 없는 테이블 + deletion vectors 활성화**일 때 자동 적용되며, 같은 파일의 서로 다른 행을 건드리는 작업의 충돌을 자동 해결합니다. 파티션된 테이블에는 적용되지 않습니다.
-- 문서의 충돌 표에는 `replaceWhere`가 별도 행으로 없습니다. **서로 다른 월의 `replaceWhere`를 동시에 실행했을 때의 충돌 여부는 문서에 명시돼 있지 않으니**, 실제 테이블에서 소규모로 테스트하세요. 참고로 공식 문서는 **liquid clustering 테이블이 row-level concurrency를 허용해 쓰기 충돌이 줄어든다**고 설명합니다.
+- 문서의 충돌 표에는 `replaceWhere`가 별도 행으로 없습니다. **서로 다른 월의 `replaceWhere`를 동시에 실행했을 때의 충돌 여부는 문서에 명시돼 있지 않으니**, 실제 테이블에서 소규모로 테스트하세요. 오픈소스 Spark 4.0.1, Delta 4.0.0 로컬에서 두 달치를 동시에 `replaceWhere`로 써 보니, 파티션이 없는 테이블은 3번 모두 한쪽이 `DELTA_CONCURRENT_APPEND`로 실패했고, 월로 파티셔닝하고 조건에 파티션 컬럼을 쓴 테이블은 3번 모두 둘 다 성공했습니다. Databricks의 row-level concurrency는 다르게 동작할 수 있어 실제 테이블에서도 소규모 확인이 필요합니다. 참고로 공식 문서는 **liquid clustering 테이블이 row-level concurrency를 허용해 쓰기 충돌이 줄어든다**고 설명합니다.
 
 충돌이 나면 다음 순서로 대응합니다.
 
@@ -405,7 +405,7 @@ DBR 15.4 LTS 미만 클러스터          → 파티셔닝 또는 런타임 업�
 | 100 TB 미만은 파티셔닝보다 liquid clustering | 공식 문서 | When to partition tables (직접 테스트 아님) |
 | `TIMESTAMP_NTZ`를 `DATE` 컬럼에 쓰면 `DELTA_FAILED_TO_MERGE_FIELDS`, `to_date`로 맞추면 성공 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
 | 기존 코드의 문제와 청크 설계 | 추정/해석 | 문서 규칙을 적용한 설계 제안 |
-| 서로 다른 월의 동시 `replaceWhere` 충돌 | 확인하지 못함 | 문서에 명시 없음 (확인 필요) |
+| 서로 다른 월의 동시 `replaceWhere` 충돌 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬): 파티션 없음은 3번 모두 한쪽 실패, 월 파티션은 3번 모두 성공. Databricks에서는 시험하지 않음 |
 
 # 관련 용어 글
 이 글에 나온 용어는 각각 별도 글로 자세히 정리했습니다.

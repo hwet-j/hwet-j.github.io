@@ -185,7 +185,9 @@ with ThreadPoolExecutor(max_workers=3) as ex:        # 동시 3개 → 동시 Or
 
 # 10. 오픈된 질문 하나
 
-월 청크를 동시에 `replaceWhere`로 쓸 때 충돌이 나는지는 공식 충돌 표에 별도 행이 없어 **문서에 명시되지 않았습니다.** 테이블 레이아웃(liquid clustering/파티셔닝)과 함께 실제 환경에서 소규모로 확인하세요.
+월 청크를 동시에 `replaceWhere`로 쓸 때 충돌이 나는지는 공식 충돌 표에 별도 행이 없어 **문서에 명시되지 않았습니다.** 테이블 레이아웃(liquid clustering/파티셔닝)과 함께 봐야 합니다.
+
+오픈소스 Spark 4.0.1, Delta 4.0.0 로컬에서 두 달치를 동시에 `replaceWhere`로 써 보니, 파티션이 없는 테이블은 3번 모두 한쪽이 `DELTA_CONCURRENT_APPEND`로 실패했고, 월로 파티셔닝하고 조건에 파티션 컬럼을 쓴 테이블은 3번 모두 둘 다 성공했습니다. Databricks의 row-level concurrency는 다르게 동작할 수 있어 실제 테이블에서도 소규모 확인이 필요합니다.
 
 # 11. 한 줄 정리
 
@@ -201,7 +203,7 @@ with ThreadPoolExecutor(max_workers=3) as ex:        # 동시 3개 → 동시 Or
 | Delta 쓰기 한 번은 커밋 한 번 | 공식 문서 | What are ACID guarantees on Databricks?, Selectively overwrite data with Delta Lake, For each task (직접 테스트 아님) |
 | `replaceWhere`로 범위 교체, For each로 반복 실행 | 공식 문서 | Selectively overwrite data with Delta Lake, For each task (직접 테스트 아님) |
 | 청크의 정의, 경계 설계, 상태 기록 패턴 | 추정/해석 | 공식 용어가 아닌 설계 패턴 |
-| 다른 청크의 동시 `replaceWhere` 충돌 | 확인하지 못함 | 문서에 명시 없음 (확인 필요) |
+| 다른 청크의 동시 `replaceWhere` 충돌 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬): 파티션 없음은 3번 모두 한쪽 실패, 월 파티션은 3번 모두 성공. Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [JDBC 읽기 파티션](/dataengineering/term-jdbc-read-partition/), [replaceWhere](/dataengineering/term-replacewhere/), [멱등성](/dataengineering/term-idempotency/), [For each task](/dataengineering/term-for-each-task/), [Repair run](/dataengineering/term-repair-run/)

@@ -144,6 +144,8 @@ deltaTable.alias("t").merge(source.alias("s"),
 
 공식 충돌 표에는 `replaceWhere`(덮어쓰기)가 **별도 행으로 나와 있지 않습니다.** 서로 다른 월에 대한 `replaceWhere`를 동시에 실행했을 때의 충돌 여부는 문서에 명시되지 않으므로, 아래처럼 접근합니다.
 
+오픈소스 Spark 4.0.1, Delta 4.0.0 로컬에서 두 달치를 동시에 `replaceWhere`로 써 보니, 파티션이 없는 테이블은 3번 모두 한쪽이 `DELTA_CONCURRENT_APPEND`로 실패했고, 월로 파티셔닝하고 조건에 파티션 컬럼을 쓴 테이블은 3번 모두 둘 다 성공했습니다. Databricks의 row-level concurrency는 다르게 동작할 수 있어 실제 테이블에서도 소규모 확인이 필요합니다.
+
 1. 테이블 레이아웃을 정한다 (liquid clustering 또는 청크 컬럼 기준 파티셔닝)
 2. **소규모로 동시 실행 테스트**
 3. 충돌 시 재시도, 동시 실행 수 축소, 최후에는 순차 실행
@@ -162,7 +164,7 @@ deltaTable.alias("t").merge(source.alias("s"),
 |---|---|---|
 | 켜지는 조건, 충돌 표, 제약 | 공식 문서 | Row-level concurrency, Liquid clustering, Deletion vectors (직접 테스트 아님) |
 | identity 컬럼의 예외(Beta) | 공식 문서 | Row-level concurrency (직접 테스트 아님) |
-| `replaceWhere` 동시 실행 팁 | 추정/해석 | 충돌 표에 해당 행이 없음 |
+| 서로 다른 월의 동시 `replaceWhere` 충돌 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬): 파티션 없음은 3번 모두 한쪽 실패, 월 파티션은 3번 모두 성공. Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Deletion vectors](/dataengineering/term-deletion-vectors/), [격리 수준](/dataengineering/term-isolation-levels/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Liquid Clustering](/dataengineering/term-liquid-clustering/), [replaceWhere](/dataengineering/term-replacewhere/)

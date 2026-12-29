@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-variant-type/
 
 date: 2026-12-03
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-29
 ---
 
 용어 정리 글입니다.    
@@ -50,7 +50,7 @@ JSON 문자열은 **서랍에 넣어 둔 종이 문서**이고, 매번 꺼내 �
 - 비교, 그룹화, 정렬, 집합 연산에 쓸 수 없다. (전체 제약은 공식 문서의 Limitations 참고)
 - Iceberg v2 테이블은 `VARIANT` 컬럼을 지원하지 않고, Iceberg v3는 지원한다.
 - `STRUCT`와 `MAP`을 저장하려면 `to_variant_object`를 쓴다. `MAP` 키는 `STRING`이어야 한다.
-- 지원 런타임: 타입 페이지는 Databricks Runtime 15.3 이상, 쿼리 가이드 페이지는 15.4 이상이라고 적는다. 두 문서가 다르므로 15.4 이상에서 쓰는 편이 안전하다. (확인 필요)
+- 지원 런타임: 타입 페이지는 Databricks Runtime 15.3 이상, 쿼리 가이드 페이지는 15.4 이상이라고 적는다. Delta 기능 호환표도 15.4 LTS로 적고 있어 15.4 LTS 이상에서 쓰면 된다. (공식 문서)
 
 # 5. 예시 (공식 문서의 예)
 
@@ -66,7 +66,7 @@ SELECT raw:store.fruit[0] FROM store_data;
 |---|---|---|---|
 | 1 | 정의, 생성·조회 함수, 경로 없음 시 NULL | 공식 문서 | VARIANT type, Query variant data, 직접 테스트 아님 |
 | 2 | 클러스터링·파티션·비교 등 제약, Iceberg 지원 | 공식 문서 | 같은 페이지 |
-| 3 | 지원 런타임 | 공식 문서 | 두 페이지의 표기가 달라 (확인 필요) |
+| 3 | 지원 런타임 | 공식 문서 | VARIANT 타입 페이지는 15.3, 쿼리 가이드와 Delta 기능 호환표는 15.4 LTS |
 
 # 7. 한 줄 정리
 
