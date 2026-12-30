@@ -17,7 +17,7 @@ last_modified_at: 2026-12-29
 ---
 
 업무 중 정리한 내용을 일반화해서 정리했습니다.    
-공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-11-20)    
+공식 문서(AWS 기준)를 참고하여 정리하였습니다. (확인일: 2026-12-29)    
 [Optimize performance with caching](https://docs.databricks.com/aws/en/optimizations/disk-cache) ·
 [Query caching](https://docs.databricks.com/aws/en/sql/user/queries/query-caching) ·
 [Dataset optimization and caching](https://docs.databricks.com/aws/en/dashboards/caching) ·
@@ -157,6 +157,7 @@ spark.conf.set("spark.databricks.io.cache.enabled", "false")   # 끄기 (또는 
 - 성능 모범 사례: 결과 캐시를 활용하려면 **`= NOW()` 같은 조건을 쓰지 않는 결정적 쿼리**를 만드세요.
 - 대시보드 캐시 문서: **`current_timestamp()` 및 비슷한 함수**는 **쿼리 결과 캐시를 무효화**해 캐시 갱신을 유발합니다. (이 함수들은 대시보드 수준 캐시는 무효화하지 않음)
 - 문서가 `rand()`를 결과 캐시의 사례로 **직접 언급하는 곳은 찾지 못했습니다.** 다만 비결정적 함수(`rand()`, `now()` 등)가 쿼리 최적화와 캐시 사용을 제한한다는 설명은 다른 문서(행 필터/컬럼 마스크 성능)에 있습니다. 결과 캐시 적중 여부는 **직접 테스트**로 확인하세요.
+- **UDF가 들어간 쿼리**: Python·Scala·Java로 만든 Unity Catalog 함수는 `DETERMINISTIC`으로 선언해야 결과 캐시 대상이 됩니다. 이때 캐시는 **같은 사용자가 다시 실행할 때만** 재사용되고, Python 테이블 함수(UDTF)를 부르는 쿼리는 대상이 아닙니다. 캐시가 적중하면 함수가 실행되지 않으므로, 외부 API 호출이나 기록이 목적인 함수에는 선언하지 않습니다. (공식 문서)
 
 ```sql
 -- 변경 전: 실행할 때마다 값이 달라져 결과 캐시를 활용하기 어려움
@@ -263,10 +264,11 @@ SET use_cached_result = false;   -- 세션 단위. 시스템 기본값은 TRUE
 | Result cache(local·remote)와 UI cache의 수명과 무효화 조건 | 공식 문서 | Optimize performance with caching, Query caching, Dataset optimization and caching 등 (직접 테스트 아님) |
 | AI/BI 대시보드 캐시 24시간 | 공식 문서 | Optimize performance with caching, Query caching, Dataset optimization and caching 등 (직접 테스트 아님) |
 | 캐시가 겹치는 순서 그림 | 추정/해석 | 문서 여러 개를 합친 개념도 |
+| UDF가 있는 쿼리의 결과 캐시 조건 | 공식 문서 | Query caching (직접 테스트 아님) |
 | 결과 캐시와 `rand()` | 추정/해석 | 문서에 직접 언급이 없음 |
 
 # 관련 용어 글
-Disk cache · Spark cache(CACHE TABLE) · SQL 쿼리 결과 캐시(Local/Remote) · Databricks SQL UI cache · AI/BI 대시보드 캐시
+[Disk cache](/dataengineering/term-disk-cache/), [Spark cache(CACHE TABLE)](/dataengineering/term-spark-cache/), [SQL 쿼리 결과 캐시(Local/Remote)](/dataengineering/term-sql-result-cache/), [Databricks SQL UI cache](/dataengineering/term-sql-ui-cache/), [AI/BI 대시보드 캐시](/dataengineering/term-aibi-dashboard-cache/)
 
 ## 🔗 참고
 - [Optimize performance with caching on Databricks](https://docs.databricks.com/aws/en/optimizations/disk-cache)
