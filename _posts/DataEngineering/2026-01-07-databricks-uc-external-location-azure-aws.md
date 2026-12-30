@@ -387,8 +387,6 @@ SHOW GRANTS ON EXTERNAL LOCATION `<location-name>`;
 | 7 | 마운트는 "보안이 취약하다" | **문서에 없는 표현** | 문서의 표현은 deprecated, UC 비호환 |
 | 8 | 코드·설정 예시 | **예시** | 직접 실행해 검증하지 않음 (**직접 테스트 결과 없음**) |
 
-- 이 글은 **직접 테스트한 결과가 없는 설정 절차 정리**여서 포트폴리오 자료는 만들지 않았습니다.
-
 # 11. 한 줄 정리
 
 - **External Location = 클라우드 경로 + Storage Credential**이고, **GRANT로 접근을 통제**한다. 마운트는 **deprecated이며 UC와 호환되지 않는다.**

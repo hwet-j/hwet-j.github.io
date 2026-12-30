@@ -315,7 +315,7 @@ silver_df = standardize_columns(fix_rescued_json(bronze_df))
 | 10 | UPDATE/DELETE가 bronze 스트림 다운스트림에 영향을 준다 | **공식 문서** | Delta Lake 스트리밍 문서 (직접 테스트 아님) |
 | 11 | 위 SQL·Python 코드 | **예시** | 실행해서 검증하지 않음 |
 
-- 이 주제는 **직접 테스트 결과가 없어서** 포트폴리오 자료는 만들지 않았습니다. (필요한 정보는 `portfolio/README.md`의 보류 표 참고)
+- 이 주제는 **직접 테스트한 결과가 없습니다.**
 
 # 11. 한 줄 정리
 
