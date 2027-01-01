@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-variant-type/
 
 date: 2026-12-03
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -76,7 +76,7 @@ SELECT raw:store.fruit[0] FROM store_data;
 - 대신 저장할 때 해석하므로 쓰기는 더 걸렸습니다. STRING 2.11초, VARIANT 3.67초로 약 1.7배입니다.
 - 크기는 5%쯤 줄어 큰 차이가 없었습니다. 이득은 **용량보다 조회 속도**에 있습니다.
 
-환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다. 시간은 Spark를 새로 띄워 시험 전체를 4번 반복한 값의 중앙값이고, 괄호는 최소~최대입니다. 이미지는 그중 한 번의 출력입니다.
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다. 표의 시간은 Spark를 새로 띄워 시험 전체를 4번 반복한 값의 중앙값이고, 괄호는 최소~최대입니다. `from_json`과 쓰기 비교는 한 번 띄운 Spark에서 잰 중앙값입니다. 이미지는 그중 한 번의 출력입니다.
 
 # 6. 이 글의 근거
 

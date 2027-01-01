@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-shallow-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -127,6 +127,8 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 | 원본을 바꾸지 않고 `VACUUM RETAIN 0 HOURS`한 뒤 복제본 읽기 | 성공 |
 | 원본을 `UPDATE`하고 기본값(7일)으로 `VACUUM`한 뒤 복제본 읽기 | 성공 |
 | 원본을 `UPDATE`하고 `VACUUM RETAIN 0 HOURS`한 뒤 복제본 읽기 | **실패** (`FileNotFoundException`) |
+
+"원본을 바꾸지 않고 `VACUUM`"과 "기본값(7일)으로 `VACUUM`" 두 행은 1,000행 테이블로 따로 시험했습니다.
 
 ![Shallow clone과 전체 복사 비교, VACUUM 뒤 읽기 결과](/assets/images/local-tests/shallow-clone.png)
 

@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 공식 문서와 Spark 소스 코드를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
@@ -153,7 +153,7 @@ def write_batch(batch_df, batch_id):
         .mode("append").saveAsTable("SALES.ORDERS"))
 ```
 
-- 근거: **Delta Lake 공식 문서(`docs.delta.io`) 원문 확인**(Databricks의 해당 페이지가 이곳으로 이동). 아래는 이 문서의 규칙입니다. Databricks 런타임에서도 동일하게 동작하는지는 **별도로 확인하지 않았습니다.**
+- 근거: **Delta Lake 공식 문서(`docs.delta.io`) 원문 확인**(Databricks의 해당 페이지가 이곳으로 이동). 아래는 이 문서의 규칙입니다. Databricks 문서도 `foreachBatch`에서 `txnAppId`와 `txnVersion`을 `batchId`에 묶어 쓰라고 [안내합니다](https://docs.databricks.com/aws/en/structured-streaming/foreach). Databricks에서 직접 테스트하지는 않았습니다.
 - **`foreachBatch`는 그 자체로 멱등이 아닙니다.** 쓰기가 "이 배치가 재실행인지" 알지 못해, 실패한 배치를 다시 실행하면 중복이 생길 수 있습니다.
 - `txnAppId`: 쓰기마다 전달하는 **고유 문자열**(스트림 쿼리 ID나 작업 이름 등). `txnVersion`: **단조 증가하는 번호**. 이 조합으로 **중복 쓰기를 식별해 무시**합니다.
 - **`txnVersion`은 같은 `txnAppId`로 마지막에 기록된 값보다 커야** 합니다. 문서 예: 마지막 쓰기가 `dailyETL:23423`이면 다음은 **23424 이상**이어야 하고, **23422 이하는 무시**됩니다. **다른 `txnAppId`(`anotherETL:23424`)는 성공**합니다. (즉 "같은 값만"이 아니라 **마지막 값 이하는 모두 무시**됩니다.)
@@ -257,11 +257,15 @@ H2 데이터베이스에 400,000행을 파티션 4개로 쓰면서, 네 번째 �
 ![JDBC 쓰기 실패 뒤 남은 행 수와 staging 방식 비교](/assets/images/local-tests/jdbc-write.png)
 
 - Spark 작업은 실패했는데 300,000행이 남았습니다. 파티션마다 따로 커밋하기 때문입니다.
-- 300,000행은 파티션을 차례로 처리해서 나온 값입니다. 4개를 동시에 처리하며 8번 반복하니 0행, 100,000행, 212,859행, 300,000행처럼 **매번 달랐습니다.** 실패한 뒤 얼마나 남았는지는 짐작할 수 없으므로, 직접 세어 보거나 비우고 다시 시작해야 합니다. (동시에 처리한 시험은 H2 메모리 DB를 썼습니다.)
+- 300,000행은 파티션을 차례로 처리해서 나온 값입니다. 4개를 동시에 처리하는 시험은 PostgreSQL 16으로 따로 6번 했습니다. 작업이 실패로 끝난 직후에는 0행(5번)이나 100,000행(1번)이었는데, **1초 뒤에는 6번 모두 300,000행**이었습니다.
+
+![PostgreSQL에서 실패한 작업 뒤에 늘어난 행 수](/assets/images/local-tests/jdbc-postgres.png)
+
+- Spark가 실패를 알린 뒤에도 이미 돌고 있던 태스크가 커밋을 마친 것으로 보입니다. (추정) 실패 직후에 센 행 수를 믿지 말고, **더 늘지 않는 것을 확인한 뒤** 비우고 다시 시작해야 합니다.
 - 다시 실행해도 기본 키가 겹쳐 실패했습니다. 기본 키가 없는 테이블이라면 오류 대신 중복이 생깁니다.
 - staging을 거치면 실패하는 동안에도 본 테이블은 그대로이고, 마지막에 SQL 한 문장으로 한꺼번에 들어갑니다.
 
-환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[1]`, 동시 처리 시험은 `local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[1]`, 동시 처리 시험은 `local[4]`와 PostgreSQL 16), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
 
 # 10. 이 글의 근거
 
@@ -272,12 +276,12 @@ H2 데이터베이스에 400,000행을 파티션 4개로 쓰면서, 네 번째 �
 | `RESTORE` 새 커밋, VACUUM 후 복구 불가, 보존 기본값 | **공식 문서** | Table history 페이지 |
 | `numPartitions`/`batchsize`/`truncate` 설명, 기본값 | **공식 문서** | Spark JDBC 페이지 |
 | `spark.speculation` 기본 false | **공식 문서(원문 확인)** | Spark configuration 페이지 Scheduling 표: 기본 `false`, "느리게 도는 태스크를 다시 실행(re-launched)" |
-| JDBC 파티션별 독립 트랜잭션 | **Spark 소스 코드(공식 저장소)** | `JdbcUtils.saveTable`/`savePartition` (master 브랜치, 2026-12-15 확인). 공식 문서에는 서술 없음, 릴리스 버전별 확인은 하지 못함 |
+| JDBC 파티션별 독립 트랜잭션 | **Spark 소스 코드(공식 저장소)** | `JdbcUtils.saveTable`/`savePartition` (v4.0.1과 master 확인). 공식 문서에는 서술 없음 |
 | `txnAppId`/`txnVersion` 규칙 | **공식 문서(원문 확인)** | Delta Lake 문서의 foreachBatch 멱등 쓰기, Idempotent writes 절 |
 | Oracle DDL 암묵적 커밋, TRUNCATE 롤백 불가, 트랜잭션 시작 시점, EXCHANGE PARTITION 동작 | **공식 문서(원문 확인)** | Oracle Database 19c Concepts(Transactions), SQL Language Reference(TRUNCATE TABLE, ALTER TABLE, SET TRANSACTION) |
 | Databricks의 트랜잭션 커밋 파일 | **공식 문서** | Databricks ACID 페이지 |
 | 재실행 중복, truncate 후 일부만 적재, `coalesce(1)` 비용 | **추정** | 위 근거를 결합한 해석 |
-| 실패 뒤 남은 행 수, staging 방식 비교 (H2) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
+| 실패 뒤 남은 행 수, staging 방식 비교 (H2, 동시 쓰기는 PostgreSQL 16) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 11. 한 줄 정리
 

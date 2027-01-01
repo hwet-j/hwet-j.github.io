@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-idempotent-writes/
 
 date: 2026-11-26
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -21,7 +21,7 @@ last_modified_at: 2026-12-31
 [Databricks: Use foreachBatch to write to arbitrary data sinks](https://docs.databricks.com/aws/en/structured-streaming/foreach)
 {: .notice--warning}
 
-> Delta Lake 공식 문서(`docs.delta.io`)의 "Idempotent table writes in foreachBatch"와 "Idempotent writes"를 **원문 확인**했습니다. 확인일 2026-11-30. (Databricks 런타임에서의 동작은 별도 확인하지 않음)
+> Delta Lake 공식 문서(`docs.delta.io`)의 "Idempotent table writes in foreachBatch"와 "Idempotent writes"를 **원문 확인**했습니다. 확인일 2026-11-30. Databricks에서는 [공식 문서](https://docs.databricks.com/aws/en/structured-streaming/foreach)로만 확인했고 직접 테스트하지 않았습니다.
 
 # 1. 한 줄 정의
 

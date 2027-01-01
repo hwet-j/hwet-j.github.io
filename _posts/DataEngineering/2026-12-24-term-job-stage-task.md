@@ -8,7 +8,7 @@ tags:
   - Performance
 toc: true
 toc_sticky: true
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 확인일: 2026-12-24    
@@ -63,7 +63,8 @@ Jobs → 오래 걸린 Stage → Tasks의 최소·중앙값·최대 시간.
 
 ![쿼리와 설정에 따른 stage별 태스크 수](/assets/images/local-tests/job-stage-task.png)
 
-- 읽기 stage의 태스크 수는 `maxPartitionBytes`와 파일 크기, **코어 수**가 함께 정합니다. 128MB일 때 4개인 것은 코어가 4개였기 때문이고, 코어를 8개로 늘리니 8개가 됐습니다. 16MB일 때는 코어 수와 관계없이 21개였습니다.
+- 읽기 stage의 태스크 수는 `maxPartitionBytes`와 파일 크기, **코어 수**가 함께 정합니다. 128MB일 때 4개인 것은 **파일이 4개이고 하나(약 85MB)가 분할 상한보다 작았기 때문**입니다. 코어를 1개나 2개로 줄여도 4개였습니다.
+- 코어를 8개로 늘리면 8개가 됐습니다. Spark는 코어당 데이터 양이 `maxPartitionBytes`보다 작으면 분할 상한을 그만큼 낮추는데, 이때 상한이 약 44MB가 되어 파일이 둘씩 나뉩니다. ([소스](https://github.com/apache/spark/blob/v4.0.1/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/FilePartition.scala)) 16MB일 때는 코어 수와 관계없이 21~22개였습니다.
 - 셔플 뒤 stage의 태스크 수는 `shuffle.partitions`가 정했습니다.
 - `orderBy`를 더하면 stage가 둘 늘었습니다. 셔플 하나와, 정렬 범위를 정하려고 값을 미리 살펴보는 작업 때문입니다.
 

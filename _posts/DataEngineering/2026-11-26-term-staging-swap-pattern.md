@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-staging-swap-pattern/
 
 date: 2026-11-26
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -75,11 +75,15 @@ H2 데이터베이스에 400,000행을 파티션 4개로 쓰면서, 네 번째 �
 ![JDBC 쓰기 실패 뒤 남은 행 수와 staging 방식 비교](/assets/images/local-tests/jdbc-write.png)
 
 - Spark 작업은 실패했는데 300,000행이 남았습니다. 파티션마다 따로 커밋하기 때문입니다.
-- 300,000행은 파티션을 차례로 처리해서 나온 값입니다. 4개를 동시에 처리하며 8번 반복하니 0행, 100,000행, 212,859행, 300,000행처럼 **매번 달랐습니다.** 실패한 뒤 얼마나 남았는지는 짐작할 수 없으므로, 직접 세어 보거나 비우고 다시 시작해야 합니다. (동시에 처리한 시험은 H2 메모리 DB를 썼습니다.)
+- 300,000행은 파티션을 차례로 처리해서 나온 값입니다. 4개를 동시에 처리하는 시험은 PostgreSQL 16으로 따로 6번 했습니다. 작업이 실패로 끝난 직후에는 0행(5번)이나 100,000행(1번)이었는데, **1초 뒤에는 6번 모두 300,000행**이었습니다.
+
+![PostgreSQL에서 실패한 작업 뒤에 늘어난 행 수](/assets/images/local-tests/jdbc-postgres.png)
+
+- Spark가 실패를 알린 뒤에도 이미 돌고 있던 태스크가 커밋을 마친 것으로 보입니다. (추정) 실패 직후에 센 행 수를 믿지 말고, **더 늘지 않는 것을 확인한 뒤** 비우고 다시 시작해야 합니다.
 - 다시 실행해도 기본 키가 겹쳐 실패했습니다. 기본 키가 없는 테이블이라면 오류 대신 중복이 생깁니다.
 - staging을 거치면 실패하는 동안에도 본 테이블은 그대로이고, 마지막에 SQL 한 문장으로 한꺼번에 들어갑니다.
 
-환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[1]`, 동시 처리 시험은 `local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[1]`, 동시 처리 시험은 `local[4]`와 PostgreSQL 16), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
 
 # 이 글의 근거
 
@@ -88,7 +92,7 @@ H2 데이터베이스에 400,000행을 파티션 4개로 쓰면서, 네 번째 �
 | JDBC `truncate` 옵션, Delta의 원자적 커밋 | 공식 문서 | JDBC data source, ACID guarantees (직접 테스트 아님) |
 | Oracle DDL의 암묵적 커밋 | 공식 문서 | Oracle Database 문서 (직접 테스트 아님) |
 | 절차와 선택 기준 | 추정/해석 | 공식 용어가 아닌 설계 패턴 |
-| 실패 뒤 남은 행 수, staging 방식 비교 (H2) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
+| 실패 뒤 남은 행 수, staging 방식 비교 (H2, 동시 쓰기는 PostgreSQL 16) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta Idempotent writes](/dataengineering/term-delta-idempotent-writes/)

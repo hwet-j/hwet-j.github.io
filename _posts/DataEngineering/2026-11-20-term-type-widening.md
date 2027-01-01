@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-type-widening/
 
 date: 2026-11-20
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -191,7 +191,7 @@ type widening을 켠 테이블과 끈 테이블(`id INT`)에 BIGINT 값을 넣�
 ![type widening 설정과 쓰기 방법별 결과](/assets/images/local-tests/type-widening.png)
 
 - 자동으로 넓어지려면 **type widening과 스키마 진화가 둘 다** 켜져 있어야 했습니다.
-- "꺼져 있으면 대상 타입에 맞게 downcast를 시도한다"는 공식 문서 설명은 스키마 진화를 켠 SQL `INSERT`에서 그대로 확인됐습니다. 반면 `mergeSchema`를 켠 `saveAsTable`은 값이 INT에 들어가는 크기여도 실패했습니다. 같은 DataFrame이라도 쓰는 방법에 따라 달라서, `writeTo().append()`는 실패했고 `insertInto`는 SQL `INSERT`처럼 변환했습니다. 오픈소스 Delta 4.0.0에서 본 결과이고, Databricks에서는 다를 수 있습니다.
+- type widening이 꺼져 있을 때 SQL `INSERT`는 스키마 진화 설정과 관계없이 값을 INT로 변환했고, 범위를 넘으면 실패했습니다. "꺼져 있으면 대상 타입에 맞게 downcast를 시도한다"는 공식 문서 설명과 맞는 결과지만, 일반 `INSERT`의 변환 규칙과 구분되지는 않습니다. 반면 `mergeSchema`를 켠 `saveAsTable`은 값이 INT에 들어가는 크기여도 실패했습니다. 같은 DataFrame이라도 쓰는 방법에 따라 달라서, `writeTo().append()`는 실패했고 `insertInto`는 SQL `INSERT`처럼 변환했습니다. 오픈소스 Delta 4.0.0에서 본 결과이고, Databricks에서는 다를 수 있습니다.
 - 자동으로 넓힐 때는 작은 값 하나(7)만 들어와도 컬럼이 BIGINT로 바뀌었습니다. 값이 아니라 **들어오는 데이터의 타입**을 보기 때문입니다.
 - 스키마 진화 설정은 세션 설정 `spark.databricks.delta.schema.autoMerge.enabled`로 켰습니다.
 

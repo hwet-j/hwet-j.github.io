@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-table-partitioning/
 
 date: 2026-11-19
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 ---
 
 용어 정리 글입니다.    
@@ -223,8 +223,22 @@ DESCRIBE DETAIL main.l0.orders;
 ![클러스터링 키 구성별로 날짜 조건에서 읽은 파일 수](/assets/images/local-tests/layout-keys.png)
 
 - 키가 두 개여도 값 종류 수가 비슷하면 날짜 조건이 크게 줄었습니다. 키 순서를 바꾸는 것만으로는 거의 나아지지 않았습니다.
-- Delta 4.0.0의 Z-order는 컬럼마다 값을 최대 1,000개 구간으로 나눠 섞습니다(내부 설정 `mdc.rangeId.max`, [소스](https://github.com/delta-io/delta/blob/v4.0.0/spark/src/main/scala/org/apache/spark/sql/delta/sources/DeltaSQLConf.scala)). 날짜는 값이 100가지뿐이라 밀린 것으로 보고 이 값을 100으로 낮춰 보니, `customer_id`는 28개 중 6개, `order_dt`는 28개 중 **11개**만 읽어 고르게 나뉘었습니다. Liquid Clustering이 같은 이유인지는 확인하지 못했습니다.
-- 구간 수는 내부 설정이라 바꾸라고 권하는 것은 아닙니다. 값 종류 수가 크게 다른 컬럼을 함께 묶으면 한쪽 효과가 작아질 수 있다는 점만 기억하면 됩니다.
+- Delta 4.0.0의 Z-order는 컬럼마다 값을 최대 1,000개 구간으로 나눠 섞습니다(내부 설정 `mdc.rangeId.max`, [소스](https://github.com/delta-io/delta/blob/v4.0.0/spark/src/main/scala/org/apache/spark/sql/delta/sources/DeltaSQLConf.scala)). 날짜는 값이 100가지뿐이라 밀린 것으로 보고 이 값을 100으로 낮춰 보니, `customer_id`는 28개 중 6개, `order_dt`는 28개 중 **11개**만 읽어 고르게 나뉘었습니다. Liquid Clustering도 키가 2개 이상이면 [같은 코드](https://github.com/delta-io/delta/blob/v4.0.0/spark/src/main/scala/org/apache/spark/sql/delta/skipping/MultiDimClustering.scala)로 이 설정을 읽습니다.
+- 구간 수는 내부 설정이라 바꾸라고 권하는 것은 아닙니다. **값 종류 수가 구간 수(1,000)보다 훨씬 적은 컬럼을 값이 많은 컬럼과 묶으면** 적은 쪽 효과가 작아질 수 있다는 점만 기억하면 됩니다.
+
+4,000,000행으로 값 종류 수와 구간 수를 바꿔 확인했습니다. 컬럼마다 값 3개로 조회해, 전체 15개 중 읽은 파일 수를 적었습니다.
+
+| 키의 값 종류 수 | 구간 수 | Z-order (첫째 키 / 둘째 키) | Liquid Clustering (첫째 키 / 둘째 키) |
+|---|---|---|---|
+| 100만, 1만 | 1,000 | 4, 5, 4 / 6, 8, 5 | 4, 4, 3 / 4, 4, 5 |
+| 100만, 100 | 1,000 | 1, 1, 2 / **15, 15, 15** | 2, 2, 2 / **11, 13, 8** |
+| 1만, 100 | 1,000 | 1, 1, 2 / **15, 15, 15** | 2, 2, 2 / **11, 13, 9** |
+| 100만, 100 | 100 | 5, 6, 5 / 7, 8, 6 | 4, 6, 4 / 4, 5, 4 |
+
+![값 종류 수와 구간 수에 따라 읽은 파일 수](/assets/images/local-tests/range-ids.png)
+
+- 100만과 1만은 100배 차이인데도 두 키 모두 효과가 있었습니다. 둘 다 구간 수보다 값이 많기 때문으로 보입니다.
+- 구간 수를 100으로 낮추면 Liquid Clustering도 두 키에 고르게 나뉘었습니다. 대신 값이 많은 키의 효과는 줄었습니다.
 - 오픈소스 Delta 4.0.0의 결과이고 Databricks에서는 다를 수 있습니다. **자주 쓰는 조건으로 직접 확인해 보는 것이 안전합니다.**
 
 환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
