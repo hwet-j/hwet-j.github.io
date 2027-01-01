@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-jdbc-read-partition/
 
 date: 2026-11-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -180,6 +180,26 @@ print(df.rdd.getNumPartitions())     # 읽기 파티션 수 (predicates 개수�
 - 파티션 수는 **동시 연결 수**와 같으니 Oracle 한도를 고려한다. `fetchsize`로 왕복 횟수를 줄인다.
 - 읽기 파티션이 여러 개여도 **쓰기 커밋은 한 번**이라는 점이 "한 달 실패 = 전체 실패"의 뿌리다.
 
+# 로컬에서 직접 테스트한 결과
+
+H2 데이터베이스에 2,000,000행을 넣고 읽기 옵션을 바꿔 봤습니다.
+
+| 옵션 | 파티션 수 (최대 연결 수) | 가장 큰 파티션 | 가장 작은 파티션 | 시간 |
+|---|---|---|---|---|
+| 없음 | 1 | 2,000,000행 | 2,000,000행 | 1.54초 (1.51~1.68) |
+| 고른 컬럼으로 분할 | 4 | 500,000행 | 500,000행 | 1.10초 (0.98~1.18) |
+| 값이 쏠린 컬럼으로 분할 | 4 | 1,800,000행 | 200,000행 | 1.42초 (1.31~1.62) |
+| `upperBound`를 절반으로 잘못 지정 | 4 | 1,250,000행 | 250,000행 | 1.38초 (1.27~1.48) |
+| `predicates` 4개 | 4 | 500,000행 | 500,000행 | 1.07초 (0.99~1.14) |
+
+![JDBC 읽기 옵션별 파티션 크기와 시간](/assets/images/local-tests/jdbc-read.png)
+
+- 쏠린 컬럼으로 나누면 파티션이 4개여도 한 파티션이 90%를 맡았습니다. 비어 있는 파티션도 있었습니다(표의 최솟값은 행이 있는 파티션 기준입니다).
+- `upperBound`를 잘못 줘도 **행이 빠지지는 않았습니다.** 범위 밖의 행은 마지막 파티션에 몰립니다.
+- 같은 컴퓨터의 파일 DB라 시간 차이가 작습니다. 원격 DB에서는 네트워크와 DB 부하에 따라 달라집니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다. 시간은 Spark를 새로 띄워 시험 전체를 4번 반복한 값의 중앙값이고, 괄호는 최소~최대입니다. 이미지는 그중 한 번의 출력입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -187,6 +207,7 @@ print(df.rdd.getNumPartitions())     # 읽기 파티션 수 (predicates 개수�
 | `predicates`와 `partitionColumn` 방식, `fetchsize` | 공식 문서 | Spark JDBC data source, PySpark DataFrameReader.jdbc (직접 테스트 아님) |
 | 자동 분할 경계 252, 501, 750 | 직접 테스트 | 오픈소스 Spark 4.0.1과 H2 (로컬). 버전에 따라 다를 수 있음 |
 | 읽기 파티션이 많아도 쓰기 커밋은 한 번 | 추정/해석 | JDBC 읽기와 Delta 트랜잭션 문서를 합친 설명 |
+| 옵션별 파티션 크기와 시간 (H2) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [청크(Chunk)](/dataengineering/term-chunk/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [Delta 테이블 파티셔닝](/dataengineering/term-table-partitioning/), [spark.task.maxFailures](/dataengineering/term-spark-task-max-failures/)

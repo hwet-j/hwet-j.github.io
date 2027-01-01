@@ -13,10 +13,10 @@ published: true
 permalink: /dataengineering/table-read-performance-layout-and-compression/
 
 date: 2026-12-22
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
-공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-22) 직접 테스트한 수치는 이 글에 없습니다.    
+공식 문서를 참고하여 정리하였습니다. (확인일: 2026-12-22) 이 글에서 직접 잰 수치는 없습니다.    
 [Liquid clustering](https://docs.databricks.com/aws/en/delta/clustering) · [When to partition tables](https://docs.databricks.com/aws/en/tables/partitions) · [Data skipping](https://docs.databricks.com/aws/en/delta/data-skipping) · [Optimize data file layout](https://docs.databricks.com/aws/en/delta/optimize) · [Control data file size](https://docs.databricks.com/aws/en/delta/tune-file-size) · [Table properties reference](https://docs.databricks.com/aws/en/tables/table-properties) · [OPTIMIZE (SQL)](https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize) · [Spark Parquet 설정](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)
 {: .notice--warning}
 
@@ -124,7 +124,7 @@ OPTIMIZE SALES.ORDERS FULL;
 | gzip | 압축률은 높지만 상대적으로 느림 | |
 | lz4 | Snappy와 비슷하게 속도 위주 | |
 
-- 위 표의 성향은 일반 지식이며, 이 글에서 Parquet 공식 사양이나 벤치마크로 확인하지 않았습니다. (확인 필요) 효과는 데이터(문자열 비율, 반복도)와 클러스터 사양에 따라 달라서, 같은 데이터로 직접 비교하는 편이 정확합니다.
+- 코덱별 측정 결과와 분할 가능성, 선택 기준은 [데이터 압축 코덱 비교](/dataengineering/data-compression-codecs-splittability/) 글에 정리했습니다. 효과는 데이터(문자열 비율, 반복도)와 클러스터 사양에 따라 달라서, 같은 데이터로 직접 비교하는 편이 정확합니다.
 - 압축률이 높아지면 **읽는 바이트(스토리지 I/O)가 줄어드는 대신 해제 CPU가 늘 수** 있습니다. 조회가 I/O에 묶이는지 CPU에 묶이는지에 따라 체감이 다릅니다. 이것도 일반 원리이며 이 글에서 측정하지 않았습니다. (확인 필요)
 - `parquet.format.version`을 `2.12.0`으로 올리면 고급 인코딩, v2 데이터 페이지 헤더, INT64 timestamp가 켜져 조회 성능과 저장 크기에 도움이 될 수 있다고 문서가 설명합니다. 기본값은 `1.0.0`이고, 일부 OSS Iceberg 리더는 Parquet v2 인코딩을 지원하지 않을 수 있다고 합니다. 코덱과는 별개의 설정입니다.
 
@@ -149,6 +149,39 @@ OPTIMIZE SALES.ORDERS FULL;
 | 파티션된 테이블을 유지하고 있다 | `REPLACE PARTITIONED BY WITH CLUSTER BY`(DBR 18.1 이상) 전환 검토 |
 | Z-order를 쓰고 있다 | ZORDER 컬럼을 Liquid Clustering 키로 옮기는 방법 검토 (함께 쓸 수는 없음) |
 
+# 로컬에서 직접 테스트한 결과
+
+8,000,000행을 네 가지 방식으로 저장하고, 조건별로 **실제로 읽은 파일 수 / 전체 파일 수**를 확인했습니다. 데이터가 작아서 파일이 여러 개로 나뉘도록 목표 파일 크기를 4MB로 낮췄고, Liquid Clustering은 묶음 크기 설정(`minCubeSize`, `targetCubeSize`)도 함께 낮췄습니다. 방식마다 전체 파일 수가 다르므로 개수보다 비율로 비교합니다.
+
+| 배치 방식 | `customer_id` 하나 | `order_dt` 하루 | 둘 다 범위로 |
+|---|---|---|---|
+| 정리 안 함 (큰 파일 4개) | 4 / 4 | 4 / 4 | 4 / 4 |
+| `order_dt` 파티셔닝 | 100 / 100 | **1 / 100** | 10 / 100 |
+| Z-order (두 컬럼) | **2 / 28** | 28 / 28 | 2 / 28 |
+| Liquid Clustering (두 컬럼) | **2 / 28** | 24 / 28 | **1 / 28** |
+
+![배치 방식별로 읽은 파일 수](/assets/images/local-tests/layout.png)
+
+- 파티셔닝은 파티션 컬럼으로 찾을 때 가장 적게 읽었지만, 다른 컬럼으로 찾으면 100개를 모두 읽었습니다.
+- Z-order와 Liquid Clustering은 `customer_id` 조건에서 28개 중 2개만 읽었습니다.
+- 두 컬럼을 함께 지정해도 효과가 똑같이 나뉘지는 않았습니다. 이 데이터에서는 `order_dt`만으로 찾을 때 거의 줄지 않았습니다. 이유를 좁혀 보려고 키만 바꿔 같은 날짜 조건을 다시 시험했습니다.
+
+| 키 | 값 종류 수 | Z-order | Liquid Clustering |
+|---|---|---|---|
+| `order_dt` | 100 | 1 / 29 | 1 / 29 |
+| `customer_id`, `order_dt` | 100만, 100 | 29 / 29 | 22 / 29 |
+| `order_dt`, `customer_id` | 100, 100만 | 24 / 29 | 25 / 29 |
+| `store_id`, `order_dt` | 100, 100 | 11 / 29 | 7 / 29 |
+
+![클러스터링 키 구성별로 날짜 조건에서 읽은 파일 수](/assets/images/local-tests/layout-keys.png)
+
+- 키가 두 개여도 값 종류 수가 비슷하면 날짜 조건이 크게 줄었습니다. 키 순서를 바꾸는 것만으로는 거의 나아지지 않았습니다.
+- Delta 4.0.0의 Z-order는 컬럼마다 값을 최대 1,000개 구간으로 나눠 섞습니다(내부 설정 `mdc.rangeId.max`, [소스](https://github.com/delta-io/delta/blob/v4.0.0/spark/src/main/scala/org/apache/spark/sql/delta/sources/DeltaSQLConf.scala)). 날짜는 값이 100가지뿐이라 밀린 것으로 보고 이 값을 100으로 낮춰 보니, `customer_id`는 28개 중 6개, `order_dt`는 28개 중 **11개**만 읽어 고르게 나뉘었습니다. Liquid Clustering이 같은 이유인지는 확인하지 못했습니다.
+- 구간 수는 내부 설정이라 바꾸라고 권하는 것은 아닙니다. 값 종류 수가 크게 다른 컬럼을 함께 묶으면 한쪽 효과가 작아질 수 있다는 점만 기억하면 됩니다.
+- 오픈소스 Delta 4.0.0의 결과이고 Databricks에서는 다를 수 있습니다. **자주 쓰는 조건으로 직접 확인해 보는 것이 안전합니다.**
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 7. 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -159,9 +192,11 @@ OPTIMIZE SALES.ORDERS FULL;
 | 파일 크기 자동 조정, 자동 압축, 최적화 쓰기 | 공식 문서 (직접 테스트 아님) | Control data file size 문서 |
 | 코덱 우선순위, DBR 16.0+ UC 관리형 기본값 ZSTD, 기존 파일 미재작성 | 공식 문서 (직접 테스트 아님) | Table properties reference, OPTIMIZE 문서 |
 | Spark 기본값 snappy, 허용 코덱 | 공식 문서 | Spark Parquet 문서, `SQLConf.scala` |
-| 코덱별 속도·압축률 성향, I/O·CPU 트레이드오프 | 일반 지식 | 이 글에서 확인하지 않음 (확인 필요) |
+| 코덱별 속도·압축률 성향 | 직접 테스트 (로컬) | [데이터 압축 코덱 비교](/dataengineering/data-compression-codecs-splittability/) 글의 측정 결과 |
+| I/O·CPU 트레이드오프 | 일반 지식 | 이 글에서 측정하지 않음 (확인 필요) |
 | Snappy→zstd, 파티셔닝→Liquid Clustering으로 바꿔 본 경험 | 직접 경험 (수치 기록 없음) | 업무에서 두 가지를 바꿔 본 적이 있지만 환경, 런타임 버전, 전후 수치는 남겨 두지 않았습니다 |
 | 속성 이름은 `delta.parquet.compression.codec` | 공식 문서 | Table properties 문서의 접두사 설명 |
+| 배치 방식별로 읽은 파일 수 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 8. 한 줄 정리
 

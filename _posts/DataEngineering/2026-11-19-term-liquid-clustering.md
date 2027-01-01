@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-liquid-clustering/
 
 date: 2026-11-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -283,6 +283,39 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
 - Delta 테이블 GA는 **DBR 15.4 LTS+**, **프로토콜이 올라가므로 외부 클라이언트 호환성과 다운그레이드 불가**에 주의.
 - **row-level concurrency를 허용**해 동시 쓰기 충돌이 줄어든다.
 
+# 로컬에서 직접 테스트한 결과
+
+8,000,000행을 네 가지 방식으로 저장하고, 조건별로 **실제로 읽은 파일 수 / 전체 파일 수**를 확인했습니다. 데이터가 작아서 파일이 여러 개로 나뉘도록 목표 파일 크기를 4MB로 낮췄고, Liquid Clustering은 묶음 크기 설정(`minCubeSize`, `targetCubeSize`)도 함께 낮췄습니다. 방식마다 전체 파일 수가 다르므로 개수보다 비율로 비교합니다.
+
+| 배치 방식 | `customer_id` 하나 | `order_dt` 하루 | 둘 다 범위로 |
+|---|---|---|---|
+| 정리 안 함 (큰 파일 4개) | 4 / 4 | 4 / 4 | 4 / 4 |
+| `order_dt` 파티셔닝 | 100 / 100 | **1 / 100** | 10 / 100 |
+| Z-order (두 컬럼) | **2 / 28** | 28 / 28 | 2 / 28 |
+| Liquid Clustering (두 컬럼) | **2 / 28** | 24 / 28 | **1 / 28** |
+
+![배치 방식별로 읽은 파일 수](/assets/images/local-tests/layout.png)
+
+- 파티셔닝은 파티션 컬럼으로 찾을 때 가장 적게 읽었지만, 다른 컬럼으로 찾으면 100개를 모두 읽었습니다.
+- Z-order와 Liquid Clustering은 `customer_id` 조건에서 28개 중 2개만 읽었습니다.
+- 두 컬럼을 함께 지정해도 효과가 똑같이 나뉘지는 않았습니다. 이 데이터에서는 `order_dt`만으로 찾을 때 거의 줄지 않았습니다. 이유를 좁혀 보려고 키만 바꿔 같은 날짜 조건을 다시 시험했습니다.
+
+| 키 | 값 종류 수 | Z-order | Liquid Clustering |
+|---|---|---|---|
+| `order_dt` | 100 | 1 / 29 | 1 / 29 |
+| `customer_id`, `order_dt` | 100만, 100 | 29 / 29 | 22 / 29 |
+| `order_dt`, `customer_id` | 100, 100만 | 24 / 29 | 25 / 29 |
+| `store_id`, `order_dt` | 100, 100 | 11 / 29 | 7 / 29 |
+
+![클러스터링 키 구성별로 날짜 조건에서 읽은 파일 수](/assets/images/local-tests/layout-keys.png)
+
+- 키가 두 개여도 값 종류 수가 비슷하면 날짜 조건이 크게 줄었습니다. 키 순서를 바꾸는 것만으로는 거의 나아지지 않았습니다.
+- Delta 4.0.0의 Z-order는 컬럼마다 값을 최대 1,000개 구간으로 나눠 섞습니다(내부 설정 `mdc.rangeId.max`, [소스](https://github.com/delta-io/delta/blob/v4.0.0/spark/src/main/scala/org/apache/spark/sql/delta/sources/DeltaSQLConf.scala)). 날짜는 값이 100가지뿐이라 밀린 것으로 보고 이 값을 100으로 낮춰 보니, `customer_id`는 28개 중 6개, `order_dt`는 28개 중 **11개**만 읽어 고르게 나뉘었습니다. Liquid Clustering이 같은 이유인지는 확인하지 못했습니다.
+- 구간 수는 내부 설정이라 바꾸라고 권하는 것은 아닙니다. 값 종류 수가 크게 다른 컬럼을 함께 묶으면 한쪽 효과가 작아질 수 있다는 점만 기억하면 됩니다.
+- 오픈소스 Delta 4.0.0의 결과이고 Databricks에서는 다를 수 있습니다. **자주 쓰는 조건으로 직접 확인해 보는 것이 안전합니다.**
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -291,6 +324,7 @@ ANALYZE TABLE t1 COMPUTE DELTA STATISTICS;
 | `FULL`은 DBR 16.0 이상, `FULL WHERE`는 18.1 이상 | 공식 문서 | Use liquid clustering for tables, When to partition tables on Databricks (직접 테스트 아님) |
 | 파티셔닝에서의 전환 | 공식 문서 | Use liquid clustering for tables, When to partition tables on Databricks (직접 테스트 아님) |
 | 월별 적재 테이블의 키 예시 | 추정/해석 | 문서 원칙을 적용한 예 |
+| 배치 방식별로 읽은 파일 수 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [테이블 파티셔닝](/dataengineering/term-table-partitioning/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [Deletion vectors](/dataengineering/term-deletion-vectors/), [replaceWhere](/dataengineering/term-replacewhere/)

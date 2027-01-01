@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-deletion-vectors/
 
 date: 2026-11-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -146,6 +146,23 @@ purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습�
 - 켜면 **프로토콜이 올라가서** 미지원 클라이언트가 읽지 못할 수 있다. 활성화는 `delta.enableDeletionVectors` 속성.
 - 물리 삭제는 `OPTIMIZE` / `REORG ... PURGE` 후 `VACUUM`.
 
+# 로컬에서 직접 테스트한 결과
+
+6,000,000행 가운데 모든 파일에 흩어진 0.1%(6,000행)를 `DELETE`로 지웠습니다.
+
+| Deletion vectors | DELETE 시간 | 다시 쓴 데이터 | 삭제 후 조회 |
+|---|---|---|---|
+| 끔 | 3.60초 (3.48~3.86) | 275.2MB | 0.74초 (0.65~0.98) |
+| 켬 | 3.09초 (2.74~3.37) | **0MB** | 1.29초 (1.10~1.62) |
+
+![Deletion vectors를 켰을 때와 껐을 때의 DELETE 비교](/assets/images/local-tests/deletion-vectors.png)
+
+- 끄면 0.1%를 지우려고 275.2MB를 다시 썼습니다. 켜면 데이터 파일은 그대로 두고 삭제 표시만 8개 추가했습니다.
+- 대신 읽을 때 삭제 표시를 걸러야 해서 조회는 더 느렸습니다. **쓰기 비용을 읽기로 미루는 방식**이라는 점이 숫자로 보입니다.
+- `DELETE` 시간 차이가 크지 않은 것은 데이터가 작고 로컬 디스크를 썼기 때문일 수 있습니다. (추정)
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다. 시간은 Spark를 새로 띄워 시험 전체를 4번 반복한 값의 중앙값이고, 괄호는 최소~최대입니다. 이미지는 그중 한 번의 출력입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -154,6 +171,7 @@ purge 후에도 **이전 버전의 파일에는 옛 데이터가 남아 있습�
 | purge 뒤 보존 기간이 지나야 `VACUUM`으로 제거 | 공식 문서 | Deletion vectors in Databricks, Row-level concurrency (직접 테스트 아님) |
 | 신규 테이블 기본값은 워크스페이스 설정이 정함 | 공식 문서 | Deletion vectors in Databricks, Row-level concurrency (직접 테스트 아님) |
 | 오픈소스 Delta와의 차이 | 공식 문서 | Delta Lake 문서와 대조, 직접 테스트 아님 |
+| DELETE가 다시 쓴 데이터 양, 삭제 후 조회 시간 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [격리 수준](/dataengineering/term-isolation-levels/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)

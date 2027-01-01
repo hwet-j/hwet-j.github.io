@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-schema-enforcement/
 
 date: 2026-11-20
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -148,6 +148,28 @@ spark.table("main.l0.orders").printSchema()
 - **쓰기 API(INSERT / MERGE / DataFrame append)에 따라 타입 처리가 달라 보일 수 있다.** DataFrame은 **미리 테이블 스키마에 맞춰 cast**하는 것이 안전하다.
 - 스키마를 바꾸려면 `ALTER TABLE`, 스키마 진화, type widening, `overwriteSchema` 중 목적에 맞게 선택한다.
 
+# 로컬에서 직접 테스트한 결과
+
+`id INT, name STRING` 테이블에 여러 모양의 DataFrame을 `mode("append").save()`로 써 봤습니다.
+
+| 쓰는 데이터 | 옵션 | 결과 |
+|---|---|---|
+| 새 컬럼 `email` | 없음 | 실패 (schema mismatch) |
+| 새 컬럼 `email` | `mergeSchema` | 성공, 컬럼 추가 |
+| `email` 컬럼이 빠짐 | 없음 | 성공, `NULL`로 채움 |
+| `id`가 STRING | 없음 | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | 없음 | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | `mergeSchema` | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | type widening으로 `id`를 BIGINT로 바꾼 뒤 | 성공 |
+
+![스키마가 다른 데이터를 append한 결과](/assets/images/local-tests/schema.png)
+
+- `mergeSchema`는 **컬럼을 추가**해 주지만, type widening을 켜지 않은 테이블의 INT를 BIGINT로 바꿔 주지는 않았습니다.
+- 컬럼이 빠진 데이터는 오류 없이 들어갑니다. 원천에서 컬럼이 사라져도 적재는 성공하므로 따로 점검해야 합니다.
+- type widening을 켜고 `ALTER COLUMN id TYPE BIGINT`를 실행했을 때 다시 쓴 데이터 파일은 **0개**였습니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -156,6 +178,7 @@ spark.table("main.l0.orders").printSchema()
 | 저장 변환 규칙(ANSI store assignment) | 공식 문서 | ANSI compliance in Databricks Runtime (직접 테스트 아님) |
 | INT DataFrame을 BIGINT 테이블에 `saveAsTable`로 append하면 실패 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
 | 변환 방향별 성격 표 | 일반적인 설명 | 단순화한 정리 |
+| 스키마가 다른 데이터의 append 결과, 타입 변경 시 다시 쓴 파일 수 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [스키마 진화(Schema evolution)](/dataengineering/term-schema-evolution/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)

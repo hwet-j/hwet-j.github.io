@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-delta-idempotent-writes/
 
 date: 2026-11-26
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -67,12 +67,31 @@ def write_batch(batch_df, batch_id):
 # 5. 한 줄 정리
 - `txnAppId` + `txnVersion`(=`batch_id`)로 **같은 배치의 Delta 쓰기를 한 번만 반영**한다. 외부 JDBC에는 효과가 없다.
 
+# 로컬에서 직접 테스트한 결과
+
+두 달치 2,000,000행이 있는 테이블에 세 번째 달 1,000,000행을 넣고, **같은 작업을 한 번 더** 실행했습니다. 맞는 결과는 3,000,000행입니다.
+
+| 쓰기 방식 | 1번 실행 | 2번 실행 | 중복 |
+|---|---|---|---|
+| `append` | 3,000,000행 | 4,000,000행 | **1,000,000행** |
+| `replaceWhere` | 3,000,000행 | 3,000,000행 | 0 |
+| `txnAppId` / `txnVersion` | 3,000,000행 | 3,000,000행 | 0 |
+
+![같은 적재를 두 번 실행했을 때 행 수](/assets/images/local-tests/rerun.png)
+
+- `append`는 오류 없이 중복이 생겼습니다. 작업은 성공으로 끝나므로 행 수를 확인하지 않으면 모릅니다.
+- `replaceWhere`는 그 달을 통째로 바꾸므로 몇 번 실행해도 같습니다. 범위 밖의 행을 섞으면 `DELTA_REPLACE_WHERE_MISMATCH`로 실패했습니다.
+- `txnAppId`/`txnVersion`은 이미 처리한 버전의 쓰기를 건너뜁니다. 그래서 **고친 데이터를 다시 넣는 용도로는 맞지 않습니다.** 1,000행으로 따로 시험해 보니 같은 버전으로 넣으면 무시돼 예전 값이 남았고, 버전을 올려 append하면 예전 행과 새 행이 함께 남아 2,000행이 됐습니다. 데이터를 고칠 때는 `replaceWhere`나 `MERGE`를 씁니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
 |---|---|---|
 | `txnAppId`와 `txnVersion`의 동작, `batchId`와 묶는 규칙 | 공식 문서 | Use foreachBatch to write to arbitrary data sinks (직접 테스트 아님) |
 | 새 체크포인트를 쓸 때 `txnAppId`를 바꿔야 함 | 공식 문서 | Use foreachBatch to write to arbitrary data sinks (직접 테스트 아님) |
+| 같은 적재를 두 번 실행한 행 수 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [멱등성](/dataengineering/term-idempotency/), [replaceWhere](/dataengineering/term-replacewhere/), [Delta 트랜잭션과 원자성(ACID)](/dataengineering/term-delta-transaction-acid/)

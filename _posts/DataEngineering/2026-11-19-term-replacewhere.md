@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-replacewhere/
 
 date: 2026-11-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -206,6 +206,24 @@ INSERT INTO TABLE main.l0.orders
 - 임의 조건이 가능하고 파티션이 필수가 아니다. 대안으로 **REPLACE USING / REPLACE ON**이 있다.
 - `mode("overwrite")`에 `replaceWhere`를 **빼먹으면 전체 덮어쓰기**다.
 
+# 로컬에서 직접 테스트한 결과
+
+두 달치 2,000,000행이 있는 테이블에 세 번째 달 1,000,000행을 넣고, **같은 작업을 한 번 더** 실행했습니다. 맞는 결과는 3,000,000행입니다.
+
+| 쓰기 방식 | 1번 실행 | 2번 실행 | 중복 |
+|---|---|---|---|
+| `append` | 3,000,000행 | 4,000,000행 | **1,000,000행** |
+| `replaceWhere` | 3,000,000행 | 3,000,000행 | 0 |
+| `txnAppId` / `txnVersion` | 3,000,000행 | 3,000,000행 | 0 |
+
+![같은 적재를 두 번 실행했을 때 행 수](/assets/images/local-tests/rerun.png)
+
+- `append`는 오류 없이 중복이 생겼습니다. 작업은 성공으로 끝나므로 행 수를 확인하지 않으면 모릅니다.
+- `replaceWhere`는 그 달을 통째로 바꾸므로 몇 번 실행해도 같습니다. 범위 밖의 행을 섞으면 `DELTA_REPLACE_WHERE_MISMATCH`로 실패했습니다.
+- `txnAppId`/`txnVersion`은 이미 처리한 버전의 쓰기를 건너뜁니다. 그래서 **고친 데이터를 다시 넣는 용도로는 맞지 않습니다.** 1,000행으로 따로 시험해 보니 같은 버전으로 넣으면 무시돼 예전 값이 남았고, 버전을 올려 append하면 예전 행과 새 행이 함께 남아 2,000행이 됐습니다. 데이터를 고칠 때는 `replaceWhere`나 `MERGE`를 씁니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -214,6 +232,7 @@ INSERT INTO TABLE main.l0.orders
 | `REPLACE USING` 등 다른 방식과의 차이 | 공식 문서 | Selectively overwrite data with Delta Lake (직접 테스트 아님) |
 | DELETE + append의 위험 | 추정/해석 | 커밋이 두 번이라는 점에서 도출 |
 | 범위 밖 행 오류, 빈 소스면 기존 행 삭제 | 직접 테스트 | 오픈소스 Spark 4.0.1, Delta 4.0.0 (로컬). Databricks에서는 시험하지 않음 |
+| 같은 적재를 두 번 실행한 행 수 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/), [멱등성](/dataengineering/term-idempotency/), [청크(Chunk)](/dataengineering/term-chunk/), [Row-level concurrency](/dataengineering/term-row-level-concurrency/), [테이블 파티셔닝](/dataengineering/term-table-partitioning/)

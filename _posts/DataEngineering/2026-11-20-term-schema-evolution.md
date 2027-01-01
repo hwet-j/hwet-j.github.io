@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-schema-evolution/
 
 date: 2026-11-20
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -165,6 +165,48 @@ INSERT *
 - **타입 확장은 type widening 조건**(대상 켜짐 + 소스가 더 넓음)이 맞아야 하고, 그렇지 않으면 **스키마 강제 규칙**을 따른다.
 - 스키마 변경은 **동시 쓰기와 충돌**하고 **스트림을 종료**시킨다.
 
+# 로컬에서 직접 테스트한 결과
+
+`id INT, name STRING` 테이블에 여러 모양의 DataFrame을 `append`로 써 봤습니다.
+
+| 쓰는 데이터 | 옵션 | 결과 |
+|---|---|---|
+| 새 컬럼 `email` | 없음 | 실패 (schema mismatch) |
+| 새 컬럼 `email` | `mergeSchema` | 성공, 컬럼 추가 |
+| `email` 컬럼이 빠짐 | 없음 | 성공, `NULL`로 채움 |
+| `id`가 STRING | 없음 | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | 없음 | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | `mergeSchema` | 실패 (`DELTA_FAILED_TO_MERGE_FIELDS`) |
+| `id`가 BIGINT | type widening으로 `id`를 BIGINT로 바꾼 뒤 | 성공 |
+
+![스키마가 다른 데이터를 append한 결과](/assets/images/local-tests/schema.png)
+
+- `mergeSchema`는 **컬럼을 추가**해 주지만, type widening을 켜지 않은 테이블의 INT를 BIGINT로 바꿔 주지는 않았습니다.
+- 컬럼이 빠진 데이터는 오류 없이 들어갑니다. 원천에서 컬럼이 사라져도 적재는 성공하므로 따로 점검해야 합니다.
+- type widening을 켜고 `ALTER COLUMN id TYPE BIGINT`를 실행했을 때 다시 쓴 데이터 파일은 **0개**였습니다.
+
+type widening을 켠 테이블과 끈 테이블(`id INT`)에 BIGINT 값을 넣는 시험도 따로 했습니다. 작은 값(7)과 INT 범위를 넘는 값(5,000,000,000)을 모두 넣어 봤습니다.
+
+| type widening | 쓰기 방법 | 7 | 5,000,000,000 | 쓴 뒤 컬럼 타입 |
+|---|---|---|---|---|
+| 끔 | DataFrame append (`saveAsTable`) | 실패 | 실패 | INT |
+| 끔 | DataFrame append + `mergeSchema` | 실패 | 실패 | INT |
+| 끔 | SQL `INSERT` | 성공 | 실패 (범위 초과) | INT |
+| 끔 | SQL `INSERT` + 스키마 진화 설정 | 성공 | 실패 (범위 초과) | INT |
+| 켬 | DataFrame append | 실패 | 실패 | INT |
+| 켬 | DataFrame append + `mergeSchema` | 성공 | 성공 | **BIGINT** |
+| 켬 | SQL `INSERT` | 성공 | 실패 (범위 초과) | INT |
+| 켬 | SQL `INSERT` + 스키마 진화 설정 | 성공 | 성공 | **BIGINT** |
+
+![type widening 설정과 쓰기 방법별 결과](/assets/images/local-tests/type-widening.png)
+
+- 자동으로 넓어지려면 **type widening과 스키마 진화가 둘 다** 켜져 있어야 했습니다.
+- "꺼져 있으면 대상 타입에 맞게 downcast를 시도한다"는 공식 문서 설명은 스키마 진화를 켠 SQL `INSERT`에서 그대로 확인됐습니다. 반면 `mergeSchema`를 켠 `saveAsTable`은 값이 INT에 들어가는 크기여도 실패했습니다. 같은 DataFrame이라도 쓰는 방법에 따라 달라서, `writeTo().append()`는 실패했고 `insertInto`는 SQL `INSERT`처럼 변환했습니다. 오픈소스 Delta 4.0.0에서 본 결과이고, Databricks에서는 다를 수 있습니다.
+- 자동으로 넓힐 때는 작은 값 하나(7)만 들어와도 컬럼이 BIGINT로 바뀌었습니다. 값이 아니라 **들어오는 데이터의 타입**을 보기 때문입니다.
+- 스키마 진화 설정은 세션 설정 `spark.databricks.delta.schema.autoMerge.enabled`로 켰습니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -172,6 +214,7 @@ INSERT *
 | 지원하는 변경, `mergeSchema`와 `overwriteSchema` | 공식 문서 | Update table schemas with schema evolution, Schema enforcement, Type widening (직접 테스트 아님) |
 | MERGE의 스키마 진화 | 공식 문서 | Update table schemas with schema evolution, Schema enforcement, Type widening (직접 테스트 아님) |
 | 언제 켜고 끄나 | 추정/해석 | 문서 규칙을 바탕으로 한 판단 |
+| 스키마가 다른 데이터의 append 결과, 타입 변경 시 다시 쓴 파일 수, type widening 설정별 결과 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [스키마 강제(Schema enforcement)](/dataengineering/term-schema-enforcement/), [Type widening](/dataengineering/term-type-widening/), [Delta 프로토콜과 Table feature](/dataengineering/term-delta-protocol/)

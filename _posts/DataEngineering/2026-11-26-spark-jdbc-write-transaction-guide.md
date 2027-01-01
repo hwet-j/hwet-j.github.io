@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/spark-jdbc-write-transaction-guide/
 
 date: 2026-11-26
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 공식 문서와 Spark 소스 코드를 참고하여 정리하였습니다. (확인일: 2026-12-15)    
@@ -25,7 +25,7 @@ last_modified_at: 2026-12-29
 [Spark 소스: JdbcUtils.scala](https://github.com/apache/spark/blob/master/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/jdbc/JdbcUtils.scala)
 {: .notice--warning}
 
-> Spark JDBC 쓰기는 공식 JDBC 문서에 트랜잭션 서술이 없어서, **Spark 소스 코드(`JdbcUtils.savePartition`)**, Databricks·Delta 문서, Oracle 19c 문서를 함께 대조해 정리했습니다. **직접 실행·측정한 테스트 결과는 없습니다.** (10장 근거 표)
+> Spark JDBC 쓰기는 공식 JDBC 문서에 트랜잭션 서술이 없어서, **Spark 소스 코드(`JdbcUtils.savePartition`)**, Databricks·Delta 문서, Oracle 19c 문서를 함께 대조해 정리했습니다. 실패했을 때 남는 행은 로컬에서 직접 시험했습니다.
 
 관련 글: [Oracle → Delta 병렬 적재가 부분 실패할 때](/dataengineering/databricks-oracle-jdbc-partial-load/) (같은 주제를 **읽기·적재 쪽**에서 다룬 글)
 
@@ -53,7 +53,7 @@ Spark로 데이터를 **Oracle 같은 외부 DB에 쓰는(이관)** 작업을 �
 | **Parquet/CSV** (S3, ADLS, HDFS) | **파일 단위**로 씀. 작업이 끝나야 `_SUCCESS` 생김(오픈소스 Spark 기준) | Databricks는 다른 방식(7장) |
 | **Delta Lake** | **한 번의 write는 원자적**, 실패하면 커밋 안 됨 | **공식 문서** |
 
-## 3-1. 실패하면 이런 모양이 됩니다 (소스 동작 기반 해석, 추정)
+## 3-1. 실패하면 이런 모양이 됩니다 (소스 동작 기반 해석, 로컬 시험으로 확인)
 
 ```
 파티션 0~5: 각자 커밋 완료
@@ -242,6 +242,27 @@ CREATE TABLE ETL.LOAD_STATUS (
 | `txnAppId`/`txnVersion` | Delta Lake 문서 원문 확인. "마지막 값 이하 무시", "체크포인트 재시작 시 appId 변경", "다른 데이터 재시도 시 무시"를 5-2에 반영 |
 | `replaceWhere` | 공식 문서와 일치. **빈 원천이 행을 삭제할 수 있다**는 점에 주의 |
 
+# 로컬에서 직접 테스트한 결과
+
+H2 데이터베이스에 400,000행을 파티션 4개로 쓰면서, 네 번째 파티션에만 `NOT NULL`을 어기는 행을 하나 넣었습니다. 파티션이 차례로 처리되도록 이 시험만 `local[1]`로 실행했습니다.
+
+| 단계 | 작업 결과 | 본 테이블 행 수 |
+|---|---|---|
+| 1. 본 테이블에 바로 쓰기 | 실패 | **300,000** |
+| 2. 데이터를 고쳐서 다시 append | 실패 (기본 키 중복) | 300,000 |
+| 3. 대신 staging 테이블에 쓰기 | 실패 | 0 |
+| 4. 고친 데이터로 staging 덮어쓰기 | 성공 | 0 |
+| 5. staging → 본 테이블 `INSERT SELECT` | 성공 | **400,000** |
+
+![JDBC 쓰기 실패 뒤 남은 행 수와 staging 방식 비교](/assets/images/local-tests/jdbc-write.png)
+
+- Spark 작업은 실패했는데 300,000행이 남았습니다. 파티션마다 따로 커밋하기 때문입니다.
+- 300,000행은 파티션을 차례로 처리해서 나온 값입니다. 4개를 동시에 처리하며 8번 반복하니 0행, 100,000행, 212,859행, 300,000행처럼 **매번 달랐습니다.** 실패한 뒤 얼마나 남았는지는 짐작할 수 없으므로, 직접 세어 보거나 비우고 다시 시작해야 합니다. (동시에 처리한 시험은 H2 메모리 DB를 썼습니다.)
+- 다시 실행해도 기본 키가 겹쳐 실패했습니다. 기본 키가 없는 테이블이라면 오류 대신 중복이 생깁니다.
+- staging을 거치면 실패하는 동안에도 본 테이블은 그대로이고, 마지막에 SQL 한 문장으로 한꺼번에 들어갑니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[1]`, 동시 처리 시험은 `local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다.
+
 # 10. 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -255,8 +276,8 @@ CREATE TABLE ETL.LOAD_STATUS (
 | `txnAppId`/`txnVersion` 규칙 | **공식 문서(원문 확인)** | Delta Lake 문서의 foreachBatch 멱등 쓰기, Idempotent writes 절 |
 | Oracle DDL 암묵적 커밋, TRUNCATE 롤백 불가, 트랜잭션 시작 시점, EXCHANGE PARTITION 동작 | **공식 문서(원문 확인)** | Oracle Database 19c Concepts(Transactions), SQL Language Reference(TRUNCATE TABLE, ALTER TABLE, SET TRANSACTION) |
 | Databricks의 트랜잭션 커밋 파일 | **공식 문서** | Databricks ACID 페이지 |
-| 실패 시 부분 적재 모양, 재실행 중복, truncate 후 일부만 적재, `coalesce(1)` 비용 | **추정** | 위 근거를 결합한 해석 |
-| 직접 테스트·실측 결과 | **없음** | 환경·런타임 버전: 기록해 두지 않았습니다 |
+| 재실행 중복, truncate 후 일부만 적재, `coalesce(1)` 비용 | **추정** | 위 근거를 결합한 해석 |
+| 실패 뒤 남은 행 수, staging 방식 비교 (H2) | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 11. 한 줄 정리
 

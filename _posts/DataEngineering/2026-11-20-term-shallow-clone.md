@@ -13,7 +13,7 @@ published: true
 permalink: /dataengineering/term-shallow-clone/
 
 date: 2026-11-20
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 용어 정리 글입니다.    
@@ -114,6 +114,28 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 - Shallow clone = **메타데이터만 복사하고 소스 파일을 참조**하는 가벼운 복제. **프로덕션 테이블 단기 실험**에 적합.
 - **비-UC에서는 소스 VACUUM이 클론을 깨뜨리고**, **UC에서는 깨지지 않는다.** UC에서는 관리형↔관리형 등 제약과 접근 모드별 권한이 있다.
 
+# 로컬에서 직접 테스트한 결과
+
+5,000,000행(205.4MB) 테이블을 복제하고, 원본과 복제본을 각각 바꿔 봤습니다.
+
+| 시험 | 결과 |
+|---|---|
+| Shallow clone이 복사한 데이터 파일 | **0개** (전체 복사는 4개, 205.4MB) |
+| 걸린 시간 | Shallow clone 2.35초 (2.1~2.5), 전체 복사 2.40초 (2.2~2.6) |
+| 복제본에서 1,000,000행 삭제 | 원본 5,000,000행 그대로, 복제본 4,000,000행 |
+| 원본을 `UPDATE`한 뒤 복제본 읽기 | 성공 |
+| 원본을 바꾸지 않고 `VACUUM RETAIN 0 HOURS`한 뒤 복제본 읽기 | 성공 |
+| 원본을 `UPDATE`하고 기본값(7일)으로 `VACUUM`한 뒤 복제본 읽기 | 성공 |
+| 원본을 `UPDATE`하고 `VACUUM RETAIN 0 HOURS`한 뒤 복제본 읽기 | **실패** (`FileNotFoundException`) |
+
+![Shallow clone과 전체 복사 비교, VACUUM 뒤 읽기 결과](/assets/images/local-tests/shallow-clone.png)
+
+- 복제본을 고쳐도 원본은 안전합니다. 반대로 **원본을 수정해 예전 파일이 쓰이지 않게 된 뒤, 보존 기간이 지나 `VACUUM`이 그 파일을 지우면** 복제본이 깨집니다.
+- 이 크기에서는 시간 차이가 거의 없었습니다. 줄어드는 것은 복사하는 데이터 양이고, 시간 이득은 테이블이 클 때 기대할 수 있습니다. (추정)
+- 이 결과는 Unity Catalog에 등록하지 않은 경로 테이블에서 나온 것입니다. Unity Catalog 테이블은 클론이 쓰는 파일을 추적하므로 원본을 `VACUUM`해도 클론이 깨지지 않는다고 공식 문서가 설명합니다. 이쪽은 직접 시험하지 않았습니다.
+
+환경은 Ubuntu 24.04, 4코어, 메모리 15.7GiB, Java 21, Spark 4.0.1(`local[4]`), Delta 4.0.0입니다. Databricks나 클라우드 스토리지가 아닌 컴퓨터 한 대에서 잰 값이라, 초 단위 시간보다 **방식끼리의 차이**를 보는 용도입니다. 시간은 Spark를 새로 띄워 시험 전체를 4번 반복한 값의 중앙값이고, 괄호는 최소~최대입니다. 이미지는 그중 한 번의 출력입니다.
+
 # 이 글의 근거
 
 | 주장 | 근거 유형 | 내용 |
@@ -121,6 +143,7 @@ CREATE TABLE main.demo.tbl_test SHALLOW CLONE main.demo.tbl_prod TIMESTAMP AS OF
 | 소스 파일 참조, `VACUUM` 위험 | 공식 문서 | Clone a table on Databricks, Shallow clone for Unity Catalog tables (직접 테스트 아님) |
 | UC 지원 대상과 접근 모드별 권한, Public Preview | 공식 문서 | Shallow clone for Unity Catalog tables (직접 테스트 아님) |
 | 생성 시간 측정값 | 직접 측정 | 16개 테이블, 1회 측정. 상세는 Deep·Shallow Clone 측정 글 |
+| 복사한 파일 수, 원본 VACUUM 뒤 복제본 읽기 실패 | 직접 테스트 (로컬) | Spark 4.0.1, Delta 4.0.0. 위 "로컬에서 직접 테스트한 결과". Databricks에서는 시험하지 않음 |
 
 # 관련 용어
 [Deep clone](/dataengineering/term-deep-clone/), [Delta 트랜잭션(ACID)](/dataengineering/term-delta-transaction-acid/)
